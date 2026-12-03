@@ -1,0 +1,23 @@
+# Bảo mật & Môi trường ảo (BẮT BUỘC CHẶN)
+.env
+.venv/
+venv/
+__pycache__/
+*.pyc
+.DS_Store
+
+# Dữ liệu sinh ra tự động (nặng, người dùng chạy script sẽ tự build lại)
+data/processed/
+data/qdrant_db/
+data/qdrant_storage/
+data/bm25_index/
+storage/
+*.index
+*.sqlite
+
+# File văn bản gốc nặng (chỉ giữ lại metadata.json; xóa 3 dòng dưới nếu bạn muốn đẩy luôn file Word lên repo)
+data/raw/*.docx
+data/raw/*.doc
+data/raw/**/*.docx
+data/raw/**/*.doc
+!data/raw/metadata.json
