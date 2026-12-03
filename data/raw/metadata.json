@@ -1,0 +1,122 @@
+[
+  {
+    "doc_id": "LUAT_36_2024",
+    "filename": "luat trật tự.docx",
+    "doc_number": "36/2024/QH15",
+    "doc_title": "Luật Trật tự, an toàn giao thông đường bộ",
+    "doc_type": "Luật",
+    "effective_date": "2025-01-01",
+    "status": "còn hiệu lực",
+    "domain": "giao_thong",
+    "amends_doc_id": null,
+    "include_articles": null
+  },
+  {
+    "doc_id": "LUAT_118_2025",
+    "filename": "118.2025.QH15.docx",
+    "doc_number": "118/2025/QH15",
+    "doc_title": "Luật sửa đổi, bổ sung một số điều của 10 luật có liên quan đến an ninh, trật tự",
+    "doc_type": "Luật",
+    "effective_date": "2026-07-01",
+    "status": "còn hiệu lực",
+    "domain": "giao_thong",
+    "amends_doc_id": "LUAT_36_2024",
+    "include_articles": ["7", "11"]
+  },
+  {
+    "doc_id": "ND_168_2024",
+    "filename": "168.2024.NĐ.CP.docx",
+    "doc_number": "168/2024/NĐ-CP",
+    "doc_title": "Nghị định quy định xử phạt vi phạm hành chính về trật tự, an toàn giao thông trong lĩnh vực giao thông đường bộ; trừ điểm, phục hồi điểm giấy phép lái xe",
+    "doc_type": "Nghị định",
+    "effective_date": "2025-01-01",
+    "status": "còn hiệu lực",
+    "domain": "giao_thong",
+    "amends_doc_id": null,
+    "include_articles": null
+  },
+  {
+    "doc_id": "ND_238_2026",
+    "filename": "238.2026.NĐ.CP.docx",
+    "doc_number": "238/2026/NĐ-CP",
+    "doc_title": "Nghị định sửa đổi, bổ sung một số điều của Nghị định số 168/2024/NĐ-CP quy định xử phạt vi phạm hành chính về trật tự, an toàn giao thông trong lĩnh vực giao thông đường bộ; trừ điểm, phục hồi điểm giấy phép lái xe",
+    "doc_type": "Nghị định",
+    "effective_date": "2026-08-15",
+    "status": "còn hiệu lực",
+    "domain": "giao_thong",
+    "amends_doc_id": "ND_168_2024",
+    "include_articles": null
+  },
+  {
+    "doc_id": "TT_38_2024_BGTVT",
+    "filename": "Thông tư 382024TT-BGTVT.docx",
+    "doc_number": "38/2024/TT-BGTVT",
+    "doc_title": "Thông tư quy định về tốc độ và khoảng cách an toàn của xe cơ giới, xe máy chuyên dùng tham gia giao thông trên đường bộ",
+    "doc_type": "Thông tư",
+    "effective_date": "2025-01-01",
+    "status": "còn hiệu lực",
+    "domain": "giao_thong",
+    "amends_doc_id": null,
+    "include_articles": null
+  },
+  {
+    "doc_id": "TT_73_2024_BCA",
+    "filename": "TT 732024TT-BCA.docx",
+    "doc_number": "73/2024/TT-BCA",
+    "doc_title": "Thông tư quy định công tác tuần tra, kiểm soát, xử lý vi phạm pháp luật về trật tự, an toàn giao thông đường bộ của Cảnh sát giao thông",
+    "doc_type": "Thông tư",
+    "effective_date": "2025-01-01",
+    "status": "còn hiệu lực",
+    "domain": "giao_thong",
+    "amends_doc_id": null,
+    "include_articles": null
+  },
+  {
+    "doc_id": "TT_79_2024_BCA",
+    "filename": "TT 792024TT-BCA/Thông tư 79*.docx",
+    "doc_number": "79/2024/TT-BCA",
+    "doc_title": "Thông tư quy định về cấp, thu hồi chứng nhận đăng ký xe, biển số xe cơ giới, xe máy chuyên dùng",
+    "doc_type": "Thông tư",
+    "effective_date": "2025-01-01",
+    "status": "còn hiệu lực",
+    "domain": "giao_thong",
+    "amends_doc_id": null,
+    "include_articles": null
+  },
+  {
+    "doc_id": "TT_13_2025_BCA",
+    "filename": "TT 132025TT-BCA.docx",
+    "doc_number": "13/2025/TT-BCA",
+    "doc_title": "Thông tư sửa đổi, bổ sung một số điều của các Thông tư quy định về trật tự, an toàn giao thông đường bộ, đường sắt và đường thủy nội địa",
+    "doc_type": "Thông tư",
+    "effective_date": "2025-03-01",
+    "status": "còn hiệu lực",
+    "domain": "giao_thong",
+    "amends_doc_id": null,
+    "include_articles": null
+  },
+  {
+    "doc_id": "TT_51_2025_BCA",
+    "filename": "TT 512025TT-BCA.docx",
+    "doc_number": "51/2025/TT-BCA",
+    "doc_title": "Thông tư sửa đổi, bổ sung một số điều của Thông tư số 79/2024/TT-BCA quy định về cấp, thu hồi chứng nhận đăng ký xe, biển số xe cơ giới, xe máy chuyên dùng",
+    "doc_type": "Thông tư",
+    "effective_date": "2025-07-01",
+    "status": "còn hiệu lực",
+    "domain": "giao_thong",
+    "amends_doc_id": "TT_79_2024_BCA",
+    "include_articles": null
+  },
+  {
+    "doc_id": "TT_108_2026_BCA",
+    "filename": "Thông tư 1082026TT-BCA/108.2026.TT.BCA.docx",
+    "doc_number": "108/2026/TT-BCA",
+    "doc_title": "Thông tư số 108/2026/TT-BCA quy định về trật tự, an toàn giao thông đường bộ",
+    "doc_type": "Thông tư",
+    "effective_date": "2026-07-01",
+    "status": "còn hiệu lực",
+    "domain": "giao_thong",
+    "amends_doc_id": null,
+    "include_articles": null
+  }
+]
