@@ -178,8 +178,15 @@ class LegalHybridRetriever:
         candidate_pool: int = 40,
         expand_parent: bool = True,
         max_parent_chars: int = 5500,
+        # --- Các cờ phục vụ Ablation Study (mặc định True = hành vi đầy đủ) ---
+        use_dense: bool = True,
+        use_bm25: bool = True,
+        use_direct_lookup: bool = True,
+        use_reranker: bool = True,
+        attach_tail_penalty: bool = True,
+        attach_amendments: bool = True,
     ) -> List[Dict[str, Any]]:
-        if self.bm25 is None:
+        if use_bm25 and self.bm25 is None:
             raise RuntimeError("Chưa có BM25 index. Hãy chạy scripts/02_build_index.py trước.")
 
         conditions = []
@@ -189,35 +196,41 @@ class LegalHybridRetriever:
             conditions.append(FieldCondition(key="domain", match=MatchValue(value=domain)))
         q_filter = Filter(must=conditions) if conditions else None
 
-        with torch.inference_mode():
-            q_vec = self.embed_model.encode(query, normalize_embeddings=True).tolist()
+        dense_hits = []
+        if use_dense:
+            with torch.inference_mode():
+                q_vec = self.embed_model.encode(query, normalize_embeddings=True).tolist()
+            dense_hits = self.qdrant.query_points(
+                collection_name=COLLECTION_NAME,
+                query=q_vec,
+                query_filter=q_filter,
+                limit=candidate_pool,
+            ).points
 
-        dense_hits = self.qdrant.query_points(
-            collection_name=COLLECTION_NAME,
-            query=q_vec,
-            query_filter=q_filter,
-            limit=candidate_pool,
-        ).points
-
-        q_tokens = tokenize_legal_vi(query)
         sparse_ids: List[int] = []
-        if q_tokens:
-            k_fetch = min(len(self.chunks), candidate_pool * 3)
-            doc_ids, scores = self.bm25.retrieve([q_tokens], k=k_fetch, show_progress=False)
-            for doc_id, score in zip(doc_ids[0], scores[0]):
-                if float(score) <= 0:
-                    continue
-                idx = int(doc_id)
-                ch = self.chunks[idx]
-                if only_valid and ch.get("status") != "còn hiệu lực":
-                    continue
-                if domain and ch.get("domain") != domain:
-                    continue
-                sparse_ids.append(idx)
-                if len(sparse_ids) >= candidate_pool:
-                    break
+        if use_bm25:
+            q_tokens = tokenize_legal_vi(query)
+            if q_tokens:
+                k_fetch = min(len(self.chunks), candidate_pool * 3)
+                doc_ids, scores = self.bm25.retrieve([q_tokens], k=k_fetch, show_progress=False)
+                for doc_id, score in zip(doc_ids[0], scores[0]):
+                    if float(score) <= 0:
+                        continue
+                    idx = int(doc_id)
+                    ch = self.chunks[idx]
+                    if only_valid and ch.get("status") != "còn hiệu lực":
+                        continue
+                    if domain and ch.get("domain") != domain:
+                        continue
+                    sparse_ids.append(idx)
+                    if len(sparse_ids) >= candidate_pool:
+                        break
 
-        direct_ids = self._direct_citation_lookup(query, domain=domain, only_valid=only_valid)
+        direct_ids = (
+            self._direct_citation_lookup(query, domain=domain, only_valid=only_valid)
+            if use_direct_lookup
+            else []
+        )
         direct_id_set = set(direct_ids)
         rrf_scores: Dict[int, float] = {}
         k_rrf = 60
@@ -236,21 +249,21 @@ class LegalHybridRetriever:
             return []
 
         merged_indices = sorted(rrf_scores, key=rrf_scores.get, reverse=True)[:candidate_pool]
-        for idx in reversed(direct_ids[:10]):
-            if idx not in merged_indices:
-                merged_indices.insert(0, idx)
+        if use_direct_lookup:
+            for idx in reversed(direct_ids[:10]):
+                if idx not in merged_indices:
+                    merged_indices.insert(0, idx)
 
         candidates = [(idx, self.chunks[idx]) for idx in merged_indices]
 
-        if self.reranker is not None:
+        if use_reranker and self.reranker is not None:
             pairs = [[query, _enrich_with_title(c)] for _, c in candidates]
             with torch.inference_mode():
                 rr_scores = self.reranker.predict(pairs)
             scored_candidates = []
             for (idx, c), s in zip(candidates, rr_scores):
                 score = float(s)
-                # Nếu người dùng gọi đích danh Điều & Văn bản, giữ mức sàn 0.85 để không bị cắt nhầm
-                if idx in direct_id_set:
+                if use_direct_lookup and idx in direct_id_set:
                     score = max(score, 0.85)
                 scored_candidates.append((c, score))
             ranked = sorted(scored_candidates, key=lambda x: x[1], reverse=True)
@@ -278,8 +291,7 @@ class LegalHybridRetriever:
             else:
                 context_text = _enrich_with_title(ch)
                 context_scope = "clause_only"
-                # Chỉ đính kèm khoản trừ điểm/tước GPLX 1 lần duy nhất cho mỗi Điều để tránh phình prompt
-                if article_key not in attached_tail_articles:
+                if attach_tail_penalty and article_key not in attached_tail_articles:
                     attached_tail_articles.add(article_key)
                     tail_clauses = self.penalty_tail_by_article.get(article_key, [])
                     extra_tails = [t["text"] for t in tail_clauses if t["chunk_id"] != ch["chunk_id"]]
@@ -290,7 +302,7 @@ class LegalHybridRetriever:
                             f"[QUY ĐỊNH XỬ PHẠT BỔ SUNG & TRỪ ĐIỂM GPLX CÙNG ĐIỀU]:\n{tail_block}"
                         )
 
-            amendments = self.amendments_by_target.get(article_key, [])
+            amendments = self.amendments_by_target.get(article_key, []) if attach_amendments else []
             amendment_texts = [a["text"] for a in amendments if a["chunk_id"] != ch["chunk_id"]]
             if amendment_texts and article_key not in attached_amend_articles:
                 attached_amend_articles.add(article_key)
@@ -303,9 +315,11 @@ class LegalHybridRetriever:
             results.append({
                 "chunk_id": ch["chunk_id"],
                 "parent_id": parent_id,
+                "doc_id": ch["doc_id"],
                 "citation": ch["citation"],
                 "doc_number": ch["doc_number"],
                 "dieu": ch["dieu"],
+                "khoan": ch.get("khoan", "0"),
                 "dieu_title": ch["dieu_title"],
                 "rerank_score": round(score, 4),
                 "context_scope": context_scope,
