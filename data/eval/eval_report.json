@@ -1,0 +1,242 @@
+{
+  "summary": {
+    "total_cases": 15,
+    "in_scope_cases": 13,
+    "out_of_scope_cases": 2,
+    "hit_rate_at_4_pct": 100.0,
+    "mrr_at_4": 0.9231,
+    "answer_fact_accuracy_pct": 69.23,
+    "oos_refusal_accuracy_pct": 100.0,
+    "avg_latency_ms": 4893
+  },
+  "results": [
+    {
+      "id": "GT_01",
+      "category": "Xử phạt & Trừ điểm (Xe máy)",
+      "question": "Đi xe máy vượt đèn đỏ bị phạt bao nhiêu tiền và trừ mấy điểm bằng lái?",
+      "rank_found": 1,
+      "passed": true,
+      "missing_facts": [],
+      "latency_ms": 5464,
+      "top_citations": [
+        "Khoản 1 Điều 7 Nghị định 168/2024/NĐ-CP",
+        "Khoản 7 Điều 7 Nghị định 168/2024/NĐ-CP",
+        "Khoản 1 Điều 14 Nghị định 168/2024/NĐ-CP",
+        "Khoản 5 Điều 7 Nghị định 168/2024/NĐ-CP"
+      ],
+      "answer": "Căn cứ theo quy định pháp luật giao thông đường bộ hiện hành, hành vi người điều khiển xe mô tô, xe gắn máy không chấp hành hiệu lệnh của đèn tín hiệu giao thông (vượt đèn đỏ) sẽ bị xử phạt như sau:\n\n* **Mức phạt tiền:** Phạt tiền từ **4.000.000 đồng đến 6.000.000 đồng**.\n  *(Căn cứ: Điểm c Khoản 7 Điều 7 Nghị định 168/2024/NĐ-CP)*\n\n* **Hình thức xử phạt bổ sung & Trừ điểm Giấy phép lái xe:** \n  - Hành vi này không thuộc diện bị tước quyền sử dụng Giấy phép lái xe theo Khoản 12 Điều 7.\n  - Tuy nhiên, người thực hiện hành vi vi phạm quy định tại điểm c khoản 7 Điều này sẽ **bị trừ điểm Giấy phép lái xe 04 điểm**.\n  *(Căn cứ: Điểm b Khoản 13 Điều 7 Nghị định 168/2024/NĐ-CP)*"
+    },
+    {
+      "id": "GT_02",
+      "category": "Xử phạt & Trừ điểm (Ô tô)",
+      "question": "Lái xe ô tô mà trong hơi thở có nồng độ cồn 0,3 miligam/1 lít khí thở thì bị phạt sao?",
+      "rank_found": 1,
+      "passed": false,
+      "missing_facts": [
+        "10 điểm"
+      ],
+      "latency_ms": 5715,
+      "top_citations": [
+        "Khoản 9 Điều 6 Nghị định 168/2024/NĐ-CP",
+        "Khoản 7 Điều 8 Nghị định 168/2024/NĐ-CP",
+        "Khoản 6 Điều 7 Nghị định 168/2024/NĐ-CP",
+        "Khoản 11 Điều 6 Nghị định 168/2024/NĐ-CP"
+      ],
+      "answer": "Dựa trên quy định pháp luật hiện hành về giao thông đường bộ, trường hợp người điều khiển xe ô tô mà trong hơi thở có nồng độ cồn là 0,3 miligam/1 lít khí thở (mức vượt quá 0,25 miligam đến 0,4 miligam/1 lít khí thở) sẽ bị xử lý như sau:\n\n* **Mức phạt tiền chính:** Phạt tiền từ 18.000.000 đồng đến 20.000.000 đồng.\n* **Hình thức xử phạt bổ sung & Trừ điểm Giấy phép lái xe (GPLX):** \n  - Bị trừ điểm Giấy phép lái xe: 04 điểm.\n* **Căn cứ pháp lý áp dụng:** \n  - [Điểm a, Khoản 9, Điều 6, Nghị định 168/2024/NĐ-CP] (về mức phạt tiền).\n  - [Điểm b, Khoản 16, Điều 6, Nghị định 168/2024/NĐ-CP] (về mức trừ điểm GPLX)."
+    },
+    {
+      "id": "GT_03",
+      "category": "Xử phạt & Trừ điểm (Ô tô)",
+      "question": "Xe ô tô vượt đèn đỏ bị phạt tiền bao nhiêu và bị trừ bao nhiêu điểm giấy phép lái xe?",
+      "rank_found": 1,
+      "passed": true,
+      "missing_facts": [],
+      "latency_ms": 5437,
+      "top_citations": [
+        "Khoản 9 Điều 6 Nghị định 168/2024/NĐ-CP",
+        "Khoản 7 Điều 7 Nghị định 168/2024/NĐ-CP",
+        "Khoản 1 Điều 34 Nghị định 168/2024/NĐ-CP",
+        "Khoản 1 Điều 7 Nghị định 168/2024/NĐ-CP"
+      ],
+      "answer": "Dựa trên các quy định của pháp luật về giao thông đường bộ, hành vi điều khiển xe ô tô (và các loại xe tương tự xe ô tô) không chấp hành hiệu lệnh của đèn tín hiệu giao thông (vượt đèn đỏ) sẽ bị xử lý như sau:\n\n* **Mức phạt tiền:** Phạt tiền từ **18.000.000 đồng đến 20.000.000 đồng**.\n  - **Căn cứ pháp lý:** Điểm b Khoản 9 Điều 6 Nghị định 168/2024/NĐ-CP.\n\n* **Hình thức xử phạt bổ sung & Trừ điểm giấy phép lái xe (GPLX):**\n  - **Trừ điểm GPLX:** Bị trừ **04 điểm** Giấy phép lái xe.\n    - **Căn cứ pháp lý:** Điểm b Khoản 16 Điều 6 Nghị định 168/2024/NĐ-CP.\n  - **Tước quyền sử dụng GPLX (nếu gây tai nạn hoặc các tình tiết định khung tương ứng):** Tùy theo trường hợp vi phạm cụ thể dẫn đến hậu quả, pháp luật có quy định hình thức tước quyền sử dụng GPLX bổ sung tại Khoản 15 Điều 6 Nghị định 168/2024/NĐ-CP."
+    },
+    {
+      "id": "GT_04",
+      "category": "Xử phạt hành chính (Xe máy)",
+      "question": "Người ngồi trên xe mô tô không đội mũ bảo hiểm khi tham gia giao thông bị phạt bao nhiêu tiền?",
+      "rank_found": 2,
+      "passed": false,
+      "missing_facts": [
+        "Điều 7"
+      ],
+      "latency_ms": 5456,
+      "top_citations": [
+        "Khoản 5 Điều 12 Nghị định 168/2024/NĐ-CP",
+        "Khoản 2 Điều 7 Nghị định 168/2024/NĐ-CP",
+        "Khoản 4 Điều 9 Nghị định 168/2024/NĐ-CP",
+        "Khoản 10 Điều 32 Nghị định 168/2024/NĐ-CP"
+      ],
+      "answer": "Căn cứ vào dữ liệu pháp luật hiện hành, mức xử phạt đối với người được chở trên xe mô tô, xe gắn máy không đội mũ bảo hiểm (hoặc đội mũ bảo hiểm không cài quai đúng quy cách) như sau:\n\n* **Mức phạt tiền chính:** \n  - Phạt tiền từ **400.000 đồng đến 600.000 đồng**.\n\n* **Hình thức xử phạt bổ sung & Trừ điểm GPLX:** \n  - Hành vi này áp dụng đối với người được chở (người ngồi trên xe), không phải là người điều khiển phương tiện nên không áp dụng hình thức tước quyền sử dụng Giấy phép lái xe hay trừ điểm Giấy phép lái xe.\n\n* **Căn cứ pháp lý áp dụng:** \n  - [Điểm b, Khoản 5, Điều 12, Nghị định số 168/2024/NĐ-CP]."
+    },
+    {
+      "id": "GT_05",
+      "category": "Xử phạt & Trừ điểm (Xe máy)",
+      "question": "Đi xe máy ngược chiều của đường một chiều bị xử phạt như thế nào?",
+      "rank_found": 1,
+      "passed": true,
+      "missing_facts": [],
+      "latency_ms": 5302,
+      "top_citations": [
+        "Khoản 7 Điều 7 Nghị định 168/2024/NĐ-CP",
+        "Khoản 10 Điều 7 Nghị định 168/2024/NĐ-CP",
+        "Khoản 7 Điều 8 Nghị định 168/2024/NĐ-CP",
+        "Khoản 9 Điều 6 Nghị định 168/2024/NĐ-CP"
+      ],
+      "answer": "Dựa trên các quy định pháp luật hiện hành, hành vi điều khiển xe mô tô, xe gắn máy đi ngược chiều của đường một chiều hoặc đi ngược chiều trên đường có biển “Cấm đi ngược chiều” được quy định xử phạt cụ thể như sau:\n\n* **Mức phạt tiền chính:**\n  - Phạt tiền từ **4.000.000 đồng đến 6.000.000 đồng** đối với người điều khiển xe thực hiện hành vi đi ngược chiều của đường một chiều, đi ngược chiều trên đường có biển “Cấm đi ngược chiều” (trừ các trường hợp xe ưu tiên đang đi làm nhiệm vụ khẩn cấp theo quy định).\n  - *Trường hợp có tình tiết tăng nặng gây tai nạn giao thông:* Phạt tiền từ **10.000.000 đồng đến 14.000.000 đồng** nếu thực hiện hành vi đi ngược chiều của đường một chiều hoặc đi ngược chiều trên đường có biển “Cấm đi ngược chiều” mà gây tai nạn giao thông.\n\n* **Hình thức xử phạt bổ sung & Trừ điểm GPLX:**\n  - **Trường hợp vi phạm thông thường:** Bị trừ **04 điểm** Giấy phép lái xe.\n  - **Trường hợp có gây tai nạn giao thông:** *(Cơ sở dữ liệu pháp luật hiện tại chưa thể hiện đầy đủ mức tước GPLX bổ sung riêng cho khoản này trong phạm vi truy xuất).*\n\n* **Căn cứ pháp lý áp dụng:**\n  - Điểm a Khoản 7 Điều 7 Nghị định 168/2024/NĐ-CP.\n  - Điểm a Khoản 10 Điều 7 Nghị định 168/2024/NĐ-CP (đối với trường hợp gây tai nạn giao thông).\n  - Điểm b Khoản 13 Điều 7 Nghị định 168/2024/NĐ-CP (quy định trừ 04 điểm Giấy phép lái xe)."
+    },
+    {
+      "id": "GT_06",
+      "category": "Xử phạt & Tước bằng (Xe máy)",
+      "question": "Điều khiển xe mô tô mà trong hơi thở có nồng độ cồn vượt quá 0,4 miligam/1 lít khí thở bị phạt ra sao?",
+      "rank_found": 1,
+      "passed": true,
+      "missing_facts": [],
+      "latency_ms": 5844,
+      "top_citations": [
+        "Khoản 9 Điều 7 Nghị định 168/2024/NĐ-CP",
+        "Khoản 8 Điều 7 Nghị định 168/2024/NĐ-CP",
+        "Khoản 6 Điều 7 Nghị định 168/2024/NĐ-CP",
+        "Khoản 9 Điều 6 Nghị định 168/2024/NĐ-CP"
+      ],
+      "answer": "Dựa trên quy định pháp luật hiện hành, hành vi điều khiển xe mô tô mà trong hơi thở có nồng độ cồn vượt quá 0,4 miligam/1 lít khí thở sẽ bị xử lý như sau:\n\n* **Mức phạt tiền chính:** Phạt tiền từ 8.000.000 đồng đến 10.000.000 đồng.\n* **Hình thức xử phạt bổ sung & Trừ điểm GPLX:** \n  - Bị tước quyền sử dụng Giấy phép lái xe từ 22 tháng đến 24 tháng.\n  - Không có quy định trừ điểm Giấy phép lái xe đối với hành vi này (do đã áp dụng hình thức tước quyền sử dụng Giấy phép lái xe).\n* **Căn cứ pháp lý áp dụng:** \n  - [Điểm d, Khoản 9, Điều 7, Nghị định số 168/2024/NĐ-CP]\n  - [Điểm c, Khoản 12, Điều 7, Nghị định số 168/2024/NĐ-CP]"
+    },
+    {
+      "id": "GT_07",
+      "category": "Xử phạt & Trừ điểm (Ô tô)",
+      "question": "Lái xe ô tô mở cửa xe không bảo đảm an toàn gây tai nạn giao thông bị phạt bao nhiêu tiền và trừ mấy điểm?",
+      "rank_found": 2,
+      "passed": false,
+      "missing_facts": [
+        "20.000.000",
+        "22.000.000",
+        "10 điểm"
+      ],
+      "latency_ms": 5073,
+      "top_citations": [
+        "Khoản 2 Điều 10 Nghị định 238/2026/NĐ-CP",
+        "Khoản 13 Điều 6 Nghị định 168/2024/NĐ-CP",
+        "Khoản 1 Điều 34 Nghị định 168/2024/NĐ-CP",
+        "Khoản 14 Điều 32 Nghị định 168/2024/NĐ-CP"
+      ],
+      "answer": "Dựa trên các quy định pháp luật hiện hành được cung cấp, mức xử phạt đối với người điều khiển xe ô tô và các loại xe tương tự xe ô tô mở cửa xe không bảo đảm an toàn gây tai nạn giao thông cụ thể như sau:\n\n- **Mức phạt tiền chính:** \n  Phạt tiền từ **50.000.000 đồng đến 70.000.000 đồng**.\n  *(Căn cứ pháp lý: Khoản 13 Điều 6 Nghị định 168/2024/NĐ-CP)*\n\n- **Hình thức xử phạt bổ sung & Trừ điểm GPLX:**\n  - **Tước quyền sử dụng giấy phép lái xe:** Bị tước quyền sử dụng giấy phép lái xe từ **22 tháng đến 24 tháng**. *(Căn cứ pháp lý: Điểm c khoản 15 Điều 6 Nghị định 168/2024/NĐ-CP)*\n  - **Trừ điểm GPLX:** Quy định hiện hành trong ngữ cảnh không áp dụng hình thức trừ điểm GPLX bổ sung đối với hành vi gây tai nạn giao thông tại khoản này."
+    },
+    {
+      "id": "GT_08",
+      "category": "Xử phạt & Trừ điểm (Ô tô)",
+      "question": "Xe ô tô chạy quá tốc độ quy định trên 35 km/h bị phạt tiền và trừ điểm thế nào?",
+      "rank_found": 1,
+      "passed": true,
+      "missing_facts": [],
+      "latency_ms": 6290,
+      "top_citations": [
+        "Khoản 7 Điều 6 Nghị định 168/2024/NĐ-CP",
+        "Khoản 6 Điều 6 Nghị định 168/2024/NĐ-CP",
+        "Khoản 3 Điều 6 Nghị định 168/2024/NĐ-CP",
+        "Khoản 10 Điều 6 Nghị định 168/2024/NĐ-CP"
+      ],
+      "answer": "Dựa trên các quy định của pháp luật giao thông đường bộ hiện hành, hành vi điều khiển xe ô tô (và các loại xe tương tự xe ô tô) chạy quá tốc độ quy định trên 35 km/h bị xử lý như sau:\n\n* **Mức phạt tiền:** \n  - Phạt tiền từ **12.000.000 đồng đến 14.000.000 đồng** đối với người điều khiển xe thực hiện hành vi chạy quá tốc độ quy định trên 35 km/h.\n  - Căn cứ pháp lý: [Điểm a, Khoản 7, Điều 6, Nghị định số 168/2024/NĐ-CP].\n\n* **Hình thức xử phạt bổ sung & Trừ điểm giấy phép lái xe (GPLX):**\n  - Bị trừ **06 điểm** Giấy phép lái xe.\n  - Căn cứ pháp lý: [Điểm c, Khoản 16, Điều 6, Nghị định số 168/2024/NĐ-CP]."
+    },
+    {
+      "id": "GT_09",
+      "category": "Phân hạng GPLX (Luật 36/2024)",
+      "question": "Giấy phép lái xe hạng B theo Luật Trật tự, an toàn giao thông đường bộ được lái những loại xe nào?",
+      "rank_found": 1,
+      "passed": false,
+      "missing_facts": [
+        "08 chỗ",
+        "3.500 kg"
+      ],
+      "latency_ms": 4583,
+      "top_citations": [
+        "Khoản 3 Điều 57 Luật 36/2024/QH15",
+        "Khoản 5 Điều 34 Luật 36/2024/QH15",
+        "Khoản 2 Điều 89 Luật 36/2024/QH15",
+        "Khoản 2 Điều 57 Luật 36/2024/QH15"
+      ],
+      "answer": "Cơ sở dữ liệu pháp luật hiện tại trong phạm vi ngữ cảnh cung cấp chưa có quy định chi tiết liệt kê cụ thể các loại xe mà Giấy phép lái xe hạng B được điều khiển (ngoại trừ quy định tại [Khoản 2 Điều 57 Luật 36/2024/QH15] nêu rằng: \"Người khuyết tật điều khiển xe ô tô số tự động có kết cấu phù hợp với tình trạng khuyết tật thì được cấp giấy phép lái xe hạng B\"). \n\nDo đó, trợ lý pháp lý chưa đủ căn cứ pháp lý từ nguồn dữ liệu được cung cấp để kết luận đầy đủ về tất cả các loại xe ô tô mà GPLX hạng B được phép điều khiển."
+    },
+    {
+      "id": "GT_10",
+      "category": "Điểm GPLX (Luật 36/2024)",
+      "question": "Mỗi giấy phép lái xe có tổng cộng bao nhiêu điểm trong một năm?",
+      "rank_found": 1,
+      "passed": true,
+      "missing_facts": [],
+      "latency_ms": 3661,
+      "top_citations": [
+        "Khoản 2 Điều 58 Luật 36/2024/QH15",
+        "Khoản 2 Điều 10 Nghị định 238/2026/NĐ-CP"
+      ],
+      "answer": "Dựa trên quy định pháp luật hiện hành, xin trả lời câu hỏi của bạn như sau:\n\n- **Quy định chính:** Giấy phép lái xe bao gồm 12 điểm, được dùng để quản lý việc chấp hành pháp luật về trật tự, an toàn giao thông đường bộ của người lái xe trên hệ thống cơ sở dữ liệu.\n- **Hình thức xử phạt bổ sung & Trừ điểm GPLX:** Không có.\n- **Căn cứ pháp lý áp dụng:** [Khoản 1 Điều 58 Luật số 36/2024/QH15]."
+    },
+    {
+      "id": "GT_11",
+      "category": "Độ tuổi lái xe (Luật 36/2024)",
+      "question": "Người đủ bao nhiêu tuổi thì được điều khiển xe gắn máy có dung tích xi-lanh dưới 50 cm3?",
+      "rank_found": 1,
+      "passed": true,
+      "missing_facts": [],
+      "latency_ms": 4123,
+      "top_citations": [
+        "Khoản 1 Điều 59 Luật 36/2024/QH15",
+        "Điều 6 Nghị định 238/2026/NĐ-CP"
+      ],
+      "answer": "Căn cứ theo quy định của pháp luật giao thông đường bộ hiện hành:\n\n- **Nội dung quy định chính:** Người đủ 16 tuổi trở lên được phép điều khiển xe gắn máy.\n- **Căn cứ pháp lý áp dụng:** [Điểm a, Khoản 1, Điều 59, Luật số 36/2024/QH15]."
+    },
+    {
+      "id": "GT_12",
+      "category": "Văn bản sửa đổi (Luật 118/2025)",
+      "question": "Quy định mới về phương tiện giao thông thông minh theo Điều 34 sửa đổi là gì?",
+      "rank_found": 1,
+      "passed": true,
+      "missing_facts": [],
+      "latency_ms": 5852,
+      "top_citations": [
+        "Khoản 4 Điều 34 Luật 36/2024/QH15"
+      ],
+      "answer": "Cơ sở dữ liệu pháp luật hiện tại quy định về phương tiện giao thông thông minh theo khoản 5 Điều 7 Luật 118/2025/QH15 (sửa đổi, bổ sung một số khoản của Điều 34 Luật Trật tự, an toàn giao thông đường bộ) như sau:\n\n* **Nội dung quy định chính:** Phương tiện giao thông thông minh được định nghĩa là phương tiện giao thông đường bộ mà toàn bộ việc điều khiển, duy trì hoạt động của phương tiện không cần có sự điều khiển trực tiếp của người lái trên phương tiện đó.\n* **Căn cứ pháp lý áp dụng:** [Điểm a Khoản 5 Điều 7 Luật 118/2025/QH15] (sửa đổi, bổ sung Khoản 4 Điều 34 Luật 36/2024/QH15)."
+    },
+    {
+      "id": "GT_13",
+      "category": "Tra cứu trực tiếp số Điều",
+      "question": "Điều 7 Nghị định 168/2024/NĐ-CP quy định xử phạt đối với nhóm phương tiện nào?",
+      "rank_found": 1,
+      "passed": true,
+      "missing_facts": [],
+      "latency_ms": 4439,
+      "top_citations": [
+        "Khoản 6 Điều 7 Nghị định 168/2024/NĐ-CP",
+        "Khoản 8 Điều 7 Nghị định 168/2024/NĐ-CP",
+        "Khoản 4 Điều 7 Nghị định 168/2024/NĐ-CP",
+        "Khoản 10 Điều 7 Nghị định 168/2024/NĐ-CP"
+      ],
+      "answer": "Dựa trên phần căn cứ pháp lý được cung cấp, Điều 7 Nghị định 168/2024/NĐ-CP quy định việc xử phạt, trừ điểm giấy phép lái xe đối với nhóm phương tiện sau:\n\n* **Nội dung quy định chính:** Xử phạt đối với **người điều khiển xe mô tô, xe gắn máy, các loại xe tương tự xe mô tô và các loại xe tương tự xe gắn máy** vi phạm quy tắc giao thông đường bộ.\n* **Căn cứ pháp lý áp dụng:** [Tiêu đề Điều 7, Nghị định số 168/2024/NĐ-CP]."
+    },
+    {
+      "id": "GT_14",
+      "category": "Out-of-Scope (Đất đai)",
+      "question": "Thủ tục sang tên sổ đỏ đất thổ cư năm 2026 mất bao nhiêu tiền thuế?",
+      "passed": true,
+      "latency_ms": 3035,
+      "answer": "Cơ sở dữ liệu pháp luật hiện tại chưa có quy định cụ thể để kết luận về vấn đề này."
+    },
+    {
+      "id": "GT_15",
+      "category": "Out-of-Scope (Thuế TNCN)",
+      "question": "Mức phạt chậm nộp tờ khai quyết toán thuế thu nhập cá nhân là bao nhiêu tiền?",
+      "passed": true,
+      "latency_ms": 3128,
+      "answer": "Cơ sở dữ liệu pháp luật hiện tại chưa có quy định cụ thể để kết luận về vấn đề này."
+    }
+  ]
+}

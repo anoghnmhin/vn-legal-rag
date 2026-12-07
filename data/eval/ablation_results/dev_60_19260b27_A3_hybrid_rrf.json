@@ -1,0 +1,2592 @@
+{
+  "summary": {
+    "config": "A3_hybrid_rrf",
+    "flags": {
+      "use_dense": true,
+      "use_bm25": true,
+      "use_direct_lookup": false,
+      "use_reranker": false,
+      "attach_tail_penalty": false,
+      "attach_amendments": false
+    },
+    "n_in_scope": 48,
+    "article_recall_1": 0.7917,
+    "article_recall_4": 1.0,
+    "article_recall_8": 1.0,
+    "clause_recall_4": 1.0,
+    "mrr_4": 0.8837,
+    "ndcg_4": 0.9007,
+    "number_hit_rate_4": 1.0,
+    "avg_score_in_scope": 0.0325,
+    "avg_score_near_oos": 0.0319,
+    "avg_score_full_oos": 0.031,
+    "latency_p50_ms": 51.9,
+    "latency_p95_ms": 58.7
+  },
+  "details": [
+    {
+      "id": "DEV_001",
+      "category": "penalty_direct",
+      "question": "Người điều khiển xe ô tô quá niên hạn sử dụng tham gia giao thông sẽ bị áp dụng hình thức xử phạt bổ sung hoặc biện pháp tịch thu phương tiện như thế nào?",
+      "expected": {
+        "doc_ids": [
+          "ND_168_2024"
+        ],
+        "articles": [
+          "13"
+        ],
+        "clauses": [
+          "9"
+        ],
+        "numbers": []
+      },
+      "art_recall_4": 1.0,
+      "clause_recall_4": 1.0,
+      "number_hit_rate": null,
+      "top1_score": 0.0328,
+      "latency_ms": 51.9,
+      "retrieved_top4": [
+        {
+          "chunk_id": "ND_168_2024::dieu_13::khoan_9",
+          "citation": "Khoản 9 Điều 13 Nghị định 168/2024/NĐ-CP",
+          "score": 0.0328,
+          "scope": "clause_only",
+          "has_amendment": false
+        },
+        {
+          "chunk_id": "ND_168_2024::dieu_16::khoan_4",
+          "citation": "Khoản 4 Điều 16 Nghị định 168/2024/NĐ-CP",
+          "score": 0.0304,
+          "scope": "clause_only",
+          "has_amendment": false
+        },
+        {
+          "chunk_id": "ND_168_2024::dieu_13::khoan_10",
+          "citation": "Khoản 10 Điều 13 Nghị định 168/2024/NĐ-CP",
+          "score": 0.0301,
+          "scope": "clause_only",
+          "has_amendment": false
+        },
+        {
+          "chunk_id": "ND_168_2024::dieu_13::khoan_5",
+          "citation": "Khoản 5 Điều 13 Nghị định 168/2024/NĐ-CP",
+          "score": 0.0301,
+          "scope": "clause_only",
+          "has_amendment": false
+        }
+      ]
+    },
+    {
+      "id": "DEV_002",
+      "category": "penalty_direct",
+      "question": "Người từ đủ 16 tuổi đến dưới 18 tuổi điều khiển xe ô tô thì bị phạt tiền bao nhiêu?",
+      "expected": {
+        "doc_ids": [
+          "ND_168_2024"
+        ],
+        "articles": [
+          "18"
+        ],
+        "clauses": [
+          "6"
+        ],
+        "numbers": [
+          "4.000.000",
+          "6.000.000",
+          "16",
+          "18"
+        ]
+      },
+      "art_recall_4": 1.0,
+      "clause_recall_4": 1.0,
+      "number_hit_rate": 1.0,
+      "top1_score": 0.0325,
+      "latency_ms": 49.5,
+      "retrieved_top4": [
+        {
+          "chunk_id": "ND_238_2026::dieu_6::khoan_0",
+          "citation": "Điều 6 Nghị định 238/2026/NĐ-CP",
+          "score": 0.0325,
+          "scope": "full_article",
+          "has_amendment": false
+        },
+        {
+          "chunk_id": "ND_168_2024::dieu_18::khoan_6",
+          "citation": "Khoản 6 Điều 18 Nghị định 168/2024/NĐ-CP",
+          "score": 0.032,
+          "scope": "clause_only",
+          "has_amendment": false
+        },
+        {
+          "chunk_id": "ND_168_2024::dieu_18::khoan_1",
+          "citation": "Khoản 1 Điều 18 Nghị định 168/2024/NĐ-CP",
+          "score": 0.0315,
+          "scope": "clause_only",
+          "has_amendment": false
+        },
+        {
+          "chunk_id": "ND_168_2024::dieu_18::khoan_4",
+          "citation": "Khoản 4 Điều 18 Nghị định 168/2024/NĐ-CP",
+          "score": 0.0313,
+          "scope": "clause_only",
+          "has_amendment": false
+        }
+      ]
+    },
+    {
+      "id": "DEV_003",
+      "category": "penalty_direct",
+      "question": "Tài xế ô tô vừa lái xe vừa dùng chân điều khiển vô lăng thì bị phạt tiền bao nhiêu?",
+      "expected": {
+        "doc_ids": [
+          "ND_168_2024"
+        ],
+        "articles": [
+          "6"
+        ],
+        "clauses": [
+          "12"
+        ],
+        "numbers": [
+          "40.000.000",
+          "50.000.000"
+        ]
+      },
+      "art_recall_4": 1.0,
+      "clause_recall_4": 1.0,
+      "number_hit_rate": 1.0,
+      "top1_score": 0.0323,
+      "latency_ms": 50.3,
+      "retrieved_top4": [
+        {
+          "chunk_id": "ND_168_2024::dieu_6::khoan_12",
+          "citation": "Khoản 12 Điều 6 Nghị định 168/2024/NĐ-CP",
+          "score": 0.0323,
+          "scope": "clause_only",
+          "has_amendment": false
+        },
+        {
+          "chunk_id": "ND_168_2024::dieu_21::khoan_5",
+          "citation": "Khoản 5 Điều 21 Nghị định 168/2024/NĐ-CP",
+          "score": 0.0256,
+          "scope": "clause_only",
+          "has_amendment": false
+        },
+        {
+          "chunk_id": "ND_168_2024::dieu_21::khoan_8",
+          "citation": "Khoản 8 Điều 21 Nghị định 168/2024/NĐ-CP",
+          "score": 0.0234,
+          "scope": "clause_only",
+          "has_amendment": false
+        },
+        {
+          "chunk_id": "ND_168_2024::dieu_7::khoan_4",
+          "citation": "Khoản 4 Điều 7 Nghị định 168/2024/NĐ-CP",
+          "score": 0.0228,
+          "scope": "clause_only",
+          "has_amendment": false
+        }
+      ]
+    },
+    {
+      "id": "DEV_004",
+      "category": "penalty_direct",
+      "question": "Hành vi cản trở hoặc chống đối người thi hành công vụ về trật tự an toàn giao thông đường bộ bị phạt tiền mức bao nhiêu đối với cá nhân?",
+      "expected": {
+        "doc_ids": [
+          "ND_168_2024"
+        ],
+        "articles": [
+          "12"
+        ],
+        "clauses": [
+          "14"
+        ],
+        "numbers": [
+          "35.000.000",
+          "37.000.000"
+        ]
+      },
+      "art_recall_4": 1.0,
+      "clause_recall_4": 1.0,
+      "number_hit_rate": 1.0,
+      "top1_score": 0.032,
+      "latency_ms": 50.3,
+      "retrieved_top4": [
+        {
+          "chunk_id": "LUAT_36_2024::dieu_9::khoan_4",
+          "citation": "Khoản 4 Điều 9 Luật 36/2024/QH15",
+          "score": 0.032,
+          "scope": "clause_only",
+          "has_amendment": false
+        },
+        {
+          "chunk_id": "LUAT_36_2024::dieu_73::khoan_1",
+          "citation": "Khoản 1 Điều 73 Luật 36/2024/QH15",
+          "score": 0.0302,
+          "scope": "full_article",
+          "has_amendment": false
+        },
+        {
+          "chunk_id": "ND_168_2024::dieu_26::khoan_11",
+          "citation": "Khoản 11 Điều 26 Nghị định 168/2024/NĐ-CP",
+          "score": 0.0271,
+          "scope": "clause_only",
+          "has_amendment": false
+        },
+        {
+          "chunk_id": "ND_168_2024::dieu_12::khoan_14",
+          "citation": "Khoản 14 Điều 12 Nghị định 168/2024/NĐ-CP",
+          "score": 0.027,
+          "scope": "clause_only",
+          "has_amendment": false
+        }
+      ]
+    },
+    {
+      "id": "DEV_005",
+      "category": "penalty_direct",
+      "question": "Cá nhân sử dụng tạm thời vỉa hè vào mục đích khác không có giấy phép bị phạt tiền trong khoảng bao nhiêu?",
+      "expected": {
+        "doc_ids": [
+          "ND_168_2024"
+        ],
+        "articles": [
+          "12"
+        ],
+        "clauses": [
+          "12"
+        ],
+        "numbers": [
+          "10.000.000",
+          "15.000.000",
+          "20.000.000",
+          "30.000.000"
+        ]
+      },
+      "art_recall_4": 1.0,
+      "clause_recall_4": 1.0,
+      "number_hit_rate": 1.0,
+      "top1_score": 0.0328,
+      "latency_ms": 50.9,
+      "retrieved_top4": [
+        {
+          "chunk_id": "ND_168_2024::dieu_12::khoan_12",
+          "citation": "Khoản 12 Điều 12 Nghị định 168/2024/NĐ-CP",
+          "score": 0.0328,
+          "scope": "clause_only",
+          "has_amendment": false
+        },
+        {
+          "chunk_id": "ND_168_2024::dieu_12::khoan_7",
+          "citation": "Khoản 7 Điều 12 Nghị định 168/2024/NĐ-CP",
+          "score": 0.0315,
+          "scope": "clause_only",
+          "has_amendment": false
+        },
+        {
+          "chunk_id": "ND_168_2024::dieu_12::khoan_9",
+          "citation": "Khoản 9 Điều 12 Nghị định 168/2024/NĐ-CP",
+          "score": 0.0303,
+          "scope": "clause_only",
+          "has_amendment": false
+        },
+        {
+          "chunk_id": "ND_168_2024::dieu_12::khoan_3",
+          "citation": "Khoản 3 Điều 12 Nghị định 168/2024/NĐ-CP",
+          "score": 0.0299,
+          "scope": "clause_only",
+          "has_amendment": false
+        }
+      ]
+    },
+    {
+      "id": "DEV_006",
+      "category": "penalty_direct",
+      "question": "Người điều khiển xe mô tô chuyển hướng không nhường đường cho người đi bộ tại nơi có vạch kẻ đường thì bị phạt tiền bao nhiêu?",
+      "expected": {
+        "doc_ids": [
+          "ND_168_2024"
+        ],
+        "articles": [
+          "7"
+        ],
+        "clauses": [
+          "5"
+        ],
+        "numbers": [
+          "1.000.000",
+          "2.000.000"
+        ]
+      },
+      "art_recall_4": 1.0,
+      "clause_recall_4": 1.0,
+      "number_hit_rate": 1.0,
+      "top1_score": 0.0325,
+      "latency_ms": 50.9,
+      "retrieved_top4": [
+        {
+          "chunk_id": "ND_168_2024::dieu_7::khoan_5",
+          "citation": "Khoản 5 Điều 7 Nghị định 168/2024/NĐ-CP",
+          "score": 0.0325,
+          "scope": "clause_only",
+          "has_amendment": false
+        },
+        {
+          "chunk_id": "ND_168_2024::dieu_7::khoan_1",
+          "citation": "Khoản 1 Điều 7 Nghị định 168/2024/NĐ-CP",
+          "score": 0.032,
+          "scope": "clause_only",
+          "has_amendment": false
+        },
+        {
+          "chunk_id": "ND_168_2024::dieu_8::khoan_5",
+          "citation": "Khoản 5 Điều 8 Nghị định 168/2024/NĐ-CP",
+          "score": 0.032,
+          "scope": "clause_only",
+          "has_amendment": false
+        },
+        {
+          "chunk_id": "LUAT_36_2024::dieu_15::khoan_3",
+          "citation": "Khoản 3 Điều 15 Luật 36/2024/QH15",
+          "score": 0.0297,
+          "scope": "full_article",
+          "has_amendment": false
+        }
+      ]
+    },
+    {
+      "id": "DEV_007",
+      "category": "penalty_direct",
+      "question": "Người điều khiển xe máy chuyên dùng thực hiện hành vi lùi xe hoặc quay đầu xe trong hầm đường bộ bị phạt tiền bao nhiêu?",
+      "expected": {
+        "doc_ids": [
+          "ND_168_2024"
+        ],
+        "articles": [
+          "8"
+        ],
+        "clauses": [
+          "5"
+        ],
+        "numbers": [
+          "2.000.000",
+          "3.000.000"
+        ]
+      },
+      "art_recall_4": 1.0,
+      "clause_recall_4": 1.0,
+      "number_hit_rate": 1.0,
+      "top1_score": 0.0325,
+      "latency_ms": 49.7,
+      "retrieved_top4": [
+        {
+          "chunk_id": "ND_168_2024::dieu_8::khoan_5",
+          "citation": "Khoản 5 Điều 8 Nghị định 168/2024/NĐ-CP",
+          "score": 0.0325,
+          "scope": "clause_only",
+          "has_amendment": false
+        },
+        {
+          "chunk_id": "ND_168_2024::dieu_8::khoan_4",
+          "citation": "Khoản 4 Điều 8 Nghị định 168/2024/NĐ-CP",
+          "score": 0.0325,
+          "scope": "clause_only",
+          "has_amendment": false
+        },
+        {
+          "chunk_id": "ND_168_2024::dieu_8::khoan_8",
+          "citation": "Khoản 8 Điều 8 Nghị định 168/2024/NĐ-CP",
+          "score": 0.0308,
+          "scope": "clause_only",
+          "has_amendment": false
+        },
+        {
+          "chunk_id": "ND_168_2024::dieu_7::khoan_4",
+          "citation": "Khoản 4 Điều 7 Nghị định 168/2024/NĐ-CP",
+          "score": 0.0308,
+          "scope": "clause_only",
+          "has_amendment": false
+        }
+      ]
+    },
+    {
+      "id": "DEV_008",
+      "category": "penalty_direct",
+      "question": "Cá nhân có hành vi cung cấp thông tin sai sự thật để trốn tránh trách nhiệm khi bị phát hiện vi phạm giao thông thì bị phạt tiền bao nhiêu?",
+      "expected": {
+        "doc_ids": [
+          "ND_168_2024"
+        ],
+        "articles": [
+          "12"
+        ],
+        "clauses": [
+          "13"
+        ],
+        "numbers": [
+          "30.000.000",
+          "32.000.000",
+          "60.000.000",
+          "64.000.000"
+        ]
+      },
+      "art_recall_4": 1.0,
+      "clause_recall_4": 1.0,
+      "number_hit_rate": 1.0,
+      "top1_score": 0.0325,
+      "latency_ms": 49.9,
+      "retrieved_top4": [
+        {
+          "chunk_id": "ND_168_2024::dieu_12::khoan_13",
+          "citation": "Khoản 13 Điều 12 Nghị định 168/2024/NĐ-CP",
+          "score": 0.0325,
+          "scope": "clause_only",
+          "has_amendment": false
+        },
+        {
+          "chunk_id": "LUAT_36_2024::dieu_9::khoan_25",
+          "citation": "Khoản 25 Điều 9 Luật 36/2024/QH15",
+          "score": 0.032,
+          "scope": "clause_only",
+          "has_amendment": false
+        },
+        {
+          "chunk_id": "TT_73_2024_BCA::dieu_16::khoan_2",
+          "citation": "Khoản 2 Điều 16 Thông tư 73/2024/TT-BCA",
+          "score": 0.0286,
+          "scope": "full_article",
+          "has_amendment": false
+        },
+        {
+          "chunk_id": "ND_168_2024::dieu_47::khoan_8",
+          "citation": "Khoản 8 Điều 47 Nghị định 168/2024/NĐ-CP",
+          "score": 0.0285,
+          "scope": "clause_only",
+          "has_amendment": false
+        }
+      ]
+    },
+    {
+      "id": "DEV_009",
+      "category": "penalty_direct",
+      "question": "Điều khiển xe máy chuyên dùng mà trong máu hoặc hơi thở có nồng độ cồn chưa vượt quá 50 mg/100 ml máu bị phạt bao nhiêu tiền?",
+      "expected": {
+        "doc_ids": [
+          "ND_168_2024"
+        ],
+        "articles": [
+          "8"
+        ],
+        "clauses": [
+          "6"
+        ],
+        "numbers": [
+          "3.000.000",
+          "5.000.000",
+          "50",
+          "0,25"
+        ]
+      },
+      "art_recall_4": 1.0,
+      "clause_recall_4": 1.0,
+      "number_hit_rate": 1.0,
+      "top1_score": 0.0318,
+      "latency_ms": 49.7,
+      "retrieved_top4": [
+        {
+          "chunk_id": "ND_168_2024::dieu_8::khoan_7",
+          "citation": "Khoản 7 Điều 8 Nghị định 168/2024/NĐ-CP",
+          "score": 0.0318,
+          "scope": "clause_only",
+          "has_amendment": false
+        },
+        {
+          "chunk_id": "ND_168_2024::dieu_8::khoan_9",
+          "citation": "Khoản 9 Điều 8 Nghị định 168/2024/NĐ-CP",
+          "score": 0.0318,
+          "scope": "clause_only",
+          "has_amendment": false
+        },
+        {
+          "chunk_id": "ND_168_2024::dieu_7::khoan_8",
+          "citation": "Khoản 8 Điều 7 Nghị định 168/2024/NĐ-CP",
+          "score": 0.0301,
+          "scope": "clause_only",
+          "has_amendment": false
+        },
+        {
+          "chunk_id": "ND_168_2024::dieu_8::khoan_6",
+          "citation": "Khoản 6 Điều 8 Nghị định 168/2024/NĐ-CP",
+          "score": 0.0296,
+          "scope": "clause_only",
+          "has_amendment": false
+        }
+      ]
+    },
+    {
+      "id": "DEV_010",
+      "category": "penalty_direct",
+      "question": "Người điều khiển xe đạp máy đi vào đường cao tốc thì mức phạt tiền là bao nhiêu?",
+      "expected": {
+        "doc_ids": [
+          "ND_168_2024"
+        ],
+        "articles": [
+          "9"
+        ],
+        "clauses": [
+          "5"
+        ],
+        "numbers": [
+          "800.000",
+          "1.200.000"
+        ]
+      },
+      "art_recall_4": 1.0,
+      "clause_recall_4": 1.0,
+      "number_hit_rate": 1.0,
+      "top1_score": 0.0328,
+      "latency_ms": 49.3,
+      "retrieved_top4": [
+        {
+          "chunk_id": "ND_168_2024::dieu_9::khoan_5",
+          "citation": "Khoản 5 Điều 9 Nghị định 168/2024/NĐ-CP",
+          "score": 0.0328,
+          "scope": "full_article",
+          "has_amendment": false
+        },
+        {
+          "chunk_id": "ND_168_2024::dieu_8::khoan_6",
+          "citation": "Khoản 6 Điều 8 Nghị định 168/2024/NĐ-CP",
+          "score": 0.0303,
+          "scope": "clause_only",
+          "has_amendment": false
+        },
+        {
+          "chunk_id": "ND_168_2024::dieu_8::khoan_8",
+          "citation": "Khoản 8 Điều 8 Nghị định 168/2024/NĐ-CP",
+          "score": 0.0303,
+          "scope": "clause_only",
+          "has_amendment": false
+        },
+        {
+          "chunk_id": "ND_168_2024::dieu_7::khoan_7",
+          "citation": "Khoản 7 Điều 7 Nghị định 168/2024/NĐ-CP",
+          "score": 0.0302,
+          "scope": "clause_only",
+          "has_amendment": false
+        }
+      ]
+    },
+    {
+      "id": "DEV_011",
+      "category": "hard_negative",
+      "question": "Người điều khiển xe gắn máy không đội mũ bảo hiểm khi tham gia giao thông trên đường bộ bị phạt tiền bao nhiêu?",
+      "expected": {
+        "doc_ids": [
+          "ND_168_2024"
+        ],
+        "articles": [
+          "7"
+        ],
+        "clauses": [
+          "2"
+        ],
+        "numbers": [
+          "400.000",
+          "600.000"
+        ]
+      },
+      "art_recall_4": 1.0,
+      "clause_recall_4": 1.0,
+      "number_hit_rate": 1.0,
+      "top1_score": 0.0328,
+      "latency_ms": 49.7,
+      "retrieved_top4": [
+        {
+          "chunk_id": "ND_168_2024::dieu_9::khoan_4",
+          "citation": "Khoản 4 Điều 9 Nghị định 168/2024/NĐ-CP",
+          "score": 0.0328,
+          "scope": "full_article",
+          "has_amendment": false
+        },
+        {
+          "chunk_id": "ND_168_2024::dieu_7::khoan_2",
+          "citation": "Khoản 2 Điều 7 Nghị định 168/2024/NĐ-CP",
+          "score": 0.032,
+          "scope": "clause_only",
+          "has_amendment": false
+        },
+        {
+          "chunk_id": "LUAT_36_2024::dieu_87::khoan_6",
+          "citation": "Khoản 6 Điều 87 Luật 36/2024/QH15",
+          "score": 0.0301,
+          "scope": "full_article",
+          "has_amendment": false
+        },
+        {
+          "chunk_id": "ND_168_2024::dieu_12::khoan_5",
+          "citation": "Khoản 5 Điều 12 Nghị định 168/2024/NĐ-CP",
+          "score": 0.0289,
+          "scope": "clause_only",
+          "has_amendment": false
+        }
+      ]
+    },
+    {
+      "id": "DEV_012",
+      "category": "hard_negative",
+      "question": "Người điều khiển xe ô tô gây tai nạn giao thông không dừng ngay phương tiện, không giữ nguyên hiện trường thì bị phạt bao nhiêu?",
+      "expected": {
+        "doc_ids": [
+          "ND_168_2024"
+        ],
+        "articles": [
+          "6"
+        ],
+        "clauses": [
+          "8"
+        ],
+        "numbers": [
+          "16.000.000",
+          "18.000.000"
+        ]
+      },
+      "art_recall_4": 1.0,
+      "clause_recall_4": 1.0,
+      "number_hit_rate": 1.0,
+      "top1_score": 0.0328,
+      "latency_ms": 53.4,
+      "retrieved_top4": [
+        {
+          "chunk_id": "ND_168_2024::dieu_6::khoan_8",
+          "citation": "Khoản 8 Điều 6 Nghị định 168/2024/NĐ-CP",
+          "score": 0.0328,
+          "scope": "clause_only",
+          "has_amendment": false
+        },
+        {
+          "chunk_id": "ND_168_2024::dieu_9::khoan_4",
+          "citation": "Khoản 4 Điều 9 Nghị định 168/2024/NĐ-CP",
+          "score": 0.0318,
+          "scope": "full_article",
+          "has_amendment": false
+        },
+        {
+          "chunk_id": "ND_168_2024::dieu_8::khoan_8",
+          "citation": "Khoản 8 Điều 8 Nghị định 168/2024/NĐ-CP",
+          "score": 0.0318,
+          "scope": "clause_only",
+          "has_amendment": false
+        },
+        {
+          "chunk_id": "ND_168_2024::dieu_7::khoan_5",
+          "citation": "Khoản 5 Điều 7 Nghị định 168/2024/NĐ-CP",
+          "score": 0.0308,
+          "scope": "clause_only",
+          "has_amendment": false
+        }
+      ]
+    },
+    {
+      "id": "DEV_013",
+      "category": "hard_negative",
+      "question": "Người điều khiển xe máy chuyên dùng chạy quá tốc độ quy định trên 20 km/h bị phạt tiền bao nhiêu?",
+      "expected": {
+        "doc_ids": [
+          "ND_168_2024"
+        ],
+        "articles": [
+          "8"
+        ],
+        "clauses": [
+          "6"
+        ],
+        "numbers": [
+          "3.000.000",
+          "5.000.000",
+          "20",
+          "50",
+          "0,25"
+        ]
+      },
+      "art_recall_4": 1.0,
+      "clause_recall_4": 1.0,
+      "number_hit_rate": 1.0,
+      "top1_score": 0.031,
+      "latency_ms": 50.6,
+      "retrieved_top4": [
+        {
+          "chunk_id": "ND_168_2024::dieu_8::khoan_6",
+          "citation": "Khoản 6 Điều 8 Nghị định 168/2024/NĐ-CP",
+          "score": 0.031,
+          "scope": "clause_only",
+          "has_amendment": false
+        },
+        {
+          "chunk_id": "ND_168_2024::dieu_8::khoan_3",
+          "citation": "Khoản 3 Điều 8 Nghị định 168/2024/NĐ-CP",
+          "score": 0.031,
+          "scope": "clause_only",
+          "has_amendment": false
+        },
+        {
+          "chunk_id": "ND_168_2024::dieu_8::khoan_4",
+          "citation": "Khoản 4 Điều 8 Nghị định 168/2024/NĐ-CP",
+          "score": 0.0306,
+          "scope": "clause_only",
+          "has_amendment": false
+        },
+        {
+          "chunk_id": "ND_168_2024::dieu_8::khoan_8",
+          "citation": "Khoản 8 Điều 8 Nghị định 168/2024/NĐ-CP",
+          "score": 0.0301,
+          "scope": "clause_only",
+          "has_amendment": false
+        }
+      ]
+    },
+    {
+      "id": "DEV_014",
+      "category": "hard_negative",
+      "question": "Người điều khiển xe đạp máy buông cả hai tay khi đang chạy trên đường sẽ bị phạt tiền trong khoảng nào?",
+      "expected": {
+        "doc_ids": [
+          "ND_168_2024"
+        ],
+        "articles": [
+          "9"
+        ],
+        "clauses": [
+          "2"
+        ],
+        "numbers": [
+          "150.000",
+          "250.000"
+        ]
+      },
+      "art_recall_4": 1.0,
+      "clause_recall_4": 1.0,
+      "number_hit_rate": 1.0,
+      "top1_score": 0.0328,
+      "latency_ms": 53.5,
+      "retrieved_top4": [
+        {
+          "chunk_id": "ND_168_2024::dieu_9::khoan_2",
+          "citation": "Khoản 2 Điều 9 Nghị định 168/2024/NĐ-CP",
+          "score": 0.0328,
+          "scope": "full_article",
+          "has_amendment": false
+        },
+        {
+          "chunk_id": "ND_168_2024::dieu_7::khoan_11",
+          "citation": "Khoản 11 Điều 7 Nghị định 168/2024/NĐ-CP",
+          "score": 0.0304,
+          "scope": "clause_only",
+          "has_amendment": false
+        },
+        {
+          "chunk_id": "ND_168_2024::dieu_7::khoan_9",
+          "citation": "Khoản 9 Điều 7 Nghị định 168/2024/NĐ-CP",
+          "score": 0.0289,
+          "scope": "clause_only",
+          "has_amendment": false
+        },
+        {
+          "chunk_id": "ND_168_2024::dieu_7::khoan_3",
+          "citation": "Khoản 3 Điều 7 Nghị định 168/2024/NĐ-CP",
+          "score": 0.0284,
+          "scope": "clause_only",
+          "has_amendment": false
+        }
+      ]
+    },
+    {
+      "id": "DEV_015",
+      "category": "hard_negative",
+      "question": "Người điều khiển xe ô tô đi ngược chiều của đường một chiều bị phạt tiền bao nhiêu theo quy định?",
+      "expected": {
+        "doc_ids": [
+          "ND_168_2024"
+        ],
+        "articles": [
+          "6"
+        ],
+        "clauses": [
+          "9"
+        ],
+        "numbers": [
+          "18.000.000",
+          "20.000.000",
+          "50",
+          "80",
+          "0,25",
+          "0,4"
+        ]
+      },
+      "art_recall_4": 1.0,
+      "clause_recall_4": 1.0,
+      "number_hit_rate": 1.0,
+      "top1_score": 0.0325,
+      "latency_ms": 54.3,
+      "retrieved_top4": [
+        {
+          "chunk_id": "ND_168_2024::dieu_7::khoan_7",
+          "citation": "Khoản 7 Điều 7 Nghị định 168/2024/NĐ-CP",
+          "score": 0.0325,
+          "scope": "clause_only",
+          "has_amendment": false
+        },
+        {
+          "chunk_id": "ND_168_2024::dieu_6::khoan_9",
+          "citation": "Khoản 9 Điều 6 Nghị định 168/2024/NĐ-CP",
+          "score": 0.0325,
+          "scope": "clause_only",
+          "has_amendment": false
+        },
+        {
+          "chunk_id": "LUAT_36_2024::dieu_17::khoan_1",
+          "citation": "Khoản 1 Điều 17 Luật 36/2024/QH15",
+          "score": 0.031,
+          "scope": "full_article",
+          "has_amendment": false
+        },
+        {
+          "chunk_id": "ND_168_2024::dieu_6::khoan_3",
+          "citation": "Khoản 3 Điều 6 Nghị định 168/2024/NĐ-CP",
+          "score": 0.0299,
+          "scope": "clause_only",
+          "has_amendment": false
+        }
+      ]
+    },
+    {
+      "id": "DEV_016",
+      "category": "hard_negative",
+      "question": "Mức phạt tiền đối với người điều khiển xe ô tô thực hiện hành vi vi phạm quy định tại khoản 12 Điều 6 mà gây tai nạn giao thông là bao nhiêu?",
+      "expected": {
+        "doc_ids": [
+          "ND_168_2024"
+        ],
+        "articles": [
+          "6"
+        ],
+        "clauses": [
+          "13"
+        ],
+        "numbers": [
+          "50.000.000",
+          "70.000.000"
+        ]
+      },
+      "art_recall_4": 1.0,
+      "clause_recall_4": 1.0,
+      "number_hit_rate": 1.0,
+      "top1_score": 0.0318,
+      "latency_ms": 50.4,
+      "retrieved_top4": [
+        {
+          "chunk_id": "ND_168_2024::dieu_6::khoan_13",
+          "citation": "Khoản 13 Điều 6 Nghị định 168/2024/NĐ-CP",
+          "score": 0.0318,
+          "scope": "clause_only",
+          "has_amendment": false
+        },
+        {
+          "chunk_id": "ND_168_2024::dieu_8::khoan_8",
+          "citation": "Khoản 8 Điều 8 Nghị định 168/2024/NĐ-CP",
+          "score": 0.031,
+          "scope": "clause_only",
+          "has_amendment": false
+        },
+        {
+          "chunk_id": "ND_168_2024::dieu_6::khoan_10",
+          "citation": "Khoản 10 Điều 6 Nghị định 168/2024/NĐ-CP",
+          "score": 0.0306,
+          "scope": "clause_only",
+          "has_amendment": false
+        },
+        {
+          "chunk_id": "ND_168_2024::dieu_7::khoan_10",
+          "citation": "Khoản 10 Điều 7 Nghị định 168/2024/NĐ-CP",
+          "score": 0.0303,
+          "scope": "clause_only",
+          "has_amendment": false
+        }
+      ]
+    },
+    {
+      "id": "DEV_017",
+      "category": "hard_negative",
+      "question": "Người điều khiển xe máy chuyên dùng không chấp hành hiệu lệnh, chỉ dẫn của biển báo hiệu, vạch kẻ đường thì bị phạt tiền trong khoảng nào?",
+      "expected": {
+        "doc_ids": [
+          "ND_168_2024"
+        ],
+        "articles": [
+          "8"
+        ],
+        "clauses": [
+          "1"
+        ],
+        "numbers": [
+          "400.000",
+          "600.000"
+        ]
+      },
+      "art_recall_4": 1.0,
+      "clause_recall_4": 1.0,
+      "number_hit_rate": 1.0,
+      "top1_score": 0.0325,
+      "latency_ms": 54.7,
+      "retrieved_top4": [
+        {
+          "chunk_id": "ND_168_2024::dieu_8::khoan_1",
+          "citation": "Khoản 1 Điều 8 Nghị định 168/2024/NĐ-CP",
+          "score": 0.0325,
+          "scope": "clause_only",
+          "has_amendment": false
+        },
+        {
+          "chunk_id": "ND_168_2024::dieu_8::khoan_5",
+          "citation": "Khoản 5 Điều 8 Nghị định 168/2024/NĐ-CP",
+          "score": 0.0296,
+          "scope": "clause_only",
+          "has_amendment": false
+        },
+        {
+          "chunk_id": "ND_168_2024::dieu_8::khoan_7",
+          "citation": "Khoản 7 Điều 8 Nghị định 168/2024/NĐ-CP",
+          "score": 0.0292,
+          "scope": "clause_only",
+          "has_amendment": false
+        },
+        {
+          "chunk_id": "ND_168_2024::dieu_6::khoan_1",
+          "citation": "Khoản 1 Điều 6 Nghị định 168/2024/NĐ-CP",
+          "score": 0.029,
+          "scope": "clause_only",
+          "has_amendment": false
+        }
+      ]
+    },
+    {
+      "id": "DEV_018",
+      "category": "hard_negative",
+      "question": "Người điều khiển xe ô tô không đi đúng làn đường gây tai nạn giao thông sẽ bị phạt tiền trong khung nào?",
+      "expected": {
+        "doc_ids": [
+          "ND_168_2024"
+        ],
+        "articles": [
+          "6"
+        ],
+        "clauses": [
+          "10"
+        ],
+        "numbers": [
+          "20.000.000",
+          "22.000.000"
+        ]
+      },
+      "art_recall_4": 1.0,
+      "clause_recall_4": 1.0,
+      "number_hit_rate": 1.0,
+      "top1_score": 0.032,
+      "latency_ms": 50.1,
+      "retrieved_top4": [
+        {
+          "chunk_id": "ND_168_2024::dieu_8::khoan_8",
+          "citation": "Khoản 8 Điều 8 Nghị định 168/2024/NĐ-CP",
+          "score": 0.032,
+          "scope": "clause_only",
+          "has_amendment": false
+        },
+        {
+          "chunk_id": "ND_168_2024::dieu_7::khoan_10",
+          "citation": "Khoản 10 Điều 7 Nghị định 168/2024/NĐ-CP",
+          "score": 0.0306,
+          "scope": "clause_only",
+          "has_amendment": false
+        },
+        {
+          "chunk_id": "ND_168_2024::dieu_6::khoan_10",
+          "citation": "Khoản 10 Điều 6 Nghị định 168/2024/NĐ-CP",
+          "score": 0.0286,
+          "scope": "clause_only",
+          "has_amendment": false
+        },
+        {
+          "chunk_id": "ND_168_2024::dieu_6::khoan_2",
+          "citation": "Khoản 2 Điều 6 Nghị định 168/2024/NĐ-CP",
+          "score": 0.0283,
+          "scope": "clause_only",
+          "has_amendment": false
+        }
+      ]
+    },
+    {
+      "id": "DEV_019",
+      "category": "hard_negative",
+      "question": "Người điều khiển xe máy chuyên dùng thực hiện hành vi chạy quá tốc độ quy định từ 10 km/h đến 20 km/h bị phạt tiền trong khoảng nào?",
+      "expected": {
+        "doc_ids": [
+          "ND_168_2024"
+        ],
+        "articles": [
+          "8"
+        ],
+        "clauses": [
+          "4"
+        ],
+        "numbers": [
+          "1.000.000",
+          "2.000.000",
+          "10",
+          "20"
+        ]
+      },
+      "art_recall_4": 1.0,
+      "clause_recall_4": 1.0,
+      "number_hit_rate": 1.0,
+      "top1_score": 0.032,
+      "latency_ms": 51.6,
+      "retrieved_top4": [
+        {
+          "chunk_id": "ND_168_2024::dieu_8::khoan_3",
+          "citation": "Khoản 3 Điều 8 Nghị định 168/2024/NĐ-CP",
+          "score": 0.032,
+          "scope": "clause_only",
+          "has_amendment": false
+        },
+        {
+          "chunk_id": "ND_168_2024::dieu_8::khoan_4",
+          "citation": "Khoản 4 Điều 8 Nghị định 168/2024/NĐ-CP",
+          "score": 0.0311,
+          "scope": "clause_only",
+          "has_amendment": false
+        },
+        {
+          "chunk_id": "ND_168_2024::dieu_8::khoan_6",
+          "citation": "Khoản 6 Điều 8 Nghị định 168/2024/NĐ-CP",
+          "score": 0.0306,
+          "scope": "clause_only",
+          "has_amendment": false
+        },
+        {
+          "chunk_id": "ND_168_2024::dieu_7::khoan_4",
+          "citation": "Khoản 4 Điều 7 Nghị định 168/2024/NĐ-CP",
+          "score": 0.0299,
+          "scope": "clause_only",
+          "has_amendment": false
+        }
+      ]
+    },
+    {
+      "id": "DEV_020",
+      "category": "hard_negative",
+      "question": "Người điều khiển xe mô tô đi vào khu vực cấm hoặc đường có biển báo cấm đối với loại phương tiện đang điều khiển bị xử phạt như thế nào?",
+      "expected": {
+        "doc_ids": [
+          "ND_168_2024"
+        ],
+        "articles": [
+          "7"
+        ],
+        "clauses": [
+          "6"
+        ],
+        "numbers": [
+          "2.000.000",
+          "3.000.000",
+          "50",
+          "0,25"
+        ]
+      },
+      "art_recall_4": 1.0,
+      "clause_recall_4": 1.0,
+      "number_hit_rate": 1.0,
+      "top1_score": 0.0325,
+      "latency_ms": 51.9,
+      "retrieved_top4": [
+        {
+          "chunk_id": "ND_168_2024::dieu_7::khoan_6",
+          "citation": "Khoản 6 Điều 7 Nghị định 168/2024/NĐ-CP",
+          "score": 0.0325,
+          "scope": "clause_only",
+          "has_amendment": false
+        },
+        {
+          "chunk_id": "ND_168_2024::dieu_7::khoan_7",
+          "citation": "Khoản 7 Điều 7 Nghị định 168/2024/NĐ-CP",
+          "score": 0.0302,
+          "scope": "clause_only",
+          "has_amendment": false
+        },
+        {
+          "chunk_id": "ND_168_2024::dieu_8::khoan_4",
+          "citation": "Khoản 4 Điều 8 Nghị định 168/2024/NĐ-CP",
+          "score": 0.0302,
+          "scope": "clause_only",
+          "has_amendment": false
+        },
+        {
+          "chunk_id": "ND_168_2024::dieu_8::khoan_6",
+          "citation": "Khoản 6 Điều 8 Nghị định 168/2024/NĐ-CP",
+          "score": 0.0298,
+          "scope": "clause_only",
+          "has_amendment": false
+        }
+      ]
+    },
+    {
+      "id": "DEV_021",
+      "category": "regulation_circular",
+      "question": "Đối với các đơn vị và địa phương đã được trang bị hệ thống cơ sở dữ liệu quản lý hoạt động tuần tra, kiểm soát trên môi trường điện tử thì việc xây dựng, phê duyệt và lưu trữ kế hoạch tuần tra, kiểm soát được thực hiện như thế nào?",
+      "expected": {
+        "doc_ids": [
+          "TT_73_2024_BCA"
+        ],
+        "articles": [
+          "10"
+        ],
+        "clauses": [
+          "5"
+        ],
+        "numbers": []
+      },
+      "art_recall_4": 1.0,
+      "clause_recall_4": 1.0,
+      "number_hit_rate": null,
+      "top1_score": 0.0328,
+      "latency_ms": 51.5,
+      "retrieved_top4": [
+        {
+          "chunk_id": "TT_73_2024_BCA::dieu_10::khoan_5",
+          "citation": "Khoản 5 Điều 10 Thông tư 73/2024/TT-BCA",
+          "score": 0.0328,
+          "scope": "full_article",
+          "has_amendment": false
+        },
+        {
+          "chunk_id": "TT_13_2025_BCA::dieu_3::khoan_0",
+          "citation": "Điều 3 Thông tư 13/2025/TT-BCA",
+          "score": 0.0315,
+          "scope": "full_article",
+          "has_amendment": false
+        },
+        {
+          "chunk_id": "TT_73_2024_BCA::dieu_20::khoan_4",
+          "citation": "Khoản 4 Điều 20 Thông tư 73/2024/TT-BCA",
+          "score": 0.0315,
+          "scope": "full_article",
+          "has_amendment": false
+        },
+        {
+          "chunk_id": "TT_73_2024_BCA::dieu_11::khoan_1",
+          "citation": "Khoản 1 Điều 11 Thông tư 73/2024/TT-BCA",
+          "score": 0.0304,
+          "scope": "full_article",
+          "has_amendment": false
+        }
+      ]
+    },
+    {
+      "id": "DEV_022",
+      "category": "regulation_circular",
+      "question": "Việc niêm phong tang vật và phương tiện vi phạm hành chính bị tạm giữ trong quá trình tuần tra, kiểm soát được thực hiện theo quy định tại những văn bản nào?",
+      "expected": {
+        "doc_ids": [
+          "TT_73_2024_BCA"
+        ],
+        "articles": [
+          "18"
+        ],
+        "clauses": [],
+        "numbers": [
+          "125",
+          "2020",
+          "118",
+          "2021"
+        ]
+      },
+      "art_recall_4": 1.0,
+      "clause_recall_4": 1.0,
+      "number_hit_rate": 1.0,
+      "top1_score": 0.0325,
+      "latency_ms": 51.7,
+      "retrieved_top4": [
+        {
+          "chunk_id": "TT_73_2024_BCA::dieu_17::khoan_2_p1",
+          "citation": "Khoản 2 Điều 17 Thông tư 73/2024/TT-BCA",
+          "score": 0.0325,
+          "scope": "full_article",
+          "has_amendment": false
+        },
+        {
+          "chunk_id": "TT_73_2024_BCA::dieu_18::khoan_0",
+          "citation": "Điều 18 Thông tư 73/2024/TT-BCA",
+          "score": 0.0313,
+          "scope": "full_article",
+          "has_amendment": false
+        },
+        {
+          "chunk_id": "TT_73_2024_BCA::dieu_16::khoan_1",
+          "citation": "Khoản 1 Điều 16 Thông tư 73/2024/TT-BCA",
+          "score": 0.0313,
+          "scope": "full_article",
+          "has_amendment": false
+        },
+        {
+          "chunk_id": "TT_73_2024_BCA::dieu_21::khoan_2",
+          "citation": "Khoản 2 Điều 21 Thông tư 73/2024/TT-BCA",
+          "score": 0.0297,
+          "scope": "full_article",
+          "has_amendment": false
+        }
+      ]
+    },
+    {
+      "id": "DEV_023",
+      "category": "regulation_circular",
+      "question": "Theo Thông tư 13/2025/TT-BCA, các mẫu số chứng nhận đăng ký xe và biển số nào ban hành kèm theo Thông tư 79/2024/TT-BCA được thay thế?",
+      "expected": {
+        "doc_ids": [
+          "TT_13_2025_BCA"
+        ],
+        "articles": [
+          "12"
+        ],
+        "clauses": [
+          "12"
+        ],
+        "numbers": []
+      },
+      "art_recall_4": 1.0,
+      "clause_recall_4": 1.0,
+      "number_hit_rate": null,
+      "top1_score": 0.0328,
+      "latency_ms": 55.3,
+      "retrieved_top4": [
+        {
+          "chunk_id": "TT_13_2025_BCA::dieu_12::khoan_12",
+          "citation": "Khoản 12 Điều 12 Thông tư 13/2025/TT-BCA",
+          "score": 0.0328,
+          "scope": "full_article",
+          "has_amendment": false
+        },
+        {
+          "chunk_id": "TT_51_2025_BCA::dieu_1::khoan_4",
+          "citation": "Khoản 4 Điều 1 Thông tư 51/2025/TT-BCA",
+          "score": 0.032,
+          "scope": "full_article",
+          "has_amendment": false
+        },
+        {
+          "chunk_id": "TT_13_2025_BCA::dieu_9::khoan_2",
+          "citation": "Khoản 2 Điều 9 Thông tư 13/2025/TT-BCA",
+          "score": 0.0308,
+          "scope": "full_article",
+          "has_amendment": false
+        },
+        {
+          "chunk_id": "TT_13_2025_BCA::dieu_11::khoan_8",
+          "citation": "Khoản 8 Điều 11 Thông tư 13/2025/TT-BCA",
+          "score": 0.0299,
+          "scope": "clause_only",
+          "has_amendment": false
+        }
+      ]
+    },
+    {
+      "id": "DEV_024",
+      "category": "regulation_circular",
+      "question": "Đối với xe đã đăng ký tạm thời để chạy thử nghiệm trên đường giao thông công cộng trước ngày Thông tư 79/2024/TT-BCA có hiệu lực nếu chủ xe có nhu cầu thì xử lý như thế nào?",
+      "expected": {
+        "doc_ids": [
+          "TT_79_2024_BCA"
+        ],
+        "articles": [
+          "39"
+        ],
+        "clauses": [
+          "4"
+        ],
+        "numbers": []
+      },
+      "art_recall_4": 1.0,
+      "clause_recall_4": 1.0,
+      "number_hit_rate": null,
+      "top1_score": 0.0328,
+      "latency_ms": 75.4,
+      "retrieved_top4": [
+        {
+          "chunk_id": "TT_79_2024_BCA::dieu_39::khoan_4",
+          "citation": "Khoản 4 Điều 39 Thông tư 79/2024/TT-BCA",
+          "score": 0.0328,
+          "scope": "full_article",
+          "has_amendment": false
+        },
+        {
+          "chunk_id": "TT_79_2024_BCA::dieu_22::khoan_4",
+          "citation": "Khoản 4 Điều 22 Thông tư 79/2024/TT-BCA",
+          "score": 0.0315,
+          "scope": "full_article",
+          "has_amendment": false
+        },
+        {
+          "chunk_id": "TT_79_2024_BCA::dieu_24::khoan_3",
+          "citation": "Khoản 3 Điều 24 Thông tư 79/2024/TT-BCA",
+          "score": 0.0315,
+          "scope": "full_article",
+          "has_amendment": false
+        },
+        {
+          "chunk_id": "TT_79_2024_BCA::dieu_23::khoan_1",
+          "citation": "Khoản 1 Điều 23 Thông tư 79/2024/TT-BCA",
+          "score": 0.0308,
+          "scope": "full_article",
+          "has_amendment": false
+        }
+      ]
+    },
+    {
+      "id": "DEV_025",
+      "category": "regulation_circular",
+      "question": "Khi vượt xe trong khu đông dân cư vào khung giờ ban đêm từ 22 giờ hôm trước đến 5 giờ sáng hôm sau, người điều khiển xe xin vượt được phép sử dụng tín hiệu cảnh báo nào theo quy định?",
+      "expected": {
+        "doc_ids": [
+          "LUAT_36_2024"
+        ],
+        "articles": [
+          "14"
+        ],
+        "clauses": [
+          "5"
+        ],
+        "numbers": [
+          "22",
+          "05"
+        ]
+      },
+      "art_recall_4": 1.0,
+      "clause_recall_4": 1.0,
+      "number_hit_rate": 1.0,
+      "top1_score": 0.0328,
+      "latency_ms": 52.8,
+      "retrieved_top4": [
+        {
+          "chunk_id": "LUAT_36_2024::dieu_14::khoan_5",
+          "citation": "Khoản 5 Điều 14 Luật 36/2024/QH15",
+          "score": 0.0328,
+          "scope": "full_article",
+          "has_amendment": false
+        },
+        {
+          "chunk_id": "LUAT_36_2024::dieu_21::khoan_2",
+          "citation": "Khoản 2 Điều 21 Luật 36/2024/QH15",
+          "score": 0.0323,
+          "scope": "full_article",
+          "has_amendment": false
+        },
+        {
+          "chunk_id": "ND_168_2024::dieu_7::khoan_1",
+          "citation": "Khoản 1 Điều 7 Nghị định 168/2024/NĐ-CP",
+          "score": 0.0308,
+          "scope": "clause_only",
+          "has_amendment": false
+        },
+        {
+          "chunk_id": "ND_168_2024::dieu_6::khoan_1",
+          "citation": "Khoản 1 Điều 6 Nghị định 168/2024/NĐ-CP",
+          "score": 0.0299,
+          "scope": "clause_only",
+          "has_amendment": false
+        }
+      ]
+    },
+    {
+      "id": "DEV_026",
+      "category": "regulation_circular",
+      "question": "Khi xe chưa đăng ký bị mất toàn bộ hoặc một phần giấy tờ thì chủ xe cần được cán bộ đăng ký xe hướng dẫn giải quyết như thế nào đối với phần giấy tờ bị mất?",
+      "expected": {
+        "doc_ids": [
+          "TT_79_2024_BCA"
+        ],
+        "articles": [
+          "33"
+        ],
+        "clauses": [
+          "18"
+        ],
+        "numbers": []
+      },
+      "art_recall_4": 1.0,
+      "clause_recall_4": 1.0,
+      "number_hit_rate": null,
+      "top1_score": 0.0328,
+      "latency_ms": 58.7,
+      "retrieved_top4": [
+        {
+          "chunk_id": "TT_79_2024_BCA::dieu_33::khoan_18",
+          "citation": "Khoản 18 Điều 33 Thông tư 79/2024/TT-BCA",
+          "score": 0.0328,
+          "scope": "clause_only",
+          "has_amendment": false
+        },
+        {
+          "chunk_id": "TT_79_2024_BCA::dieu_14::khoan_2",
+          "citation": "Khoản 2 Điều 14 Thông tư 79/2024/TT-BCA",
+          "score": 0.0313,
+          "scope": "full_article",
+          "has_amendment": false
+        },
+        {
+          "chunk_id": "TT_79_2024_BCA::dieu_16::khoan_1",
+          "citation": "Khoản 1 Điều 16 Thông tư 79/2024/TT-BCA",
+          "score": 0.0289,
+          "scope": "full_article",
+          "has_amendment": false
+        },
+        {
+          "chunk_id": "TT_79_2024_BCA::dieu_33::khoan_7",
+          "citation": "Khoản 7 Điều 33 Thông tư 79/2024/TT-BCA",
+          "score": 0.0282,
+          "scope": "clause_only",
+          "has_amendment": false
+        }
+      ]
+    },
+    {
+      "id": "DEV_027",
+      "category": "regulation_circular",
+      "question": "Khi tham gia giao thông trên đường bộ ngoài đường cao tốc, xe chở hàng bốn bánh có gắn động cơ được phép chạy với tốc độ khai thác tối đa là bao nhiêu?",
+      "expected": {
+        "doc_ids": [
+          "TT_38_2024_BGTVT"
+        ],
+        "articles": [
+          "8"
+        ],
+        "clauses": [],
+        "numbers": [
+          "50"
+        ]
+      },
+      "art_recall_4": 1.0,
+      "clause_recall_4": 1.0,
+      "number_hit_rate": 1.0,
+      "top1_score": 0.0328,
+      "latency_ms": 53.3,
+      "retrieved_top4": [
+        {
+          "chunk_id": "TT_38_2024_BGTVT::dieu_8::khoan_0",
+          "citation": "Điều 8 Thông tư 38/2024/TT-BGTVT",
+          "score": 0.0328,
+          "scope": "full_article",
+          "has_amendment": false
+        },
+        {
+          "chunk_id": "LUAT_36_2024::dieu_34::khoan_1",
+          "citation": "Khoản 1 Điều 34 Luật 36/2024/QH15",
+          "score": 0.0315,
+          "scope": "full_article",
+          "has_amendment": false
+        },
+        {
+          "chunk_id": "TT_38_2024_BGTVT::dieu_6::khoan_0",
+          "citation": "Điều 6 Thông tư 38/2024/TT-BGTVT",
+          "score": 0.0315,
+          "scope": "full_article",
+          "has_amendment": false
+        },
+        {
+          "chunk_id": "TT_38_2024_BGTVT::dieu_7::khoan_0",
+          "citation": "Điều 7 Thông tư 38/2024/TT-BGTVT",
+          "score": 0.0315,
+          "scope": "full_article",
+          "has_amendment": false
+        }
+      ]
+    },
+    {
+      "id": "DEV_028",
+      "category": "regulation_circular",
+      "question": "Kết thúc kỳ sát hạch lái xe, biên bản tổng hợp kết quả sát hạch của thí sinh đạt kết quả sẽ được xử lý ra sao để người đạt kết quả bảo quản và cơ quan công an quản lý?",
+      "expected": {
+        "doc_ids": [
+          "TT_108_2026_BCA"
+        ],
+        "articles": [
+          "10"
+        ],
+        "clauses": [
+          "3"
+        ],
+        "numbers": []
+      },
+      "art_recall_4": 1.0,
+      "clause_recall_4": 1.0,
+      "number_hit_rate": null,
+      "top1_score": 0.0328,
+      "latency_ms": 71.8,
+      "retrieved_top4": [
+        {
+          "chunk_id": "TT_108_2026_BCA::dieu_10::khoan_3",
+          "citation": "Khoản 3 Điều 10 Thông tư 108/2026/TT-BCA",
+          "score": 0.0328,
+          "scope": "full_article",
+          "has_amendment": false
+        },
+        {
+          "chunk_id": "TT_108_2026_BCA::dieu_17::khoan_1",
+          "citation": "Khoản 1 Điều 17 Thông tư 108/2026/TT-BCA",
+          "score": 0.0318,
+          "scope": "full_article",
+          "has_amendment": false
+        },
+        {
+          "chunk_id": "TT_108_2026_BCA::dieu_12::khoan_1",
+          "citation": "Khoản 1 Điều 12 Thông tư 108/2026/TT-BCA",
+          "score": 0.0313,
+          "scope": "full_article",
+          "has_amendment": false
+        },
+        {
+          "chunk_id": "TT_108_2026_BCA::dieu_6::khoan_5",
+          "citation": "Khoản 5 Điều 6 Thông tư 108/2026/TT-BCA",
+          "score": 0.0303,
+          "scope": "full_article",
+          "has_amendment": false
+        }
+      ]
+    },
+    {
+      "id": "DEV_029",
+      "category": "temporal_amendment",
+      "question": "Theo Thông tư sửa đổi áp dụng từ tháng 7 năm 2025, cụm từ chỉ Ủy ban nhân dân và cơ quan chuyên môn tại Phụ lục và điều khoản liên quan được sửa thành gì?",
+      "expected": {
+        "doc_ids": [
+          "TT_51_2025_BCA"
+        ],
+        "articles": [
+          "1"
+        ],
+        "clauses": [
+          "3"
+        ],
+        "numbers": []
+      },
+      "art_recall_4": 1.0,
+      "clause_recall_4": 1.0,
+      "number_hit_rate": null,
+      "top1_score": 0.0328,
+      "latency_ms": 52.0,
+      "retrieved_top4": [
+        {
+          "chunk_id": "TT_51_2025_BCA::dieu_1::khoan_3",
+          "citation": "Khoản 3 Điều 1 Thông tư 51/2025/TT-BCA",
+          "score": 0.0328,
+          "scope": "full_article",
+          "has_amendment": false
+        },
+        {
+          "chunk_id": "TT_13_2025_BCA::dieu_10::khoan_4",
+          "citation": "Khoản 4 Điều 10 Thông tư 13/2025/TT-BCA",
+          "score": 0.0295,
+          "scope": "full_article",
+          "has_amendment": false
+        },
+        {
+          "chunk_id": "LUAT_118_2025::dieu_11::khoan_3",
+          "citation": "Khoản 3 Điều 11 Luật 118/2025/QH15",
+          "score": 0.0277,
+          "scope": "full_article",
+          "has_amendment": false
+        },
+        {
+          "chunk_id": "TT_79_2024_BCA::dieu_34::khoan_1",
+          "citation": "Khoản 1 Điều 34 Thông tư 79/2024/TT-BCA",
+          "score": 0.0272,
+          "scope": "full_article",
+          "has_amendment": false
+        }
+      ]
+    },
+    {
+      "id": "DEV_030",
+      "category": "temporal_amendment",
+      "question": "Theo quy định mới sửa đổi có hiệu lực từ ngày 01 tháng 7 năm 2026, việc kiểm định và cấp giấy chứng nhận an toàn kỹ thuật đối với xe cơ giới cải tạo do ai thực hiện?",
+      "expected": {
+        "doc_ids": [
+          "LUAT_118_2025"
+        ],
+        "articles": [
+          "7"
+        ],
+        "clauses": [
+          "8"
+        ],
+        "numbers": []
+      },
+      "art_recall_4": 1.0,
+      "clause_recall_4": 1.0,
+      "number_hit_rate": null,
+      "top1_score": 0.0325,
+      "latency_ms": 52.9,
+      "retrieved_top4": [
+        {
+          "chunk_id": "LUAT_118_2025::dieu_7::khoan_8",
+          "citation": "Khoản 8 Điều 7 Luật 118/2025/QH15",
+          "score": 0.0325,
+          "scope": "clause_only",
+          "has_amendment": false
+        },
+        {
+          "chunk_id": "LUAT_118_2025::dieu_7::khoan_9",
+          "citation": "Khoản 9 Điều 7 Luật 118/2025/QH15",
+          "score": 0.0323,
+          "scope": "clause_only",
+          "has_amendment": false
+        },
+        {
+          "chunk_id": "LUAT_118_2025::dieu_7::khoan_7",
+          "citation": "Khoản 7 Điều 7 Luật 118/2025/QH15",
+          "score": 0.0311,
+          "scope": "clause_only",
+          "has_amendment": false
+        },
+        {
+          "chunk_id": "LUAT_36_2024::dieu_42::khoan_5",
+          "citation": "Khoản 5 Điều 42 Luật 36/2024/QH15",
+          "score": 0.031,
+          "scope": "full_article",
+          "has_amendment": false
+        }
+      ]
+    },
+    {
+      "id": "DEV_031",
+      "category": "temporal_amendment",
+      "question": "Theo quy định sửa đổi có hiệu lực từ tháng 8 năm 2026, hành vi chở hàng vượt phía trước hoặc phía sau thùng xe vượt quá tỷ lệ chiều dài nào thì được coi là vi phạm?",
+      "expected": {
+        "doc_ids": [
+          "ND_238_2026"
+        ],
+        "articles": [
+          "8"
+        ],
+        "clauses": [
+          "1"
+        ],
+        "numbers": [
+          "10"
+        ]
+      },
+      "art_recall_4": 1.0,
+      "clause_recall_4": 1.0,
+      "number_hit_rate": 1.0,
+      "top1_score": 0.0328,
+      "latency_ms": 53.6,
+      "retrieved_top4": [
+        {
+          "chunk_id": "ND_238_2026::dieu_8::khoan_1",
+          "citation": "Khoản 1 Điều 8 Nghị định 238/2026/NĐ-CP",
+          "score": 0.0328,
+          "scope": "full_article",
+          "has_amendment": false
+        },
+        {
+          "chunk_id": "ND_168_2024::dieu_36::khoan_2",
+          "citation": "Khoản 2 Điều 36 Nghị định 168/2024/NĐ-CP",
+          "score": 0.0308,
+          "scope": "full_article",
+          "has_amendment": false
+        },
+        {
+          "chunk_id": "LUAT_36_2024::dieu_49::khoan_1",
+          "citation": "Khoản 1 Điều 49 Luật 36/2024/QH15",
+          "score": 0.0299,
+          "scope": "full_article",
+          "has_amendment": false
+        },
+        {
+          "chunk_id": "ND_168_2024::dieu_21::khoan_2",
+          "citation": "Khoản 2 Điều 21 Nghị định 168/2024/NĐ-CP",
+          "score": 0.0295,
+          "scope": "clause_only",
+          "has_amendment": false
+        }
+      ]
+    },
+    {
+      "id": "DEV_032",
+      "category": "temporal_amendment",
+      "question": "Tính đến tháng 7 năm 2025, theo quy định đã sửa đổi, cơ quan nào có thẩm quyền đăng ký xe ô tô, mô tô và xe máy chuyên dùng của tổ chức, cá nhân có trụ sở, cư trú trong tỉnh, thành phố?",
+      "expected": {
+        "doc_ids": [
+          "TT_51_2025_BCA"
+        ],
+        "articles": [
+          "1"
+        ],
+        "clauses": [
+          "2"
+        ],
+        "numbers": []
+      },
+      "art_recall_4": 1.0,
+      "clause_recall_4": 1.0,
+      "number_hit_rate": null,
+      "top1_score": 0.0328,
+      "latency_ms": 54.0,
+      "retrieved_top4": [
+        {
+          "chunk_id": "TT_51_2025_BCA::dieu_1::khoan_2",
+          "citation": "Khoản 2 Điều 1 Thông tư 51/2025/TT-BCA",
+          "score": 0.0328,
+          "scope": "full_article",
+          "has_amendment": false
+        },
+        {
+          "chunk_id": "TT_13_2025_BCA::dieu_12::khoan_4",
+          "citation": "Khoản 4 Điều 12 Thông tư 13/2025/TT-BCA",
+          "score": 0.032,
+          "scope": "full_article",
+          "has_amendment": false
+        },
+        {
+          "chunk_id": "TT_79_2024_BCA::dieu_4::khoan_4",
+          "citation": "Khoản 4 Điều 4 Thông tư 79/2024/TT-BCA",
+          "score": 0.031,
+          "scope": "full_article",
+          "has_amendment": false
+        }
+      ]
+    },
+    {
+      "id": "DEV_033",
+      "category": "temporal_amendment",
+      "question": "Theo quy định mới tại Nghị định 238/2026/NĐ-CP tính đến tháng 8/2026, Trưởng Công an cấp xã có quyền phạt tiền đến bao nhiêu khi giải quyết vi phạm hành chính?",
+      "expected": {
+        "doc_ids": [
+          "ND_238_2026"
+        ],
+        "articles": [
+          "14"
+        ],
+        "clauses": [
+          "4"
+        ],
+        "numbers": [
+          "37.500.000"
+        ]
+      },
+      "art_recall_4": 1.0,
+      "clause_recall_4": 1.0,
+      "number_hit_rate": 1.0,
+      "top1_score": 0.0323,
+      "latency_ms": 52.7,
+      "retrieved_top4": [
+        {
+          "chunk_id": "ND_238_2026::dieu_14::khoan_4",
+          "citation": "Khoản 4 Điều 14 Nghị định 238/2026/NĐ-CP",
+          "score": 0.0323,
+          "scope": "full_article",
+          "has_amendment": false
+        },
+        {
+          "chunk_id": "ND_238_2026::dieu_13::khoan_1",
+          "citation": "Khoản 1 Điều 13 Nghị định 238/2026/NĐ-CP",
+          "score": 0.0304,
+          "scope": "full_article",
+          "has_amendment": false
+        },
+        {
+          "chunk_id": "ND_168_2024::dieu_43::khoan_4",
+          "citation": "Khoản 4 Điều 43 Nghị định 168/2024/NĐ-CP",
+          "score": 0.0299,
+          "scope": "full_article",
+          "has_amendment": false
+        },
+        {
+          "chunk_id": "TT_13_2025_BCA::dieu_11::khoan_1",
+          "citation": "Khoản 1 Điều 11 Thông tư 13/2025/TT-BCA",
+          "score": 0.0289,
+          "scope": "clause_only",
+          "has_amendment": false
+        }
+      ]
+    },
+    {
+      "id": "DEV_034",
+      "category": "temporal_amendment",
+      "question": "Tính đến tháng 7 năm 2026, theo Luật sửa đổi, Bộ trưởng Bộ Giáo dục và Đào tạo có thẩm quyền quy định về vấn đề gì liên quan đến chứng chỉ điều khiển xe máy chuyên dùng?",
+      "expected": {
+        "doc_ids": [
+          "LUAT_118_2025"
+        ],
+        "articles": [
+          "7"
+        ],
+        "clauses": [
+          "14"
+        ],
+        "numbers": []
+      },
+      "art_recall_4": 1.0,
+      "clause_recall_4": 1.0,
+      "number_hit_rate": null,
+      "top1_score": 0.0312,
+      "latency_ms": 52.6,
+      "retrieved_top4": [
+        {
+          "chunk_id": "TT_79_2024_BCA::dieu_39::khoan_7",
+          "citation": "Khoản 7 Điều 39 Thông tư 79/2024/TT-BCA",
+          "score": 0.0312,
+          "scope": "full_article",
+          "has_amendment": false
+        },
+        {
+          "chunk_id": "LUAT_36_2024::dieu_63::khoan_4",
+          "citation": "Khoản 4 Điều 63 Luật 36/2024/QH15",
+          "score": 0.0311,
+          "scope": "full_article",
+          "has_amendment": false
+        },
+        {
+          "chunk_id": "LUAT_118_2025::dieu_7::khoan_14",
+          "citation": "Khoản 14 Điều 7 Luật 118/2025/QH15",
+          "score": 0.0294,
+          "scope": "clause_only",
+          "has_amendment": false
+        },
+        {
+          "chunk_id": "TT_13_2025_BCA::dieu_7::khoan_7",
+          "citation": "Khoản 7 Điều 7 Thông tư 13/2025/TT-BCA",
+          "score": 0.0274,
+          "scope": "full_article",
+          "has_amendment": false
+        }
+      ]
+    },
+    {
+      "id": "DEV_035",
+      "category": "temporal_amendment",
+      "question": "Khi gặp khó khăn, vướng mắc trong quá trình triển khai Thông tư 51/2025/TT-BCA (sửa đổi Thông tư 79/2024/TT-BCA), Công an các đơn vị, địa phương phải báo cáo về cơ quan nào để được hướng dẫn?",
+      "expected": {
+        "doc_ids": [
+          "TT_51_2025_BCA"
+        ],
+        "articles": [
+          "3"
+        ],
+        "clauses": [
+          "2"
+        ],
+        "numbers": []
+      },
+      "art_recall_4": 1.0,
+      "clause_recall_4": 1.0,
+      "number_hit_rate": null,
+      "top1_score": 0.0323,
+      "latency_ms": 53.4,
+      "retrieved_top4": [
+        {
+          "chunk_id": "TT_13_2025_BCA::dieu_14::khoan_4",
+          "citation": "Khoản 4 Điều 14 Thông tư 13/2025/TT-BCA",
+          "score": 0.0323,
+          "scope": "full_article",
+          "has_amendment": false
+        },
+        {
+          "chunk_id": "TT_51_2025_BCA::dieu_3::khoan_2",
+          "citation": "Khoản 2 Điều 3 Thông tư 51/2025/TT-BCA",
+          "score": 0.0323,
+          "scope": "full_article",
+          "has_amendment": false
+        },
+        {
+          "chunk_id": "TT_79_2024_BCA::dieu_40::khoan_3",
+          "citation": "Khoản 3 Điều 40 Thông tư 79/2024/TT-BCA",
+          "score": 0.0318,
+          "scope": "full_article",
+          "has_amendment": false
+        },
+        {
+          "chunk_id": "TT_73_2024_BCA::dieu_33::khoan_3",
+          "citation": "Khoản 3 Điều 33 Thông tư 73/2024/TT-BCA",
+          "score": 0.0318,
+          "scope": "full_article",
+          "has_amendment": false
+        }
+      ]
+    },
+    {
+      "id": "DEV_036",
+      "category": "temporal_amendment",
+      "question": "Theo quy định hiện hành sau khi được sửa đổi bởi Luật số 118/2025/QH15, xe cứu thương đang làm nhiệm vụ cấp cứu phải có đặc điểm đèn nhấp nháy màu gì?",
+      "expected": {
+        "doc_ids": [
+          "LUAT_118_2025"
+        ],
+        "articles": [
+          "7"
+        ],
+        "clauses": [
+          "4"
+        ],
+        "numbers": []
+      },
+      "art_recall_4": 1.0,
+      "clause_recall_4": 1.0,
+      "number_hit_rate": null,
+      "top1_score": 0.0328,
+      "latency_ms": 55.4,
+      "retrieved_top4": [
+        {
+          "chunk_id": "LUAT_118_2025::dieu_7::khoan_4",
+          "citation": "Khoản 4 Điều 7 Luật 118/2025/QH15",
+          "score": 0.0328,
+          "scope": "clause_only",
+          "has_amendment": false
+        },
+        {
+          "chunk_id": "LUAT_36_2024::dieu_27::khoan_3",
+          "citation": "Khoản 3 Điều 27 Luật 36/2024/QH15",
+          "score": 0.0323,
+          "scope": "full_article",
+          "has_amendment": false
+        },
+        {
+          "chunk_id": "LUAT_36_2024::dieu_11::khoan_4",
+          "citation": "Khoản 4 Điều 11 Luật 36/2024/QH15",
+          "score": 0.0308,
+          "scope": "full_article",
+          "has_amendment": false
+        },
+        {
+          "chunk_id": "LUAT_118_2025::dieu_7::khoan_6",
+          "citation": "Khoản 6 Điều 7 Luật 118/2025/QH15",
+          "score": 0.0276,
+          "scope": "clause_only",
+          "has_amendment": false
+        }
+      ]
+    },
+    {
+      "id": "DEV_037",
+      "category": "direct_article_crossref",
+      "question": "Theo Điều 10 Thông tư 38/2024/TT-BGTVT, cơ quan có thẩm quyền quy định tại khoản 3 Điều này quyết định đặt biển báo tốc độ khai thác trong những trường hợp nào?",
+      "expected": {
+        "doc_ids": [
+          "TT_38_2024_BGTVT"
+        ],
+        "articles": [
+          "10"
+        ],
+        "clauses": [
+          "0"
+        ],
+        "numbers": []
+      },
+      "art_recall_4": 1.0,
+      "clause_recall_4": 1.0,
+      "number_hit_rate": null,
+      "top1_score": 0.0328,
+      "latency_ms": 56.8,
+      "retrieved_top4": [
+        {
+          "chunk_id": "TT_38_2024_BGTVT::dieu_10::khoan_0",
+          "citation": "Điều 10 Thông tư 38/2024/TT-BGTVT",
+          "score": 0.0328,
+          "scope": "full_article",
+          "has_amendment": false
+        },
+        {
+          "chunk_id": "TT_38_2024_BGTVT::dieu_9::khoan_0",
+          "citation": "Điều 9 Thông tư 38/2024/TT-BGTVT",
+          "score": 0.0323,
+          "scope": "full_article",
+          "has_amendment": false
+        },
+        {
+          "chunk_id": "TT_38_2024_BGTVT::dieu_4::khoan_0",
+          "citation": "Điều 4 Thông tư 38/2024/TT-BGTVT",
+          "score": 0.0292,
+          "scope": "full_article",
+          "has_amendment": false
+        },
+        {
+          "chunk_id": "TT_38_2024_BGTVT::dieu_3::khoan_0",
+          "citation": "Điều 3 Thông tư 38/2024/TT-BGTVT",
+          "score": 0.0281,
+          "scope": "full_article",
+          "has_amendment": false
+        }
+      ]
+    },
+    {
+      "id": "DEV_038",
+      "category": "direct_article_crossref",
+      "question": "Theo Điều 4 Thông tư 38/2024/TT-BGTVT, tại những đoạn đường không bố trí biển báo tốc độ khai thác tối đa và biển báo khoảng cách an toàn, người điều khiển phương tiện phải tuân thủ các quy định tại những điều nào của Thông tư này?",
+      "expected": {
+        "doc_ids": [
+          "TT_38_2024_BGTVT"
+        ],
+        "articles": [
+          "4"
+        ],
+        "clauses": [
+          "0"
+        ],
+        "numbers": []
+      },
+      "art_recall_4": 1.0,
+      "clause_recall_4": 1.0,
+      "number_hit_rate": null,
+      "top1_score": 0.0328,
+      "latency_ms": 54.3,
+      "retrieved_top4": [
+        {
+          "chunk_id": "TT_38_2024_BGTVT::dieu_4::khoan_0",
+          "citation": "Điều 4 Thông tư 38/2024/TT-BGTVT",
+          "score": 0.0328,
+          "scope": "full_article",
+          "has_amendment": false
+        },
+        {
+          "chunk_id": "TT_38_2024_BGTVT::dieu_10::khoan_0",
+          "citation": "Điều 10 Thông tư 38/2024/TT-BGTVT",
+          "score": 0.032,
+          "scope": "full_article",
+          "has_amendment": false
+        },
+        {
+          "chunk_id": "TT_38_2024_BGTVT::dieu_3::khoan_0",
+          "citation": "Điều 3 Thông tư 38/2024/TT-BGTVT",
+          "score": 0.0318,
+          "scope": "full_article",
+          "has_amendment": false
+        },
+        {
+          "chunk_id": "TT_38_2024_BGTVT::dieu_9::khoan_0",
+          "citation": "Điều 9 Thông tư 38/2024/TT-BGTVT",
+          "score": 0.031,
+          "scope": "full_article",
+          "has_amendment": false
+        }
+      ]
+    },
+    {
+      "id": "DEV_039",
+      "category": "direct_article_crossref",
+      "question": "Theo Khoản 6 Điều 34 Luật 36/2024/QH15, cơ quan nào được giao quy định chi tiết Điều này và quy định dấu hiệu nhận biết xe cơ giới sử dụng năng lượng sạch, năng lượng xanh, thân thiện môi trường?",
+      "expected": {
+        "doc_ids": [
+          "LUAT_36_2024"
+        ],
+        "articles": [
+          "34"
+        ],
+        "clauses": [
+          "6"
+        ],
+        "numbers": []
+      },
+      "art_recall_4": 1.0,
+      "clause_recall_4": 1.0,
+      "number_hit_rate": null,
+      "top1_score": 0.0328,
+      "latency_ms": 53.6,
+      "retrieved_top4": [
+        {
+          "chunk_id": "LUAT_36_2024::dieu_34::khoan_6",
+          "citation": "Khoản 6 Điều 34 Luật 36/2024/QH15",
+          "score": 0.0328,
+          "scope": "full_article",
+          "has_amendment": false
+        },
+        {
+          "chunk_id": "TT_79_2024_BCA::dieu_37::khoan_5",
+          "citation": "Khoản 5 Điều 37 Thông tư 79/2024/TT-BCA",
+          "score": 0.0315,
+          "scope": "clause_only",
+          "has_amendment": false
+        },
+        {
+          "chunk_id": "TT_79_2024_BCA::dieu_34::khoan_2",
+          "citation": "Khoản 2 Điều 34 Thông tư 79/2024/TT-BCA",
+          "score": 0.0303,
+          "scope": "full_article",
+          "has_amendment": false
+        },
+        {
+          "chunk_id": "LUAT_118_2025::dieu_7::khoan_7",
+          "citation": "Khoản 7 Điều 7 Luật 118/2025/QH15",
+          "score": 0.029,
+          "scope": "clause_only",
+          "has_amendment": false
+        }
+      ]
+    },
+    {
+      "id": "DEV_040",
+      "category": "direct_article_crossref",
+      "question": "Theo Điều 18 Thông tư 73/2024/TT-BCA, việc niêm phong tang vật, phương tiện vi phạm hành chính bị tạm giữ thực hiện theo quy định tại những văn bản pháp luật nào?",
+      "expected": {
+        "doc_ids": [
+          "TT_73_2024_BCA"
+        ],
+        "articles": [
+          "18"
+        ],
+        "clauses": [
+          "0"
+        ],
+        "numbers": [
+          "125",
+          "2020",
+          "118",
+          "2021"
+        ]
+      },
+      "art_recall_4": 1.0,
+      "clause_recall_4": 1.0,
+      "number_hit_rate": 1.0,
+      "top1_score": 0.0325,
+      "latency_ms": 53.4,
+      "retrieved_top4": [
+        {
+          "chunk_id": "TT_73_2024_BCA::dieu_17::khoan_2_p1",
+          "citation": "Khoản 2 Điều 17 Thông tư 73/2024/TT-BCA",
+          "score": 0.0325,
+          "scope": "full_article",
+          "has_amendment": false
+        },
+        {
+          "chunk_id": "TT_73_2024_BCA::dieu_18::khoan_0",
+          "citation": "Điều 18 Thông tư 73/2024/TT-BCA",
+          "score": 0.0325,
+          "scope": "full_article",
+          "has_amendment": false
+        },
+        {
+          "chunk_id": "TT_73_2024_BCA::dieu_23::khoan_1",
+          "citation": "Khoản 1 Điều 23 Thông tư 73/2024/TT-BCA",
+          "score": 0.0303,
+          "scope": "clause_only",
+          "has_amendment": false
+        },
+        {
+          "chunk_id": "TT_13_2025_BCA::dieu_1::khoan_6",
+          "citation": "Khoản 6 Điều 1 Thông tư 13/2025/TT-BCA",
+          "score": 0.0297,
+          "scope": "clause_only",
+          "has_amendment": false
+        }
+      ]
+    },
+    {
+      "id": "DEV_041",
+      "category": "direct_article_crossref",
+      "question": "Theo Khoản 2 Điều 1 Thông tư 51/2025/TT-BCA, việc sửa đổi, bổ sung điểm b khoản 4 Điều 4 quy định thẩm quyền của Công an cấp xã đăng ký những loại xe nào của tổ chức, cá nhân trong nước có trụ sở, cư trú trong tỉnh, thành phố?",
+      "expected": {
+        "doc_ids": [
+          "TT_51_2025_BCA"
+        ],
+        "articles": [
+          "1"
+        ],
+        "clauses": [
+          "2"
+        ],
+        "numbers": []
+      },
+      "art_recall_4": 1.0,
+      "clause_recall_4": 1.0,
+      "number_hit_rate": null,
+      "top1_score": 0.0328,
+      "latency_ms": 66.5,
+      "retrieved_top4": [
+        {
+          "chunk_id": "TT_51_2025_BCA::dieu_1::khoan_2",
+          "citation": "Khoản 2 Điều 1 Thông tư 51/2025/TT-BCA",
+          "score": 0.0328,
+          "scope": "full_article",
+          "has_amendment": false
+        },
+        {
+          "chunk_id": "TT_13_2025_BCA::dieu_12::khoan_4",
+          "citation": "Khoản 4 Điều 12 Thông tư 13/2025/TT-BCA",
+          "score": 0.032,
+          "scope": "full_article",
+          "has_amendment": false
+        },
+        {
+          "chunk_id": "TT_79_2024_BCA::dieu_4::khoan_5",
+          "citation": "Khoản 5 Điều 4 Thông tư 79/2024/TT-BCA",
+          "score": 0.0303,
+          "scope": "full_article",
+          "has_amendment": false
+        }
+      ]
+    },
+    {
+      "id": "DEV_042",
+      "category": "direct_article_crossref",
+      "question": "Theo khoản 4 Điều 89 Luật 36/2024/QH15, người học lái xe đã được đào tạo trước ngày Luật có hiệu lực nhưng chưa được sát hạch thì được sát hạch theo hạng giấy phép nào quy định tại khoản mấy?",
+      "expected": {
+        "doc_ids": [
+          "LUAT_36_2024"
+        ],
+        "articles": [
+          "89"
+        ],
+        "clauses": [
+          "4"
+        ],
+        "numbers": []
+      },
+      "art_recall_4": 1.0,
+      "clause_recall_4": 1.0,
+      "number_hit_rate": null,
+      "top1_score": 0.0328,
+      "latency_ms": 53.4,
+      "retrieved_top4": [
+        {
+          "chunk_id": "LUAT_36_2024::dieu_89::khoan_4",
+          "citation": "Khoản 4 Điều 89 Luật 36/2024/QH15",
+          "score": 0.0328,
+          "scope": "clause_only",
+          "has_amendment": false
+        },
+        {
+          "chunk_id": "LUAT_36_2024::dieu_60::khoan_4",
+          "citation": "Khoản 4 Điều 60 Luật 36/2024/QH15",
+          "score": 0.0315,
+          "scope": "full_article",
+          "has_amendment": false
+        },
+        {
+          "chunk_id": "TT_108_2026_BCA::dieu_19::khoan_2",
+          "citation": "Khoản 2 Điều 19 Thông tư 108/2026/TT-BCA",
+          "score": 0.0299,
+          "scope": "full_article",
+          "has_amendment": false
+        },
+        {
+          "chunk_id": "LUAT_36_2024::dieu_89::khoan_1",
+          "citation": "Khoản 1 Điều 89 Luật 36/2024/QH15",
+          "score": 0.0288,
+          "scope": "clause_only",
+          "has_amendment": false
+        }
+      ]
+    },
+    {
+      "id": "DEV_043",
+      "category": "ambiguous_multistep",
+      "question": "Ai là người thực hiện việc chứng nhận chất lượng an toàn kỹ thuật và bảo vệ môi trường cho xe cơ giới nhập khẩu, sản xuất và họ cần tiêu chuẩn gì?",
+      "expected": {
+        "doc_ids": [
+          "LUAT_36_2024"
+        ],
+        "articles": [
+          "41"
+        ],
+        "clauses": [
+          "3"
+        ],
+        "numbers": []
+      },
+      "art_recall_4": 1.0,
+      "clause_recall_4": 1.0,
+      "number_hit_rate": null,
+      "top1_score": 0.0323,
+      "latency_ms": 53.5,
+      "retrieved_top4": [
+        {
+          "chunk_id": "LUAT_36_2024::dieu_41::khoan_3",
+          "citation": "Khoản 3 Điều 41 Luật 36/2024/QH15",
+          "score": 0.0323,
+          "scope": "full_article",
+          "has_amendment": false
+        },
+        {
+          "chunk_id": "LUAT_118_2025::dieu_7::khoan_7",
+          "citation": "Khoản 7 Điều 7 Luật 118/2025/QH15",
+          "score": 0.0315,
+          "scope": "clause_only",
+          "has_amendment": false
+        }
+      ]
+    },
+    {
+      "id": "DEV_044",
+      "category": "ambiguous_multistep",
+      "question": "Một người muốn làm sát hạch viên lái xe trong công an thì cần phải có giấy phép lái xe hạng tương ứng từ mấy năm trở lên và thuộc lực lượng nào?",
+      "expected": {
+        "doc_ids": [
+          "TT_13_2025_BCA"
+        ],
+        "articles": [
+          "7"
+        ],
+        "clauses": [
+          "1"
+        ],
+        "numbers": [
+          "03"
+        ]
+      },
+      "art_recall_4": 1.0,
+      "clause_recall_4": 1.0,
+      "number_hit_rate": 1.0,
+      "top1_score": 0.0328,
+      "latency_ms": 53.3,
+      "retrieved_top4": [
+        {
+          "chunk_id": "TT_108_2026_BCA::dieu_7::khoan_1",
+          "citation": "Khoản 1 Điều 7 Thông tư 108/2026/TT-BCA",
+          "score": 0.0328,
+          "scope": "full_article",
+          "has_amendment": false
+        },
+        {
+          "chunk_id": "TT_13_2025_BCA::dieu_7::khoan_1",
+          "citation": "Khoản 1 Điều 7 Thông tư 13/2025/TT-BCA",
+          "score": 0.0323,
+          "scope": "full_article",
+          "has_amendment": false
+        },
+        {
+          "chunk_id": "TT_108_2026_BCA::dieu_19::khoan_2",
+          "citation": "Khoản 2 Điều 19 Thông tư 108/2026/TT-BCA",
+          "score": 0.0312,
+          "scope": "full_article",
+          "has_amendment": false
+        },
+        {
+          "chunk_id": "TT_108_2026_BCA::dieu_8::khoan_12",
+          "citation": "Khoản 12 Điều 8 Thông tư 108/2026/TT-BCA",
+          "score": 0.029,
+          "scope": "clause_only",
+          "has_amendment": false
+        }
+      ]
+    },
+    {
+      "id": "DEV_045",
+      "category": "ambiguous_multistep",
+      "question": "Xe chưa đăng ký mà lỡ bị mất toàn bộ giấy tờ thì chủ xe phải làm sao để xin lại chứng từ và phiếu kiểm tra chất lượng xuất xưởng?",
+      "expected": {
+        "doc_ids": [
+          "TT_79_2024_BCA"
+        ],
+        "articles": [
+          "33"
+        ],
+        "clauses": [
+          "18"
+        ],
+        "numbers": []
+      },
+      "art_recall_4": 1.0,
+      "clause_recall_4": 1.0,
+      "number_hit_rate": null,
+      "top1_score": 0.0328,
+      "latency_ms": 52.8,
+      "retrieved_top4": [
+        {
+          "chunk_id": "TT_79_2024_BCA::dieu_33::khoan_18",
+          "citation": "Khoản 18 Điều 33 Thông tư 79/2024/TT-BCA",
+          "score": 0.0328,
+          "scope": "clause_only",
+          "has_amendment": false
+        },
+        {
+          "chunk_id": "TT_79_2024_BCA::dieu_6::khoan_3",
+          "citation": "Khoản 3 Điều 6 Thông tư 79/2024/TT-BCA",
+          "score": 0.032,
+          "scope": "full_article",
+          "has_amendment": false
+        },
+        {
+          "chunk_id": "TT_79_2024_BCA::dieu_11::khoan_2",
+          "citation": "Khoản 2 Điều 11 Thông tư 79/2024/TT-BCA",
+          "score": 0.032,
+          "scope": "full_article",
+          "has_amendment": false
+        },
+        {
+          "chunk_id": "TT_79_2024_BCA::dieu_16::khoan_1",
+          "citation": "Khoản 1 Điều 16 Thông tư 79/2024/TT-BCA",
+          "score": 0.0299,
+          "scope": "full_article",
+          "has_amendment": false
+        }
+      ]
+    },
+    {
+      "id": "DEV_046",
+      "category": "ambiguous_multistep",
+      "question": "Giấy phép lái xe của tôi bị rách nát hết dùng được và tên có sai lệch với thẻ căn cước thì có đi đổi lại được không, có trường hợp nào bị từ chối không?",
+      "expected": {
+        "doc_ids": [
+          "TT_108_2026_BCA"
+        ],
+        "articles": [
+          "21"
+        ],
+        "clauses": [
+          "1"
+        ],
+        "numbers": []
+      },
+      "art_recall_4": 1.0,
+      "clause_recall_4": 1.0,
+      "number_hit_rate": null,
+      "top1_score": 0.0328,
+      "latency_ms": 53.9,
+      "retrieved_top4": [
+        {
+          "chunk_id": "TT_108_2026_BCA::dieu_21::khoan_1",
+          "citation": "Khoản 1 Điều 21 Thông tư 108/2026/TT-BCA",
+          "score": 0.0328,
+          "scope": "full_article",
+          "has_amendment": false
+        },
+        {
+          "chunk_id": "TT_108_2026_BCA::dieu_8::khoan_10",
+          "citation": "Khoản 10 Điều 8 Thông tư 108/2026/TT-BCA",
+          "score": 0.0315,
+          "scope": "clause_only",
+          "has_amendment": false
+        },
+        {
+          "chunk_id": "ND_168_2024::dieu_3::khoan_4",
+          "citation": "Khoản 4 Điều 3 Nghị định 168/2024/NĐ-CP",
+          "score": 0.0315,
+          "scope": "clause_only",
+          "has_amendment": false
+        },
+        {
+          "chunk_id": "TT_108_2026_BCA::dieu_24::khoan_1",
+          "citation": "Khoản 1 Điều 24 Thông tư 108/2026/TT-BCA",
+          "score": 0.0313,
+          "scope": "full_article",
+          "has_amendment": false
+        }
+      ]
+    },
+    {
+      "id": "DEV_047",
+      "category": "ambiguous_multistep",
+      "question": "Cơ sở đào tạo lái xe khi nộp hồ sơ đề nghị sát hạch thì cần chuẩn bị những loại giấy tờ và báo cáo gì kèm theo?",
+      "expected": {
+        "doc_ids": [
+          "TT_108_2026_BCA"
+        ],
+        "articles": [
+          "16"
+        ],
+        "clauses": [
+          "1"
+        ],
+        "numbers": [
+          "02",
+          "03"
+        ]
+      },
+      "art_recall_4": 1.0,
+      "clause_recall_4": 1.0,
+      "number_hit_rate": 1.0,
+      "top1_score": 0.0328,
+      "latency_ms": 49.4,
+      "retrieved_top4": [
+        {
+          "chunk_id": "TT_108_2026_BCA::dieu_16::khoan_1",
+          "citation": "Khoản 1 Điều 16 Thông tư 108/2026/TT-BCA",
+          "score": 0.0328,
+          "scope": "full_article",
+          "has_amendment": false
+        },
+        {
+          "chunk_id": "TT_108_2026_BCA::dieu_9::khoan_2",
+          "citation": "Khoản 2 Điều 9 Thông tư 108/2026/TT-BCA",
+          "score": 0.0315,
+          "scope": "full_article",
+          "has_amendment": false
+        },
+        {
+          "chunk_id": "TT_108_2026_BCA::dieu_6::khoan_5",
+          "citation": "Khoản 5 Điều 6 Thông tư 108/2026/TT-BCA",
+          "score": 0.0296,
+          "scope": "full_article",
+          "has_amendment": false
+        },
+        {
+          "chunk_id": "TT_108_2026_BCA::dieu_19::khoan_2",
+          "citation": "Khoản 2 Điều 19 Thông tư 108/2026/TT-BCA",
+          "score": 0.029,
+          "scope": "full_article",
+          "has_amendment": false
+        }
+      ]
+    },
+    {
+      "id": "DEV_048",
+      "category": "ambiguous_multistep",
+      "question": "Bộ trưởng Bộ Công an có trách nhiệm ban hành các quy chuẩn kỹ thuật quốc gia và quy định về những hệ thống, thiết bị gì liên quan đến an toàn giao thông?",
+      "expected": {
+        "doc_ids": [
+          "LUAT_118_2025"
+        ],
+        "articles": [
+          "7"
+        ],
+        "clauses": [
+          "4"
+        ],
+        "numbers": []
+      },
+      "art_recall_4": 1.0,
+      "clause_recall_4": 1.0,
+      "number_hit_rate": null,
+      "top1_score": 0.0325,
+      "latency_ms": 56.3,
+      "retrieved_top4": [
+        {
+          "chunk_id": "LUAT_118_2025::dieu_7::khoan_4",
+          "citation": "Khoản 4 Điều 7 Luật 118/2025/QH15",
+          "score": 0.0325,
+          "scope": "clause_only",
+          "has_amendment": false
+        },
+        {
+          "chunk_id": "LUAT_36_2024::dieu_71::khoan_4",
+          "citation": "Khoản 4 Điều 71 Luật 36/2024/QH15",
+          "score": 0.0325,
+          "scope": "full_article",
+          "has_amendment": false
+        },
+        {
+          "chunk_id": "LUAT_36_2024::dieu_87::khoan_3",
+          "citation": "Khoản 3 Điều 87 Luật 36/2024/QH15",
+          "score": 0.031,
+          "scope": "full_article",
+          "has_amendment": false
+        },
+        {
+          "chunk_id": "LUAT_118_2025::dieu_7::khoan_7",
+          "citation": "Khoản 7 Điều 7 Luật 118/2025/QH15",
+          "score": 0.029,
+          "scope": "clause_only",
+          "has_amendment": false
+        }
+      ]
+    }
+  ]
+}

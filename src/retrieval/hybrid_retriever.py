@@ -145,16 +145,20 @@ class LegalHybridRetriever:
         query: str,
         domain: Optional[str] = None,
         only_valid: bool = True,
-    ) -> List[int]:
+    ) -> Tuple[List[int], set]:
         dieu_matches = re.findall(r"\bĐiều\s+(\d+[a-zđ]?)\b", query, flags=re.IGNORECASE)
         if not dieu_matches:
-            return []
+            return [], set()
 
+        khoan_matches = re.findall(r"\bkhoản\s+(\d+[a-z]?)\b", query, flags=re.IGNORECASE)
         doc_num_matches = re.findall(r"\b(\d+/\d{4}(?:/[A-ZĐ\-]+)?)\b", query, flags=re.IGNORECASE)
         target_dieus = {d.lower() for d in dieu_matches}
+        target_khoans = {k.lower() for k in khoan_matches}
         target_docs = [d.lower() for d in doc_num_matches]
 
-        matched_indices: List[int] = []
+        exact_clause_hits: List[int] = []
+        article_hits_by_doc: Dict[str, List[int]] = {}
+
         for idx, ch in enumerate(self.chunks):
             if only_valid and ch.get("status") != "còn hiệu lực":
                 continue
@@ -166,13 +170,31 @@ class LegalHybridRetriever:
                 doc_num = ch.get("doc_number", "").lower()
                 if not any(td in doc_num for td in target_docs):
                     continue
-            matched_indices.append(idx)
-        return matched_indices
+
+            raw_low = ch.get("raw_text", "").lower()
+            ch_khoan = str(ch.get("khoan", "")).lower()
+            is_clause_related = bool(target_khoans) and (
+                ch_khoan in target_khoans
+                or any(re.search(rf"\bkhoản\s+{re.escape(tk)}\b", raw_low) for tk in target_khoans)
+            )
+            if is_clause_related:
+                exact_clause_hits.append(idx)
+            else:
+                article_hits_by_doc.setdefault(ch["doc_id"], []).append(idx)
+
+        # Lấy tối đa 6 khoản mỗi văn bản để Luật 36 không chiếm hết suất của NĐ 168
+        balanced_article_hits: List[int] = []
+        for doc_indices in article_hits_by_doc.values():
+            balanced_article_hits.extend(doc_indices[:6])
+
+        ordered_ids = list(dict.fromkeys(exact_clause_hits + balanced_article_hits))
+        strong_floor_ids = set(exact_clause_hits) if target_khoans else set(ordered_ids)
+        return ordered_ids, strong_floor_ids
 
     def search(
         self,
         query: str,
-        top_k: int = 4,
+        top_k: int = 6,
         domain: Optional[str] = "giao_thong",
         only_valid: bool = True,
         candidate_pool: int = 40,
@@ -226,10 +248,10 @@ class LegalHybridRetriever:
                     if len(sparse_ids) >= candidate_pool:
                         break
 
-        direct_ids = (
+        direct_ids, strong_direct_set = (
             self._direct_citation_lookup(query, domain=domain, only_valid=only_valid)
             if use_direct_lookup
-            else []
+            else ([], set())
         )
         direct_id_set = set(direct_ids)
         rrf_scores: Dict[int, float] = {}
@@ -250,7 +272,7 @@ class LegalHybridRetriever:
 
         merged_indices = sorted(rrf_scores, key=rrf_scores.get, reverse=True)[:candidate_pool]
         if use_direct_lookup:
-            for idx in reversed(direct_ids[:10]):
+            for idx in reversed(direct_ids[:16]):
                 if idx not in merged_indices:
                     merged_indices.insert(0, idx)
 
@@ -263,7 +285,7 @@ class LegalHybridRetriever:
             scored_candidates = []
             for (idx, c), s in zip(candidates, rr_scores):
                 score = float(s)
-                if use_direct_lookup and idx in direct_id_set:
+                if use_direct_lookup and idx in strong_direct_set:
                     score = max(score, 0.85)
                 scored_candidates.append((c, score))
             ranked = sorted(scored_candidates, key=lambda x: x[1], reverse=True)
@@ -301,6 +323,25 @@ class LegalHybridRetriever:
                             f"{context_text}\n\n"
                             f"[QUY ĐỊNH XỬ PHẠT BỔ SUNG & TRỪ ĐIỂM GPLX CÙNG ĐIỀU]:\n{tail_block}"
                         )
+
+                # Bổ sung khoản liền kề (±1) trong cùng Điều để không sót khung mức phạt kề cận
+                khoan_match = re.match(r"^\d+", str(ch.get("khoan", "")).strip())
+                if khoan_match and int(khoan_match.group(0)) > 0:
+                    k_int = int(khoan_match.group(0))
+                    neighbor_keys = {str(k_int - 1), str(k_int + 1)}
+                    tail_ids = {t["chunk_id"] for t in self.penalty_tail_by_article.get(article_key, [])}
+                    neighbors = [
+                        c["text"]
+                        for c in self.chunks
+                        if c["doc_id"] == ch["doc_id"]
+                        and c["dieu"].lower() == ch["dieu"].lower()
+                        and str(c.get("khoan", "")).strip() in neighbor_keys
+                        and c["chunk_id"] not in tail_ids
+                        and not c.get("is_addon_penalty")
+                    ]
+                    if neighbors:
+                        neighbor_block = "\n\n".join(dict.fromkeys(neighbors))
+                        context_text = f"{context_text}\n\n[KHOẢN LIỀN KỀ CÙNG ĐIỀU]:\n{neighbor_block}"
 
             amendments = self.amendments_by_target.get(article_key, []) if attach_amendments else []
             amendment_texts = [a["text"] for a in amendments if a["chunk_id"] != ch["chunk_id"]]

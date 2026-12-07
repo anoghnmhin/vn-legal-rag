@@ -1,0 +1,1968 @@
+[
+  {
+    "id": "DEV_001",
+    "group": "InScope",
+    "category": "penalty_direct",
+    "query": "Người điều khiển xe ô tô quá niên hạn sử dụng tham gia giao thông sẽ bị áp dụng hình thức xử phạt bổ sung hoặc biện pháp tịch thu phương tiện như thế nào?",
+    "refused": false,
+    "refusal_reason": null,
+    "citation_ok": true,
+    "numeric_ok": null,
+    "verification": {
+      "passed": true,
+      "errors": [],
+      "warnings": [],
+      "quote_verified_ratio": 1.0,
+      "numeric_grounded": true,
+      "ungrounded_vnd": [],
+      "ungrounded_points": [],
+      "correction_feedback": "",
+      "retries_used": 0
+    },
+    "latency_ms": {
+      "rewrite": 4338,
+      "retrieval": 3423,
+      "generation": 2266,
+      "verification": 9,
+      "total": 10036
+    },
+    "token_usage": {
+      "prompt_tokens": 11214,
+      "candidates_tokens": 352,
+      "total_tokens": 11566
+    },
+    "answer": "- Tịch thu phương tiện đối với người điều khiển xe ô tô quá niên hạn sử dụng tham gia giao thông.\n- Hình thức xử phạt bổ sung: Không quy định phạt tiền hoặc trừ điểm GPLX riêng cho hành vi này tại điều khoản truy xuất, nhưng áp dụng biện pháp tịch thu phương tiện trực tiếp.\n\n**Căn cứ pháp lý đã kiểm chứng:**\n- Điểm a, Khoản 9, Điều 13, Nghị định 168/2024/NĐ-CP: *\"Tịch thu phương tiện đối với người điều khiển xe thực hiện một trong các hành vi vi phạm sau đây: a) Điều khiển xe quá niên hạn sử dụng tham gia giao thông\"*"
+  },
+  {
+    "id": "DEV_002",
+    "group": "InScope",
+    "category": "penalty_direct",
+    "query": "Người từ đủ 16 tuổi đến dưới 18 tuổi điều khiển xe ô tô thì bị phạt tiền bao nhiêu?",
+    "refused": false,
+    "refusal_reason": null,
+    "citation_ok": true,
+    "numeric_ok": true,
+    "verification": {
+      "passed": true,
+      "errors": [],
+      "warnings": [],
+      "quote_verified_ratio": 1.0,
+      "numeric_grounded": true,
+      "ungrounded_vnd": [],
+      "ungrounded_points": [],
+      "correction_feedback": "",
+      "retries_used": 0
+    },
+    "latency_ms": {
+      "rewrite": 2707,
+      "retrieval": 3230,
+      "generation": 1693,
+      "verification": 3,
+      "total": 7633
+    },
+    "token_usage": {
+      "prompt_tokens": 5049,
+      "candidates_tokens": 466,
+      "total_tokens": 5515
+    },
+    "answer": "- Mức phạt tiền chính: Phạt tiền từ 4.000.000 đồng đến 6.000.000 đồng đối với người từ đủ 16 tuổi đến dưới 18 tuổi điều khiển xe ô tô, xe chở người bốn bánh có gắn động cơ, xe chở hàng bốn bánh có gắn động cơ và các loại xe tương tự xe ô tô theo Khoản 6 Điều 18 Nghị định 168/2024/NĐ-CP.\n- Hình thức xử phạt bổ sung & Trừ điểm GPLX: Không quy định trừ điểm GPLX đối với hành vi này tại điều luật.\n\n**Căn cứ pháp lý đã kiểm chứng:**\n- Khoản 6, Điều 18, Nghị định 168/2024/NĐ-CP: *\"Phạt tiền từ 4.000.000 đồng đến 6.000.000 đồng đối với người từ đủ 16 tuổi đến dưới 18 tuổi điều khiển xe ô tô, xe chở người bốn bánh có gắn động cơ\"*"
+  },
+  {
+    "id": "DEV_003",
+    "group": "InScope",
+    "category": "penalty_direct",
+    "query": "Tài xế ô tô vừa lái xe vừa dùng chân điều khiển vô lăng thì bị phạt tiền bao nhiêu?",
+    "refused": false,
+    "refusal_reason": null,
+    "citation_ok": true,
+    "numeric_ok": true,
+    "verification": {
+      "passed": true,
+      "errors": [],
+      "warnings": [],
+      "quote_verified_ratio": 1.0,
+      "numeric_grounded": true,
+      "ungrounded_vnd": [],
+      "ungrounded_points": [],
+      "correction_feedback": "",
+      "retries_used": 0
+    },
+    "latency_ms": {
+      "rewrite": 4247,
+      "retrieval": 3331,
+      "generation": 2407,
+      "verification": 9,
+      "total": 9994
+    },
+    "token_usage": {
+      "prompt_tokens": 10053,
+      "candidates_tokens": 626,
+      "total_tokens": 10679
+    },
+    "answer": "- Mức phạt tiền chính: Phạt tiền từ 40.000.000 đồng đến 50.000.000 đồng đối với người điều khiển xe thực hiện hành vi dùng chân điều khiển vô lăng xe khi xe đang chạy trên đường bộ theo quy định tại Khoản 12 Điều 6 Nghị định 168/2024/NĐ-CP.\n- Hình thức xử phạt bổ sung: Bị tước quyền sử dụng giấy phép lái xe từ 10 tháng đến 12 tháng theo quy định tại Điểm b Khoản 15 Điều 6 Nghị định 168/2024/NĐ-CP.\n\n**Căn cứ pháp lý đã kiểm chứng:**\n- Khoản 12, Điều 6, Nghị định 168/2024/NĐ-CP: *\"Phạt tiền từ 40.000.000 đồng đến 50.000.000 đồng đối với người điều khiển xe thực hiện hành vi điều khiển xe lạng lách, đánh võng trên đường bộ; chạy quá tốc độ đuổi nhau trên đường bộ; dùng chân điều khiển vô lăng xe khi xe đang chạy trên đường bộ.\"*\n- Điểm b, Khoản 15, Điều 6, Nghị định 168/2024/NĐ-CP: *\"Thực hiện hành vi quy định tại khoản 12 Điều này bị tước quyền sử dụng giấy phép lái xe từ 10 tháng đến 12 tháng;\"*"
+  },
+  {
+    "id": "DEV_004",
+    "group": "InScope",
+    "category": "penalty_direct",
+    "query": "Hành vi cản trở hoặc chống đối người thi hành công vụ về trật tự an toàn giao thông đường bộ bị phạt tiền mức bao nhiêu đối với cá nhân?",
+    "refused": false,
+    "refusal_reason": null,
+    "citation_ok": true,
+    "numeric_ok": true,
+    "verification": {
+      "passed": true,
+      "errors": [],
+      "warnings": [],
+      "quote_verified_ratio": 1.0,
+      "numeric_grounded": true,
+      "ungrounded_vnd": [],
+      "ungrounded_points": [],
+      "correction_feedback": "",
+      "retries_used": 0
+    },
+    "latency_ms": {
+      "rewrite": 4686,
+      "retrieval": 2189,
+      "generation": 4560,
+      "verification": 7,
+      "total": 11442
+    },
+    "token_usage": {
+      "prompt_tokens": 13856,
+      "candidates_tokens": 478,
+      "total_tokens": 14334
+    },
+    "answer": "- Mức phạt tiền chính: Phạt tiền từ 35.000.000 đồng đến 37.000.000 đồng đối với cá nhân thực hiện hành vi xúc phạm, đe dọa, cản trở, chống đối người thi hành công vụ về bảo đảm trật tự, an toàn giao thông đường bộ.\n- Hình thức xử phạt bổ sung: Người điều khiển phương tiện còn bị tước quyền sử dụng giấy phép lái xe từ 22 tháng đến 24 tháng.\n\n**Căn cứ pháp lý đã kiểm chứng:**\n- Điểm a, Khoản 14, Điều 12, Nghị định 168/2024/NĐ-CP: *\"Phạt tiền từ 35.000.000 đồng đến 37.000.000 đồng đối với cá nhân thực hiện một trong các hành vi vi phạm sau đây: a) Xúc phạm, đe dọa, cản trở, chống đối người thi hành công vụ về bảo đảm trật tự, an toàn giao thông đường bộ;\"*"
+  },
+  {
+    "id": "DEV_005",
+    "group": "InScope",
+    "category": "penalty_direct",
+    "query": "Cá nhân sử dụng tạm thời vỉa hè vào mục đích khác không có giấy phép bị phạt tiền trong khoảng bao nhiêu?",
+    "refused": false,
+    "refusal_reason": null,
+    "citation_ok": true,
+    "numeric_ok": true,
+    "verification": {
+      "passed": true,
+      "errors": [],
+      "warnings": [],
+      "quote_verified_ratio": 1.0,
+      "numeric_grounded": true,
+      "ungrounded_vnd": [],
+      "ungrounded_points": [],
+      "correction_feedback": "",
+      "retries_used": 0
+    },
+    "latency_ms": {
+      "rewrite": 4051,
+      "retrieval": 3010,
+      "generation": 1186,
+      "verification": 2,
+      "total": 8248
+    },
+    "token_usage": {
+      "prompt_tokens": 2711,
+      "candidates_tokens": 464,
+      "total_tokens": 3175
+    },
+    "answer": "- Mức phạt tiền chính đối với cá nhân: Từ 10.000.000 đồng đến 15.000.000 đồng khi sử dụng tạm thời vỉa hè vào mục đích khác mà không có giấy phép theo quy định.\n- Hình thức xử phạt bổ sung & Trừ điểm GPLX: Không quy định áp dụng hình thức phạt bổ sung hay trừ điểm GPLX đối với hành vi của cá nhân tại khoản 12 Điều 12.\n\n**Căn cứ pháp lý đã kiểm chứng:**\n- Khoản 12, Điều 12, Nghị định 168/2024/NĐ-CP: *\"Phạt tiền từ 10.000.000 đồng đến 15.000.000 đồng đối với cá nhân, từ 20.000.000 đồng đến 30.000.000 đồng đối với tổ chức thực hiện hành vi sử dụng tạm thời lòng đường, vỉa hè vào mục đích khác\"*"
+  },
+  {
+    "id": "DEV_006",
+    "group": "InScope",
+    "category": "penalty_direct",
+    "query": "Người điều khiển xe mô tô chuyển hướng không nhường đường cho người đi bộ tại nơi có vạch kẻ đường thì bị phạt tiền bao nhiêu?",
+    "refused": false,
+    "refusal_reason": null,
+    "citation_ok": true,
+    "numeric_ok": true,
+    "verification": {
+      "passed": true,
+      "errors": [],
+      "warnings": [],
+      "quote_verified_ratio": 1.0,
+      "numeric_grounded": true,
+      "ungrounded_vnd": [],
+      "ungrounded_points": [],
+      "correction_feedback": "",
+      "retries_used": 0
+    },
+    "latency_ms": {
+      "rewrite": 894,
+      "retrieval": 3149,
+      "generation": 11694,
+      "verification": 10,
+      "total": 15747
+    },
+    "token_usage": {
+      "prompt_tokens": 10064,
+      "candidates_tokens": 599,
+      "total_tokens": 10663
+    },
+    "answer": "- Mức phạt tiền chính: Phạt tiền từ 1.000.000 đồng đến 2.000.000 đồng đối với người điều khiển xe mô tô, xe gắn máy thực hiện hành vi chuyển hướng không nhường quyền đi trước cho người đi bộ qua đường tại nơi có vạch kẻ đường dành cho người đi bộ.\n- Hình thức xử phạt bổ sung & Trừ điểm GPLX: Bị trừ điểm Giấy phép lái xe 02 điểm.\n\n**Căn cứ pháp lý đã kiểm chứng:**\n- Điểm b, Khoản 5, Điều 7, Nghị định 168/2024/NĐ-CP: *\"Phạt tiền từ 1.000.000 đồng đến 2.000.000 đồng đối với người điều khiển xe thực hiện một trong các hành vi vi phạm sau đây: b) Chuyển hướng không nhường quyền đi trước cho: người đi bộ, xe lăn của người khuyết tật qua đường tại nơi có vạch kẻ đường dành cho người đi bộ\"*\n- Điểm a, Khoản 13, Điều 7, Nghị định 168/2024/NĐ-CP: *\"Thực hiện hành vi quy định tại điểm b khoản 3; khoản 5; điểm b, điểm c, điểm d khoản 6; điểm a khoản 7 Điều này bị trừ điểm giấy phép lái xe 02 điểm\"*"
+  },
+  {
+    "id": "DEV_007",
+    "group": "InScope",
+    "category": "penalty_direct",
+    "query": "Người điều khiển xe máy chuyên dùng thực hiện hành vi lùi xe hoặc quay đầu xe trong hầm đường bộ bị phạt tiền bao nhiêu?",
+    "refused": false,
+    "refusal_reason": null,
+    "citation_ok": true,
+    "numeric_ok": true,
+    "verification": {
+      "passed": true,
+      "errors": [],
+      "warnings": [],
+      "quote_verified_ratio": 1.0,
+      "numeric_grounded": true,
+      "ungrounded_vnd": [],
+      "ungrounded_points": [],
+      "correction_feedback": "",
+      "retries_used": 0
+    },
+    "latency_ms": {
+      "rewrite": 3229,
+      "retrieval": 3132,
+      "generation": 1579,
+      "verification": 3,
+      "total": 7942
+    },
+    "token_usage": {
+      "prompt_tokens": 3335,
+      "candidates_tokens": 420,
+      "total_tokens": 3755
+    },
+    "answer": "- Mức phạt tiền: Từ 2.000.000 đồng đến 3.000.000 đồng đối với người điều khiển xe máy chuyên dùng thực hiện hành vi lùi xe, quay đầu xe trong hầm đường bộ.\n- Hình thức xử phạt bổ sung & Trừ điểm GPLX: Không quy định trong nguồn truy xuất.\n\n**Căn cứ pháp lý đã kiểm chứng:**\n- Điểm a, Khoản 5, Điều 8, Nghị định 168/2024/NĐ-CP: *\"Phạt tiền từ 2.000.000 đồng đến 3.000.000 đồng đối với người điều khiển xe thực hiện một trong các hành vi vi phạm sau đây: a) Lùi xe, quay đầu xe trong hầm đường bộ;\"*"
+  },
+  {
+    "id": "DEV_008",
+    "group": "InScope",
+    "category": "penalty_direct",
+    "query": "Cá nhân có hành vi cung cấp thông tin sai sự thật để trốn tránh trách nhiệm khi bị phát hiện vi phạm giao thông thì bị phạt tiền bao nhiêu?",
+    "refused": false,
+    "refusal_reason": null,
+    "citation_ok": true,
+    "numeric_ok": true,
+    "verification": {
+      "passed": true,
+      "errors": [],
+      "warnings": [],
+      "quote_verified_ratio": 1.0,
+      "numeric_grounded": true,
+      "ungrounded_vnd": [],
+      "ungrounded_points": [],
+      "correction_feedback": "",
+      "retries_used": 0
+    },
+    "latency_ms": {
+      "rewrite": 4293,
+      "retrieval": 2814,
+      "generation": 5960,
+      "verification": 4,
+      "total": 13071
+    },
+    "token_usage": {
+      "prompt_tokens": 8656,
+      "candidates_tokens": 589,
+      "total_tokens": 9245
+    },
+    "answer": "- Mức phạt tiền chính: Phạt tiền từ 30.000.000 đồng đến 32.000.000 đồng đối với cá nhân có hành vi không khai báo, khai báo gian dối hoặc cung cấp thông tin, tài liệu không đúng sự thật để trốn tránh trách nhiệm khi bị phát hiện vi phạm pháp luật về trật tự, an toàn giao thông đường bộ theo Khoản 13 Điều 12 Nghị định 168/2024/NĐ-CP.\n- Hình thức xử phạt bổ sung & Trừ điểm GPLX: Không có quy định trừ điểm GPLX hay tước GPLX đối với cá nhân thực hiện hành vi quy định tại Khoản 13 Điều 12 này.\n\n**Căn cứ pháp lý đã kiểm chứng:**\n- Khoản 13, Điều 12, Nghị định 168/2024/NĐ-CP: *\"Phạt tiền từ 30.000.000 đồng đến 32.000.000 đồng đối với cá nhân, từ 60.000.000 đồng đến 64.000.000 đồng đối với tổ chức thực hiện hành vi không khai báo, khai báo gian dối hoặc cung cấp thông tin, tài liệu không đúng sự thật để trốn tránh trách nhiệm khi bị phát hiện vi phạm pháp luật về trật tự, an toàn giao thông đường bộ.\"*"
+  },
+  {
+    "id": "DEV_009",
+    "group": "InScope",
+    "category": "penalty_direct",
+    "query": "Điều khiển xe máy chuyên dùng mà trong máu hoặc hơi thở có nồng độ cồn chưa vượt quá 50 mg/100 ml máu bị phạt bao nhiêu tiền?",
+    "refused": true,
+    "refusal_reason": "llm_not_answerable",
+    "citation_ok": false,
+    "numeric_ok": false,
+    "verification": {
+      "passed": true,
+      "errors": [],
+      "warnings": [],
+      "quote_verified_ratio": 1.0,
+      "numeric_grounded": true,
+      "correction_feedback": "",
+      "retries_used": 0
+    },
+    "latency_ms": {
+      "rewrite": 5604,
+      "retrieval": 2402,
+      "generation": 4352,
+      "verification": 0,
+      "total": 12358
+    },
+    "token_usage": {
+      "prompt_tokens": 9583,
+      "candidates_tokens": 434,
+      "total_tokens": 10017
+    },
+    "answer": "Cơ sở dữ liệu pháp luật hiện tại chưa có quy định cụ thể để kết luận về vấn đề này."
+  },
+  {
+    "id": "DEV_010",
+    "group": "InScope",
+    "category": "penalty_direct",
+    "query": "Người điều khiển xe đạp máy đi vào đường cao tốc thì mức phạt tiền là bao nhiêu?",
+    "refused": false,
+    "refusal_reason": null,
+    "citation_ok": true,
+    "numeric_ok": true,
+    "verification": {
+      "passed": true,
+      "errors": [],
+      "warnings": [],
+      "quote_verified_ratio": 1.0,
+      "numeric_grounded": true,
+      "ungrounded_vnd": [],
+      "ungrounded_points": [],
+      "correction_feedback": "",
+      "retries_used": 0
+    },
+    "latency_ms": {
+      "rewrite": 3959,
+      "retrieval": 2843,
+      "generation": 11187,
+      "verification": 4,
+      "total": 17993
+    },
+    "token_usage": {
+      "prompt_tokens": 5932,
+      "candidates_tokens": 380,
+      "total_tokens": 6312
+    },
+    "answer": "- Mức phạt tiền chính: Phạt tiền từ 800.000 đồng đến 1.200.000 đồng đối với người điều khiển xe đạp máy đi vào đường cao tốc (trừ phương tiện phục vụ việc quản lý, bảo trì đường cao tốc).\n- Hình thức xử phạt bổ sung & Trừ điểm GPLX: Không quy định hình thức xử phạt bổ sung và trừ điểm GPLX.\n\n**Căn cứ pháp lý đã kiểm chứng:**\n- Khoản 5, Điều 9, Nghị định 168/2024/NĐ-CP: *\"Phạt tiền từ 800.000 đồng đến 1.200.000 đồng đối với người điều khiển xe đi vào đường cao tốc, trừ phương tiện phục vụ việc quản lý, bảo trì đường cao tốc.\"*"
+  },
+  {
+    "id": "DEV_011",
+    "group": "InScope",
+    "category": "hard_negative",
+    "query": "Người điều khiển xe gắn máy không đội mũ bảo hiểm khi tham gia giao thông trên đường bộ bị phạt tiền bao nhiêu?",
+    "refused": false,
+    "refusal_reason": null,
+    "citation_ok": true,
+    "numeric_ok": true,
+    "verification": {
+      "passed": true,
+      "errors": [],
+      "warnings": [],
+      "quote_verified_ratio": 1.0,
+      "numeric_grounded": true,
+      "ungrounded_vnd": [],
+      "ungrounded_points": [],
+      "correction_feedback": "",
+      "retries_used": 0
+    },
+    "latency_ms": {
+      "rewrite": 6426,
+      "retrieval": 2148,
+      "generation": 2247,
+      "verification": 6,
+      "total": 10829
+    },
+    "token_usage": {
+      "prompt_tokens": 8777,
+      "candidates_tokens": 517,
+      "total_tokens": 9294
+    },
+    "answer": "- Mức phạt tiền chính: Phạt tiền từ 400.000 đồng đến 600.000 đồng đối với người điều khiển xe mô tô, xe gắn máy, các loại xe tương tự xe mô tô và các loại xe tương tự xe gắn máy có hành vi không đội “mũ bảo hiểm cho người đi mô tô, xe máy” hoặc đội “mũ bảo hiểm cho người đi mô tô, xe máy” không cài quai đúng quy cách khi điều khiển xe tham gia giao thông trên đường bộ theo Điểm h Khoản 2 Điều 7 Nghị định 168/2024/NĐ-CP.\n- Hình thức xử phạt bổ sung & Trừ điểm GPLX: Không quy định trừ điểm Giấy phép lái xe hoặc tước quyền sử dụng Giấy phép lái xe đối với hành vi vi phạm này tại Điều 7 Nghị định 168/2024/NĐ-CP.\n\n**Căn cứ pháp lý đã kiểm chứng:**\n- Điểm h, Khoản 2, Điều 7, Nghị định 168/2024/NĐ-CP: *\"Không đội “mũ bảo hiểm cho người đi mô tô, xe máy” hoặc đội “mũ bảo hiểm cho người đi mô tô, xe máy” không cài quai đúng quy cách khi điều khiển xe tham gia giao thông trên đường bộ;\"*"
+  },
+  {
+    "id": "DEV_012",
+    "group": "InScope",
+    "category": "hard_negative",
+    "query": "Người điều khiển xe ô tô gây tai nạn giao thông không dừng ngay phương tiện, không giữ nguyên hiện trường thì bị phạt bao nhiêu?",
+    "refused": false,
+    "refusal_reason": null,
+    "citation_ok": true,
+    "numeric_ok": true,
+    "verification": {
+      "passed": true,
+      "errors": [],
+      "warnings": [],
+      "quote_verified_ratio": 1.0,
+      "numeric_grounded": true,
+      "ungrounded_vnd": [],
+      "ungrounded_points": [],
+      "correction_feedback": "",
+      "retries_used": 0
+    },
+    "latency_ms": {
+      "rewrite": 2419,
+      "retrieval": 3062,
+      "generation": 3207,
+      "verification": 9,
+      "total": 8698
+    },
+    "token_usage": {
+      "prompt_tokens": 11082,
+      "candidates_tokens": 639,
+      "total_tokens": 11721
+    },
+    "answer": "- Mức phạt tiền chính: Phạt tiền từ 16.000.000 đồng đến 18.000.000 đồng đối với người điều khiển xe ô tô thực hiện hành vi vi phạm gây tai nạn giao thông không dừng ngay phương tiện, không giữ nguyên hiện trường, không trợ giúp người bị nạn, không ở lại hiện trường hoặc không đến trình báo ngay với cơ quan công an, Ủy ban nhân dân nơi gần nhất (theo Khoản 8 Điều 6 Nghị định 168/2024/NĐ-CP).\n- Hình thức xử phạt bổ sung & Trừ điểm GPLX: Bị trừ điểm giấy phép lái xe 06 điểm (theo Điểm c Khoản 16 Điều 6 Nghị định 168/2024/NĐ-CP).\n\n**Căn cứ pháp lý đã kiểm chứng:**\n- Khoản 8, Điều 6, Nghị định 168/2024/NĐ-CP: *\"Phạt tiền từ 16.000.000 đồng đến 18.000.000 đồng đối với người điều khiển xe thực hiện hành vi vi phạm gây tai nạn giao thông không dừng ngay phương tiện, không giữ nguyên hiện trường\"*\n- Điểm c, Khoản 16, Điều 6, Nghị định 168/2024/NĐ-CP: *\"Thực hiện hành vi quy định tại điểm p khoản 5; điểm a, điểm c khoản 7; khoản 8 Điều này bị trừ điểm giấy phép lái xe 06 điểm\"*"
+  },
+  {
+    "id": "DEV_013",
+    "group": "InScope",
+    "category": "hard_negative",
+    "query": "Người điều khiển xe máy chuyên dùng chạy quá tốc độ quy định trên 20 km/h bị phạt tiền bao nhiêu?",
+    "refused": false,
+    "refusal_reason": null,
+    "citation_ok": true,
+    "numeric_ok": true,
+    "verification": {
+      "passed": true,
+      "errors": [],
+      "warnings": [],
+      "quote_verified_ratio": 1.0,
+      "numeric_grounded": true,
+      "ungrounded_vnd": [],
+      "ungrounded_points": [],
+      "correction_feedback": "",
+      "retries_used": 0
+    },
+    "latency_ms": {
+      "rewrite": 1053,
+      "retrieval": 3255,
+      "generation": 11206,
+      "verification": 5,
+      "total": 15519
+    },
+    "token_usage": {
+      "prompt_tokens": 8783,
+      "candidates_tokens": 415,
+      "total_tokens": 9198
+    },
+    "answer": "- Mức phạt tiền chính: Phạt tiền từ 3.000.000 đồng đến 5.000.000 đồng đối với người điều khiển xe máy chuyên dùng thực hiện hành vi chạy quá tốc độ quy định trên 20 km/h theo quy định tại điểm a khoản 6 Điều 8 Nghị định số 168/2024/NĐ-CP.\n\n**Căn cứ pháp lý đã kiểm chứng:**\n- Điểm a, Khoản 6, Điều 8, Nghị định 168/2024/NĐ-CP: *\"Phạt tiền từ 3.000.000 đồng đến 5.000.000 đồng đối với người điều khiển xe thực hiện một trong các hành vi vi phạm sau đây: a) Chạy quá tốc độ quy định trên 20 km/h;\"*"
+  },
+  {
+    "id": "DEV_014",
+    "group": "InScope",
+    "category": "hard_negative",
+    "query": "Người điều khiển xe đạp máy buông cả hai tay khi đang chạy trên đường sẽ bị phạt tiền trong khoảng nào?",
+    "refused": false,
+    "refusal_reason": null,
+    "citation_ok": true,
+    "numeric_ok": true,
+    "verification": {
+      "passed": true,
+      "errors": [],
+      "warnings": [],
+      "quote_verified_ratio": 1.0,
+      "numeric_grounded": true,
+      "ungrounded_vnd": [],
+      "ungrounded_points": [],
+      "correction_feedback": "",
+      "retries_used": 0
+    },
+    "latency_ms": {
+      "rewrite": 10895,
+      "retrieval": 3063,
+      "generation": 5728,
+      "verification": 6,
+      "total": 19692
+    },
+    "token_usage": {
+      "prompt_tokens": 6490,
+      "candidates_tokens": 384,
+      "total_tokens": 6874
+    },
+    "answer": "- Mức phạt tiền chính: Phạt tiền từ 150.000 đồng đến 250.000 đồng đối với người điều khiển xe đạp máy có hành vi buông cả hai tay.\n- Hình thức xử phạt bổ sung & Trừ điểm GPLX: Không quy định áp dụng hình thức tước quyền sử dụng GPLX hoặc trừ điểm GPLX đối với xe đạp máy.\n\n**Căn cứ pháp lý đã kiểm chứng:**\n- Điểm a, Khoản 2, Điều 9, Nghị định 168/2024/NĐ-CP: *\"Phạt tiền từ 150.000 đồng đến 250.000 đồng đối với người điều khiển xe thực hiện một trong các hành vi vi phạm sau đây: Điều khiển xe đạp, xe đạp máy buông cả hai tay\"*"
+  },
+  {
+    "id": "DEV_015",
+    "group": "InScope",
+    "category": "hard_negative",
+    "query": "Người điều khiển xe ô tô đi ngược chiều của đường một chiều bị phạt tiền bao nhiêu theo quy định?",
+    "refused": false,
+    "refusal_reason": null,
+    "citation_ok": true,
+    "numeric_ok": true,
+    "verification": {
+      "passed": true,
+      "errors": [],
+      "warnings": [],
+      "quote_verified_ratio": 1.0,
+      "numeric_grounded": true,
+      "ungrounded_vnd": [],
+      "ungrounded_points": [],
+      "correction_feedback": "",
+      "retries_used": 0
+    },
+    "latency_ms": {
+      "rewrite": 5509,
+      "retrieval": 3181,
+      "generation": 2657,
+      "verification": 7,
+      "total": 11355
+    },
+    "token_usage": {
+      "prompt_tokens": 9489,
+      "candidates_tokens": 718,
+      "total_tokens": 10207
+    },
+    "answer": "- Mức phạt tiền chính: Phạt tiền từ 18.000.000 đồng đến 20.000.000 đồng đối với người điều khiển xe ô tô đi ngược chiều của đường một chiều hoặc đi ngược chiều trên đường có biển \"Cấm đi ngược chiều\".\n- Hình thức xử phạt bổ sung: Bị tước quyền sử dụng Giấy phép lái xe từ 22 tháng đến 24 tháng.\n- Trừ điểm Giấy phép lái xe: Bị trừ 04 điểm Giấy phép lái xe.\n\n**Căn cứ pháp lý đã kiểm chứng:**\n- Điểm d, Khoản 9, Điều 6, Nghị định 168/2024/NĐ-CP: *\"Đi ngược chiều của đường một chiều, đi ngược chiều trên đường có biển \"Cấm đi ngược chiều”, trừ các hành vi vi phạm quy định tại điểm đ khoản 11 Điều này và các trường hợp xe ưu tiên đang đi làm nhiệm vụ khẩn cấp theo quy định.\"*\n- Điểm c, Khoản 15, Điều 6, Nghị định 168/2024/NĐ-CP: *\"Thực hiện hành vi quy định tại điểm a, điểm b, điểm c, điểm d khoản 11; khoản 13; khoản 14 Điều này bị tước quyền sử dụng giấy phép lái xe từ 22 tháng đến 24 tháng.\"*\n- Điểm b, Khoản 16, Điều 6, Nghị định 168/2024/NĐ-CP: *\"Thực hiện hành vi quy định tại điểm h khoản 5; khoản 6; điểm b khoản 7; điểm b, điểm c, điểm d khoản 9 Điều này bị trừ điểm giấy phép lái xe 04 điểm;\"*"
+  },
+  {
+    "id": "DEV_016",
+    "group": "InScope",
+    "category": "hard_negative",
+    "query": "Mức phạt tiền đối với người điều khiển xe ô tô thực hiện hành vi vi phạm quy định tại khoản 12 Điều 6 mà gây tai nạn giao thông là bao nhiêu?",
+    "refused": false,
+    "refusal_reason": null,
+    "citation_ok": true,
+    "numeric_ok": true,
+    "verification": {
+      "passed": true,
+      "errors": [],
+      "warnings": [],
+      "quote_verified_ratio": 1.0,
+      "numeric_grounded": true,
+      "ungrounded_vnd": [],
+      "ungrounded_points": [],
+      "correction_feedback": "",
+      "retries_used": 0
+    },
+    "latency_ms": {
+      "rewrite": 5488,
+      "retrieval": 3196,
+      "generation": 5100,
+      "verification": 2,
+      "total": 13786
+    },
+    "token_usage": {
+      "prompt_tokens": 4714,
+      "candidates_tokens": 491,
+      "total_tokens": 5205
+    },
+    "answer": "- Mức phạt tiền chính: Phạt tiền từ 50.000.000 đồng đến 70.000.000 đồng đối với người điều khiển xe thực hiện hành vi vi phạm quy định tại khoản 12 Điều 6 mà gây tai nạn giao thông (theo Khoản 13 Điều 6 Nghị định 168/2024/NĐ-CP).\n- Hình thức xử phạt bổ sung: Bị tước quyền sử dụng giấy phép lái xe từ 22 tháng đến 24 tháng (theo điểm c khoản 15 Điều 6 Nghị định 168/2024/NĐ-CP).\n\n**Căn cứ pháp lý đã kiểm chứng:**\n- Khoản 13, Điều 6, Nghị định 168/2024/NĐ-CP: *\"Phạt tiền từ 50.000.000 đồng đến 70.000.000 đồng đối với người điều khiển xe thực hiện hành vi vi phạm quy định tại khoản 12 Điều này mà gây tai nạn giao thông.\"*"
+  },
+  {
+    "id": "DEV_017",
+    "group": "InScope",
+    "category": "hard_negative",
+    "query": "Người điều khiển xe máy chuyên dùng không chấp hành hiệu lệnh, chỉ dẫn của biển báo hiệu, vạch kẻ đường thì bị phạt tiền trong khoảng nào?",
+    "refused": false,
+    "refusal_reason": null,
+    "citation_ok": true,
+    "numeric_ok": true,
+    "verification": {
+      "passed": true,
+      "errors": [],
+      "warnings": [],
+      "quote_verified_ratio": 1.0,
+      "numeric_grounded": true,
+      "ungrounded_vnd": [],
+      "ungrounded_points": [],
+      "correction_feedback": "",
+      "retries_used": 0
+    },
+    "latency_ms": {
+      "rewrite": 1600,
+      "retrieval": 2944,
+      "generation": 1364,
+      "verification": 4,
+      "total": 5912
+    },
+    "token_usage": {
+      "prompt_tokens": 11029,
+      "candidates_tokens": 398,
+      "total_tokens": 11427
+    },
+    "answer": "- Mức phạt tiền chính: Từ 400.000 đồng đến 600.000 đồng đối với người điều khiển xe máy chuyên dùng không chấp hành hiệu lệnh, chỉ dẫn của biển báo hiệu, vạch kẻ đường.\n- Hình thức xử phạt bổ sung & Trừ điểm GPLX: Không quy định.\n\n**Căn cứ pháp lý đã kiểm chứng:**\n- Điểm a, Khoản 1, Điều 8, Nghị định 168/2024/NĐ-CP: *\"Phạt tiền từ 400.000 đồng đến 600.000 đồng đối với người điều khiển xe thực hiện một trong các hành vi vi phạm sau đây: Không chấp hành hiệu lệnh, chỉ dẫn của biển báo hiệu, vạch kẻ đường\"*"
+  },
+  {
+    "id": "DEV_018",
+    "group": "InScope",
+    "category": "hard_negative",
+    "query": "Người điều khiển xe ô tô không đi đúng làn đường gây tai nạn giao thông sẽ bị phạt tiền trong khung nào?",
+    "refused": false,
+    "refusal_reason": null,
+    "citation_ok": true,
+    "numeric_ok": true,
+    "verification": {
+      "passed": true,
+      "errors": [],
+      "warnings": [],
+      "quote_verified_ratio": 1.0,
+      "numeric_grounded": true,
+      "ungrounded_vnd": [],
+      "ungrounded_points": [],
+      "correction_feedback": "",
+      "retries_used": 0
+    },
+    "latency_ms": {
+      "rewrite": 787,
+      "retrieval": 3196,
+      "generation": 2126,
+      "verification": 9,
+      "total": 6118
+    },
+    "token_usage": {
+      "prompt_tokens": 9549,
+      "candidates_tokens": 612,
+      "total_tokens": 10161
+    },
+    "answer": "- Mức phạt tiền chính: Phạt tiền từ 20.000.000 đồng đến 22.000.000 đồng đối với người điều khiển xe ô tô không đi đúng phần đường, làn đường quy định gây tai nạn giao thông theo quy định tại Khoản 10 Điều 6 Nghị định 168/2024/NĐ-CP.\n- Hình thức xử phạt bổ sung & Trừ điểm GPLX: Bị trừ điểm giấy phép lái xe 10 điểm theo quy định tại Điểm d Khoản 16 Điều 6 Nghị định 168/2024/NĐ-CP.\n\n**Căn cứ pháp lý đã kiểm chứng:**\n- Điểm a, Khoản 10, Điều 6, Nghị định 168/2024/NĐ-CP: *\"Phạt tiền từ 20.000.000 đồng đến 22.000.000 đồng đối với người điều khiển xe thực hiện một trong các hành vi vi phạm sau đây: [...] không đi đúng phần đường, làn đường, không giữ khoảng cách an toàn giữa hai xe theo quy định gây tai nạn giao thông\"*\n- Điểm d, Khoản 16, Điều 6, Nghị định 168/2024/NĐ-CP: *\"Thực hiện hành vi quy định tại điểm a khoản 9, khoản 10, điểm đ khoản 11 Điều này bị trừ điểm giấy phép lái xe 10 điểm.\"*"
+  },
+  {
+    "id": "DEV_019",
+    "group": "InScope",
+    "category": "hard_negative",
+    "query": "Người điều khiển xe máy chuyên dùng thực hiện hành vi chạy quá tốc độ quy định từ 10 km/h đến 20 km/h bị phạt tiền trong khoảng nào?",
+    "refused": false,
+    "refusal_reason": null,
+    "citation_ok": true,
+    "numeric_ok": true,
+    "verification": {
+      "passed": true,
+      "errors": [],
+      "warnings": [],
+      "quote_verified_ratio": 1.0,
+      "numeric_grounded": true,
+      "ungrounded_vnd": [],
+      "ungrounded_points": [],
+      "correction_feedback": "",
+      "retries_used": 0
+    },
+    "latency_ms": {
+      "rewrite": 2928,
+      "retrieval": 3194,
+      "generation": 1925,
+      "verification": 5,
+      "total": 8051
+    },
+    "token_usage": {
+      "prompt_tokens": 8943,
+      "candidates_tokens": 486,
+      "total_tokens": 9429
+    },
+    "answer": "- Mức phạt tiền chính: Phạt tiền từ 1.000.000 đồng đến 2.000.000 đồng đối với người điều khiển xe máy chuyên dùng thực hiện hành vi chạy quá tốc độ quy định từ 10 km/h đến 20 km/h theo Điểm a Khoản 4 Điều 8 Nghị định 168/2024/NĐ-CP.\n- Hình thức xử phạt bổ sung & Trừ điểm GPLX: Không có quy định trừ điểm hoặc tước quyền sử dụng giấy phép lái xe đối với hành vi này tại điều luật.\n\n**Căn cứ pháp lý đã kiểm chứng:**\n- Điểm a, Khoản 4, Điều 8, Nghị định 168/2024/NĐ-CP: *\"Phạt tiền từ 1.000.000 đồng đến 2.000.000 đồng đối với người điều khiển xe thực hiện một trong các hành vi vi phạm sau đây: a) Chạy quá tốc độ quy định từ 10 km/h đến 20 km/h;\"*"
+  },
+  {
+    "id": "DEV_020",
+    "group": "InScope",
+    "category": "hard_negative",
+    "query": "Người điều khiển xe mô tô đi vào khu vực cấm hoặc đường có biển báo cấm đối với loại phương tiện đang điều khiển bị xử phạt như thế nào?",
+    "refused": false,
+    "refusal_reason": null,
+    "citation_ok": true,
+    "numeric_ok": true,
+    "verification": {
+      "passed": true,
+      "errors": [],
+      "warnings": [],
+      "quote_verified_ratio": 1.0,
+      "numeric_grounded": true,
+      "ungrounded_vnd": [],
+      "ungrounded_points": [],
+      "correction_feedback": "",
+      "retries_used": 0
+    },
+    "latency_ms": {
+      "rewrite": 5022,
+      "retrieval": 12199,
+      "generation": 2751,
+      "verification": 5,
+      "total": 19977
+    },
+    "token_usage": {
+      "prompt_tokens": 10580,
+      "candidates_tokens": 611,
+      "total_tokens": 11191
+    },
+    "answer": "- Mức phạt tiền chính: Phạt tiền từ 2.000.000 đồng đến 3.000.000 đồng đối với người điều khiển xe mô tô, xe gắn máy đi vào khu vực cấm, đường có biển báo hiệu có nội dung cấm đi vào đối với loại phương tiện đang điều khiển.\n- Hình thức xử phạt bổ sung & Trừ điểm GPLX: Bị trừ 02 điểm Giấy phép lái xe.\n\n**Căn cứ pháp lý đã kiểm chứng:**\n- Điểm b, Khoản 6, Điều 7, Nghị định 168/2024/NĐ-CP: *\"Phạt tiền từ 2.000.000 đồng đến 3.000.000 đồng đối với người điều khiển xe thực hiện một trong các hành vi vi phạm sau đây: b) Đi vào khu vực cấm, đường có biển báo hiệu có nội dung cấm đi vào đối với loại phương tiện đang điều khiển\"*\n- Điểm a, Khoản 13, Điều 7, Nghị định 168/2024/NĐ-CP: *\"Thực hiện hành vi quy định tại điểm b khoản 3; khoản 5; điểm b, điểm c, điểm d khoản 6; điểm a khoản 7 Điều này bị trừ điểm giấy phép lái xe 02 điểm;\"*"
+  },
+  {
+    "id": "DEV_021",
+    "group": "InScope",
+    "category": "regulation_circular",
+    "query": "Đối với các đơn vị và địa phương đã được trang bị hệ thống cơ sở dữ liệu quản lý hoạt động tuần tra, kiểm soát trên môi trường điện tử thì việc xây dựng, phê duyệt và lưu trữ kế hoạch tuần tra, kiểm soát được thực hiện như thế nào?",
+    "refused": false,
+    "refusal_reason": null,
+    "citation_ok": true,
+    "numeric_ok": null,
+    "verification": {
+      "passed": true,
+      "errors": [],
+      "warnings": [],
+      "quote_verified_ratio": 1.0,
+      "numeric_grounded": true,
+      "ungrounded_vnd": [],
+      "ungrounded_points": [],
+      "correction_feedback": "",
+      "retries_used": 0
+    },
+    "latency_ms": {
+      "rewrite": 1045,
+      "retrieval": 2286,
+      "generation": 1826,
+      "verification": 2,
+      "total": 5160
+    },
+    "token_usage": {
+      "prompt_tokens": 4418,
+      "candidates_tokens": 413,
+      "total_tokens": 4831
+    },
+    "answer": "- Nội dung quy định: Các đơn vị, địa phương đã được trang bị hệ thống cơ sở dữ liệu quản lý hoạt động tuần tra, kiểm soát trên môi trường điện tử thì thực hiện việc xây dựng, phê duyệt và lưu trữ kế hoạch tuần tra, kiểm soát trên môi trường điện tử.\n- Hình thức xử phạt bổ sung & Trừ điểm GPLX: Không có.\n\n**Căn cứ pháp lý đã kiểm chứng:**\n- Khoản 5, Điều 10, Thông tư 73/2024/TT-BCA: *\"Các đơn vị, địa phương đã được trang bị hệ thống cơ sở dữ liệu quản lý hoạt động tuần tra, kiểm soát trên môi trường điện tử thì thực hiện việc xây dựng, phê duyệt và lưu trữ kế hoạch tuần tra, kiểm soát trên môi trường điện tử.\"*"
+  },
+  {
+    "id": "DEV_022",
+    "group": "InScope",
+    "category": "regulation_circular",
+    "query": "Việc niêm phong tang vật và phương tiện vi phạm hành chính bị tạm giữ trong quá trình tuần tra, kiểm soát được thực hiện theo quy định tại những văn bản nào?",
+    "refused": false,
+    "refusal_reason": null,
+    "citation_ok": true,
+    "numeric_ok": null,
+    "verification": {
+      "passed": true,
+      "errors": [],
+      "warnings": [],
+      "quote_verified_ratio": 1.0,
+      "numeric_grounded": true,
+      "ungrounded_vnd": [],
+      "ungrounded_points": [],
+      "correction_feedback": "",
+      "retries_used": 0
+    },
+    "latency_ms": {
+      "rewrite": 3811,
+      "retrieval": 2814,
+      "generation": 2040,
+      "verification": 3,
+      "total": 8667
+    },
+    "token_usage": {
+      "prompt_tokens": 5883,
+      "candidates_tokens": 402,
+      "total_tokens": 6285
+    },
+    "answer": "- Nội dung quy định: Việc niêm phong tang vật, phương tiện vi phạm hành chính bị tạm giữ thực hiện theo quy định tại Điều 125 Luật Xử lý vi phạm hành chính (sửa đổi, bổ sung năm 2020) và Nghị định số 118/2021/NĐ-CP.\n- Hình thức xử phạt bổ sung & Trừ điểm GPLX: Không có\n\n**Căn cứ pháp lý đã kiểm chứng:**\n- Điều 18, Thông tư 73/2024/TT-BCA: *\"Việc niêm phong tang vật, phương tiện vi phạm hành chính bị tạm giữ thực hiện theo quy định tại Điều 125 Luật Xử lý vi phạm hành chính (sửa đổi, bổ sung năm 2020) và Nghị định số 118/2021/NĐ-CP.\"*"
+  },
+  {
+    "id": "DEV_023",
+    "group": "InScope",
+    "category": "regulation_circular",
+    "query": "Theo Thông tư 13/2025/TT-BCA, các mẫu số chứng nhận đăng ký xe và biển số nào ban hành kèm theo Thông tư 79/2024/TT-BCA được thay thế?",
+    "refused": false,
+    "refusal_reason": null,
+    "citation_ok": true,
+    "numeric_ok": null,
+    "verification": {
+      "passed": true,
+      "errors": [],
+      "warnings": [],
+      "quote_verified_ratio": 1.0,
+      "numeric_grounded": true,
+      "ungrounded_vnd": [],
+      "ungrounded_points": [],
+      "correction_feedback": "",
+      "retries_used": 0
+    },
+    "latency_ms": {
+      "rewrite": 871,
+      "retrieval": 2168,
+      "generation": 1828,
+      "verification": 6,
+      "total": 4873
+    },
+    "token_usage": {
+      "prompt_tokens": 7421,
+      "candidates_tokens": 635,
+      "total_tokens": 8056
+    },
+    "answer": "- Theo Thông tư 13/2025/TT-BCA, các mẫu số chứng nhận đăng ký xe ban hành kèm theo Thông tư 79/2024/TT-BCA được thay thế bao gồm: ĐKX01, ĐKX02, ĐKX03, ĐKX05, ĐKX06, ĐKX07, ĐKX08, ĐKX09 và ĐKX10 (được thay thế lần lượt bằng các mẫu số ĐKX01/79, ĐKX02/79, ĐKX03/79, ĐKX05/79, ĐKX06/79, ĐKX07/79, ĐKX08/79, ĐKX09/79 và ĐKX10/79).\n- Hình thức xử phạt bổ sung & Trừ điểm GPLX: Không có.\n\n**Căn cứ pháp lý đã kiểm chứng:**\n- Khoản 12, Điều 12, Thông tư 13/2025/TT-BCA: *\"Thay thế các mẫu số ĐKX01, ĐKX02, ĐKX03, ĐKX05, ĐKX06, ĐKX07, ĐKX08, ĐKX09 và ĐKX10 ban hành kèm theo Thông tư số 79/2024/TT-BCA bằng các mẫu số ĐKX01/79, ĐKX02/79, ĐKX03/79, ĐKX05/79, ĐKX06/79, ĐKX07/79, ĐKX08/79, ĐKX09/79 và ĐKX10/79 ban hành kèm theo Thông tư này.\"*"
+  },
+  {
+    "id": "DEV_024",
+    "group": "InScope",
+    "category": "regulation_circular",
+    "query": "Đối với xe đã đăng ký tạm thời để chạy thử nghiệm trên đường giao thông công cộng trước ngày Thông tư 79/2024/TT-BCA có hiệu lực nếu chủ xe có nhu cầu thì xử lý như thế nào?",
+    "refused": false,
+    "refusal_reason": null,
+    "citation_ok": true,
+    "numeric_ok": null,
+    "verification": {
+      "passed": true,
+      "errors": [],
+      "warnings": [],
+      "quote_verified_ratio": 1.0,
+      "numeric_grounded": true,
+      "ungrounded_vnd": [],
+      "ungrounded_points": [],
+      "correction_feedback": "",
+      "retries_used": 0
+    },
+    "latency_ms": {
+      "rewrite": 1070,
+      "retrieval": 2299,
+      "generation": 2129,
+      "verification": 4,
+      "total": 5502
+    },
+    "token_usage": {
+      "prompt_tokens": 5065,
+      "candidates_tokens": 404,
+      "total_tokens": 5469
+    },
+    "answer": "- Đối với xe đã đăng ký tạm thời để chạy thử nghiệm trên đường giao thông công cộng trước ngày Thông tư này có hiệu lực, nếu chủ xe có nhu cầu thì tiếp tục được gia hạn, thời hạn đăng ký tạm thời thực hiện theo Thông tư 79/2024/TT-BCA.\n\n**Căn cứ pháp lý đã kiểm chứng:**\n- Khoản 4, Điều 39, Thông tư 79/2024/TT-BCA: *\"Đối với xe đã đăng ký tạm thời để chạy thử nghiệm trên đường giao thông công cộng trước ngày Thông tư này có hiệu lực, nếu chủ xe có nhu cầu thì tiếp tục được gia hạn, thời hạn đăng ký tạm thời thực hiện theo Thông tư này.\"*"
+  },
+  {
+    "id": "DEV_025",
+    "group": "InScope",
+    "category": "regulation_circular",
+    "query": "Khi vượt xe trong khu đông dân cư vào khung giờ ban đêm từ 22 giờ hôm trước đến 5 giờ sáng hôm sau, người điều khiển xe xin vượt được phép sử dụng tín hiệu cảnh báo nào theo quy định?",
+    "refused": false,
+    "refusal_reason": null,
+    "citation_ok": true,
+    "numeric_ok": null,
+    "verification": {
+      "passed": true,
+      "errors": [],
+      "warnings": [],
+      "quote_verified_ratio": 1.0,
+      "numeric_grounded": true,
+      "ungrounded_vnd": [],
+      "ungrounded_points": [],
+      "correction_feedback": "",
+      "retries_used": 0
+    },
+    "latency_ms": {
+      "rewrite": 676,
+      "retrieval": 3091,
+      "generation": 4389,
+      "verification": 4,
+      "total": 8161
+    },
+    "token_usage": {
+      "prompt_tokens": 8654,
+      "candidates_tokens": 404,
+      "total_tokens": 9058
+    },
+    "answer": "- Theo quy định tại Luật Giao thông đường bộ, xe xin vượt phải có báo hiệu nhấp nháy bằng đèn chiếu sáng phía trước hoặc còi. Riêng trong đô thị và khu đông dân cư trong thời gian từ 22 giờ ngày hôm trước đến 05 giờ ngày hôm sau, xe xin vượt chỉ được báo hiệu xin vượt bằng đèn.\n- Hình thức xử phạt bổ sung & Trừ điểm GPLX: Không áp dụng xử phạt bổ sung hoặc trừ điểm GPLX cho hành vi tuân thủ hoặc báo hiệu xin vượt đúng quy định này.\n\n**Căn cứ pháp lý đã kiểm chứng:**\n- Khoản 5, Điều 14, Luật 36/2024/QH15: *\"trong đô thị và khu đông dân cư trong thời gian từ 22 giờ ngày hôm trước đến 05 giờ ngày hôm sau chỉ được báo hiệu xin vượt bằng đèn\"*"
+  },
+  {
+    "id": "DEV_026",
+    "group": "InScope",
+    "category": "regulation_circular",
+    "query": "Khi xe chưa đăng ký bị mất toàn bộ hoặc một phần giấy tờ thì chủ xe cần được cán bộ đăng ký xe hướng dẫn giải quyết như thế nào đối với phần giấy tờ bị mất?",
+    "refused": false,
+    "refusal_reason": null,
+    "citation_ok": true,
+    "numeric_ok": null,
+    "verification": {
+      "passed": true,
+      "errors": [],
+      "warnings": [],
+      "quote_verified_ratio": 1.0,
+      "numeric_grounded": true,
+      "ungrounded_vnd": [],
+      "ungrounded_points": [],
+      "correction_feedback": "",
+      "retries_used": 0
+    },
+    "latency_ms": {
+      "rewrite": 1086,
+      "retrieval": 2480,
+      "generation": 3106,
+      "verification": 4,
+      "total": 6677
+    },
+    "token_usage": {
+      "prompt_tokens": 6567,
+      "candidates_tokens": 402,
+      "total_tokens": 6969
+    },
+    "answer": "- Cán bộ đăng ký xe hướng dẫn chủ xe liên hệ cơ quan đã cấp các chứng từ đó đề nghị cấp lại bản sao đối với xe chưa đăng ký bị mất toàn bộ hoặc một phần giấy tờ (chứng từ chuyển quyền sở hữu, chứng từ nộp lệ phí trước bạ xe, chứng nhận nguồn gốc của xe).\n- Đối với xe sản xuất, lắp ráp: cơ sở sản xuất, lắp ráp phải cấp lại phiếu kiểm tra chất lượng xuất xưởng (bản giấy đối với trường hợp chưa có dữ liệu điện tử).\n\n**Căn cứ pháp lý đã kiểm chứng:**\n- Khoản 18, Điều 33, Thông tư 79/2024/TT-BCA: *\"Cán bộ đăng ký xe hướng dẫn chủ xe liên hệ cơ quan đã cấp các chứng từ đó đề nghị cấp lại bản sao.\"*"
+  },
+  {
+    "id": "DEV_027",
+    "group": "InScope",
+    "category": "regulation_circular",
+    "query": "Khi tham gia giao thông trên đường bộ ngoài đường cao tốc, xe chở hàng bốn bánh có gắn động cơ được phép chạy với tốc độ khai thác tối đa là bao nhiêu?",
+    "refused": false,
+    "refusal_reason": null,
+    "citation_ok": true,
+    "numeric_ok": null,
+    "verification": {
+      "passed": true,
+      "errors": [],
+      "warnings": [],
+      "quote_verified_ratio": 1.0,
+      "numeric_grounded": true,
+      "ungrounded_vnd": [],
+      "ungrounded_points": [],
+      "correction_feedback": "",
+      "retries_used": 0
+    },
+    "latency_ms": {
+      "rewrite": 832,
+      "retrieval": 3255,
+      "generation": 4838,
+      "verification": 1,
+      "total": 8926
+    },
+    "token_usage": {
+      "prompt_tokens": 4471,
+      "candidates_tokens": 319,
+      "total_tokens": 4790
+    },
+    "answer": "- Tốc độ khai thác tối đa cho phép đối với xe chở hàng bốn bánh có gắn động cơ khi tham gia giao thông trên đường bộ (trừ đường cao tốc) là 50 km/h.\n\n**Căn cứ pháp lý đã kiểm chứng:**\n- Điều 8, Thông tư 38/2024/TT-BGTVT: *\"Xe chở hàng bốn bánh có gắn động cơ khi tham gia giao thông trong phạm vi và thời gian cho phép hoạt động, tốc độ khai thác tối đa là 50 km/h.\"*"
+  },
+  {
+    "id": "DEV_028",
+    "group": "InScope",
+    "category": "regulation_circular",
+    "query": "Kết thúc kỳ sát hạch lái xe, biên bản tổng hợp kết quả sát hạch của thí sinh đạt kết quả sẽ được xử lý ra sao để người đạt kết quả bảo quản và cơ quan công an quản lý?",
+    "refused": false,
+    "refusal_reason": null,
+    "citation_ok": true,
+    "numeric_ok": null,
+    "verification": {
+      "passed": true,
+      "errors": [],
+      "warnings": [],
+      "quote_verified_ratio": 1.0,
+      "numeric_grounded": true,
+      "ungrounded_vnd": [],
+      "ungrounded_points": [],
+      "correction_feedback": "",
+      "retries_used": 0
+    },
+    "latency_ms": {
+      "rewrite": 7716,
+      "retrieval": 2439,
+      "generation": 1579,
+      "verification": 4,
+      "total": 11738
+    },
+    "token_usage": {
+      "prompt_tokens": 5729,
+      "candidates_tokens": 391,
+      "total_tokens": 6120
+    },
+    "answer": "- Biên bản tổng hợp kết quả sát hạch lái xe của thí sinh đạt kết quả kỳ sát hạch lái xe là hồ sơ gốc, được giao cho người đạt kết quả kỳ sát hạch lái xe tự bảo quản khi trả giấy phép lái xe.\n- Phòng Cảnh sát giao thông có trách nhiệm tích hợp biên bản tổng hợp kết quả sát hạch lái xe của thí sinh vào hệ thống thông tin về sát hạch, cấp giấy phép lái xe.\n\n**Căn cứ pháp lý đã kiểm chứng:**\n- Khoản 3, Điều 10, Thông tư 108/2026/TT-BCA: *\"Biên bản tổng hợp kết quả sát hạch lái xe của thí sinh đạt kết quả kỳ sát hạch lái xe là hồ sơ gốc, giao cho người đạt kết quả kỳ sát hạch lái xe tự bảo quản khi trả giấy phép lái xe.\"*"
+  },
+  {
+    "id": "DEV_029",
+    "group": "InScope",
+    "category": "temporal_amendment",
+    "query": "Theo Thông tư sửa đổi áp dụng từ tháng 7 năm 2025, cụm từ chỉ Ủy ban nhân dân và cơ quan chuyên môn tại Phụ lục và điều khoản liên quan được sửa thành gì?",
+    "refused": false,
+    "refusal_reason": null,
+    "citation_ok": true,
+    "numeric_ok": null,
+    "verification": {
+      "passed": true,
+      "errors": [],
+      "warnings": [],
+      "quote_verified_ratio": 1.0,
+      "numeric_grounded": true,
+      "ungrounded_vnd": [],
+      "ungrounded_points": [],
+      "correction_feedback": "",
+      "retries_used": 0
+    },
+    "latency_ms": {
+      "rewrite": 1703,
+      "retrieval": 2955,
+      "generation": 1691,
+      "verification": 5,
+      "total": 6354
+    },
+    "token_usage": {
+      "prompt_tokens": 6853,
+      "candidates_tokens": 442,
+      "total_tokens": 7295
+    },
+    "answer": "- Cụm từ được sửa đổi: Cụm từ “Ủy ban nhân dân các cấp và các cơ quan chuyên môn thuộc Ủy ban nhân dân cấp tỉnh, cấp huyện” được thay thế bằng cụm từ “Ủy ban nhân dân và các cơ quan chuyên môn thuộc Ủy ban nhân dân các cấp”.\n- Hình thức xử phạt bổ sung & Trừ điểm GPLX: Không có (câu hỏi thuộc phạm vi quy định hành chính về đăng ký xe, không áp dụng chế tài xử phạt giao thông đường bộ).\n\n**Căn cứ pháp lý đã kiểm chứng:**\n- Khoản 3, Điều 1, Thông tư 51/2025/TT-BCA: *\"Thay thế cụm từ “Ủy ban nhân dân các cấp và các cơ quan chuyên môn thuộc Ủy ban nhân dân cấp tỉnh, cấp huyện” bằng cụm từ “Ủy ban nhân dân và các cơ quan chuyên môn thuộc Ủy ban nhân dân các cấp”\"*"
+  },
+  {
+    "id": "DEV_030",
+    "group": "InScope",
+    "category": "temporal_amendment",
+    "query": "Theo quy định mới sửa đổi có hiệu lực từ ngày 01 tháng 7 năm 2026, việc kiểm định và cấp giấy chứng nhận an toàn kỹ thuật đối với xe cơ giới cải tạo do ai thực hiện?",
+    "refused": false,
+    "refusal_reason": null,
+    "citation_ok": true,
+    "numeric_ok": null,
+    "verification": {
+      "passed": true,
+      "errors": [],
+      "warnings": [],
+      "quote_verified_ratio": 1.0,
+      "numeric_grounded": true,
+      "ungrounded_vnd": [],
+      "ungrounded_points": [],
+      "correction_feedback": "",
+      "retries_used": 0
+    },
+    "latency_ms": {
+      "rewrite": 1565,
+      "retrieval": 2110,
+      "generation": 1889,
+      "verification": 2,
+      "total": 5566
+    },
+    "token_usage": {
+      "prompt_tokens": 6334,
+      "candidates_tokens": 417,
+      "total_tokens": 6751
+    },
+    "answer": "- Theo quy định mới sửa đổi, việc kiểm định an toàn kỹ thuật và bảo vệ môi trường đối với xe cơ giới cải tạo; chứng nhận an toàn kỹ thuật và bảo vệ môi trường đối với xe cơ giới cải tạo do đăng kiểm viên của cơ sở đăng kiểm thực hiện và được cơ sở đăng kiểm cấp giấy chứng nhận.\n- Không áp dụng hình thức xử phạt bổ sung hay trừ điểm GPLX đối với nội dung quy định này.\n\n**Căn cứ pháp lý đã kiểm chứng:**\n- Điểm a, Khoản 8, Điều 7, Luật 118/2025/QH15: *\"Việc kiểm định an toàn kỹ thuật và bảo vệ môi trường xe cơ giới, xe máy chuyên dùng; chứng nhận an toàn kỹ thuật và bảo vệ môi trường đối với xe cơ giới cải tạo, xe máy chuyên dùng cải tạo do đăng kiểm viên của cơ sở đăng kiểm thực hiện và được cơ sở đăng kiểm cấp giấy chứng nhận.\"*"
+  },
+  {
+    "id": "DEV_031",
+    "group": "InScope",
+    "category": "temporal_amendment",
+    "query": "Theo quy định sửa đổi có hiệu lực từ tháng 8 năm 2026, hành vi chở hàng vượt phía trước hoặc phía sau thùng xe vượt quá tỷ lệ chiều dài nào thì được coi là vi phạm?",
+    "refused": false,
+    "refusal_reason": null,
+    "citation_ok": true,
+    "numeric_ok": null,
+    "verification": {
+      "passed": true,
+      "errors": [],
+      "warnings": [],
+      "quote_verified_ratio": 1.0,
+      "numeric_grounded": true,
+      "ungrounded_vnd": [],
+      "ungrounded_points": [],
+      "correction_feedback": "",
+      "retries_used": 0
+    },
+    "latency_ms": {
+      "rewrite": 4583,
+      "retrieval": 11869,
+      "generation": 3397,
+      "verification": 8,
+      "total": 19857
+    },
+    "token_usage": {
+      "prompt_tokens": 10917,
+      "candidates_tokens": 734,
+      "total_tokens": 11651
+    },
+    "answer": "- Mức phạt tiền chính: Phạt tiền từ 800.000 đồng đến 1.000.000 đồng đối với người điều khiển xe ô tô tải, máy kéo và các loại xe tương tự xe ô tô vận chuyển hàng hóa thực hiện hành vi chở hàng vượt phía trước, phía sau thùng xe vượt quá 10% chiều dài toàn bộ của xe theo thiết kế được ghi trong chứng nhận kiểm định an toàn kỹ thuật và bảo vệ môi trường.\n- Hình thức xử phạt bổ sung & Trừ điểm GPLX: Bị trừ 02 điểm Giấy phép lái xe.\n\n**Căn cứ pháp lý đã kiểm chứng:**\n- Điểm b, Khoản 1, Điều 8, Nghị định 238/2026/NĐ-CP: *\"chở hàng vượt phía trước, phía sau thùng xe (kể cả rơ moóc và sơ mi rơ moóc) trên 10% chiều dài toàn bộ của xe theo thiết kế\"*\n- Điểm b, Khoản 2, Điều 21, Nghị định 168/2024/NĐ-CP: *\"Phạt tiền từ 800.000 đồng đến 1.000.000 đồng đối với một trong các hành vi vi phạm sau đây:\"*\n- Điểm a, Khoản 13, Điều 21, Nghị định 168/2024/NĐ-CP: *\"Thực hiện hành vi quy định tại điểm b, điểm c, điểm đ khoản 2; điểm a khoản 3; khoản 4; khoản 5; điểm c, điểm d, điểm đ khoản 6 Điều này bị trừ điểm giấy phép lái xe (khi điều khiển xe ô tô) 02 điểm;\"*"
+  },
+  {
+    "id": "DEV_032",
+    "group": "InScope",
+    "category": "temporal_amendment",
+    "query": "Tính đến tháng 7 năm 2025, theo quy định đã sửa đổi, cơ quan nào có thẩm quyền đăng ký xe ô tô, mô tô và xe máy chuyên dùng của tổ chức, cá nhân có trụ sở, cư trú trong tỉnh, thành phố?",
+    "refused": false,
+    "refusal_reason": null,
+    "citation_ok": true,
+    "numeric_ok": null,
+    "verification": {
+      "passed": true,
+      "errors": [],
+      "warnings": [],
+      "quote_verified_ratio": 1.0,
+      "numeric_grounded": true,
+      "ungrounded_vnd": [],
+      "ungrounded_points": [],
+      "correction_feedback": "",
+      "retries_used": 0
+    },
+    "latency_ms": {
+      "rewrite": 1066,
+      "retrieval": 2441,
+      "generation": 2267,
+      "verification": 4,
+      "total": 5777
+    },
+    "token_usage": {
+      "prompt_tokens": 7960,
+      "candidates_tokens": 602,
+      "total_tokens": 8562
+    },
+    "answer": "- Phòng Cảnh sát giao thông có thẩm quyền đăng ký xe ô tô, rơmoóc, sơ mi rơmoóc, xe chở người bốn bánh có gắn động cơ, xe chở hàng bốn bánh có gắn động cơ, xe mô tô, xe gắn máy và xe máy chuyên dùng của tổ chức, cá nhân có trụ sở, cư trú trong tỉnh, thành phố.\n- Công an cấp xã có thẩm quyền đăng ký xe ô tô, xe máy chuyên dùng, xe mô tô của tổ chức, cá nhân trong nước có trụ sở, cư trú trong tỉnh, thành phố (trừ xe có nguồn gốc tịch thu và các loại xe thuộc thẩm quyền của Cục Cảnh sát giao thông).\n\n**Căn cứ pháp lý đã kiểm chứng:**\n- Điểm a, Khoản 2, Điều 1, Thông tư 51/2025/TT-BCA: *\"Phòng Cảnh sát giao thông đăng ký xe ô tô, rơmoóc, sơ mi rơmoóc, xe chở người bốn bánh có gắn động cơ, xe chở hàng bốn bánh có gắn động cơ, các loại xe có kết cấu tương tự xe ô tô\"*\n- Điểm b, Khoản 2, Điều 1, Thông tư 51/2025/TT-BCA: *\"Công an cấp xã đăng ký xe ô tô, xe máy chuyên dùng, xe mô tô của tổ chức, cá nhân trong nước có trụ sở, cư trú trong tỉnh, thành phố (trừ xe có nguồn gốc tịch thu và các loại xe quy định tại khoản 1 Điều này).\"*"
+  },
+  {
+    "id": "DEV_033",
+    "group": "InScope",
+    "category": "temporal_amendment",
+    "query": "Theo quy định mới tại Nghị định 238/2026/NĐ-CP tính đến tháng 8/2026, Trưởng Công an cấp xã có quyền phạt tiền đến bao nhiêu khi giải quyết vi phạm hành chính?",
+    "refused": false,
+    "refusal_reason": null,
+    "citation_ok": true,
+    "numeric_ok": true,
+    "verification": {
+      "passed": true,
+      "errors": [],
+      "warnings": [],
+      "quote_verified_ratio": 1.0,
+      "numeric_grounded": true,
+      "ungrounded_vnd": [],
+      "ungrounded_points": [],
+      "correction_feedback": "",
+      "retries_used": 0
+    },
+    "latency_ms": {
+      "rewrite": 4063,
+      "retrieval": 2830,
+      "generation": 8841,
+      "verification": 3,
+      "total": 15737
+    },
+    "token_usage": {
+      "prompt_tokens": 4694,
+      "candidates_tokens": 413,
+      "total_tokens": 5107
+    },
+    "answer": "- Mức phạt tiền chính: Trưởng Công an cấp xã có quyền phạt tiền đến 37.500.000 đồng khi giải quyết vi phạm hành chính.\n- Hình thức xử phạt bổ sung & Trừ điểm GPLX: Có thẩm quyền tước quyền sử dụng giấy phép, chứng chỉ hành nghề có thời hạn hoặc đình chỉ hoạt động có thời hạn; tịch thu tang vật, phương tiện vi phạm hành chính và áp dụng biện pháp khắc phục hậu quả.\n\n**Căn cứ pháp lý đã kiểm chứng:**\n- Điểm b, Khoản 4, Điều 14, Nghị định 238/2026/NĐ-CP: *\"Trưởng Công an cấp xã có quyền: a) Phạt cảnh cáo; b) Phạt tiền đến 37.500.000 đồng;\"*"
+  },
+  {
+    "id": "DEV_034",
+    "group": "InScope",
+    "category": "temporal_amendment",
+    "query": "Tính đến tháng 7 năm 2026, theo Luật sửa đổi, Bộ trưởng Bộ Giáo dục và Đào tạo có thẩm quyền quy định về vấn đề gì liên quan đến chứng chỉ điều khiển xe máy chuyên dùng?",
+    "refused": false,
+    "refusal_reason": null,
+    "citation_ok": true,
+    "numeric_ok": null,
+    "verification": {
+      "passed": true,
+      "errors": [],
+      "warnings": [],
+      "quote_verified_ratio": 1.0,
+      "numeric_grounded": true,
+      "ungrounded_vnd": [],
+      "ungrounded_points": [],
+      "correction_feedback": "",
+      "retries_used": 0
+    },
+    "latency_ms": {
+      "rewrite": 683,
+      "retrieval": 2323,
+      "generation": 3270,
+      "verification": 4,
+      "total": 6281
+    },
+    "token_usage": {
+      "prompt_tokens": 6373,
+      "candidates_tokens": 392,
+      "total_tokens": 6765
+    },
+    "answer": "- Thẩm quyền của Bộ trưởng Bộ Giáo dục và Đào tạo: Quy định điều kiện, trình tự, thủ tục cấp, đổi, cấp lại, thu hồi chứng chỉ điều khiển xe máy chuyên dùng cho người điều khiển máy kéo có giấy phép lái xe quy định tại các điểm d, e, g, h, i, k, l, m và n khoản 3 Điều 89 của Luật Trật tự, an toàn giao thông đường bộ.\n- Hình thức xử phạt bổ sung & Trừ điểm GPLX: Không áp dụng.\n\n**Căn cứ pháp lý đã kiểm chứng:**\n- Điểm b, Khoản 14, Điều 7, Luật 118/2025/QH15: *\"Bộ trưởng Bộ Giáo dục và Đào tạo quy định điều kiện, trình tự, thủ tục cấp, đổi, cấp lại, thu hồi chứng chỉ điều khiển xe máy chuyên dùng cho người điều khiển máy kéo có giấy phép lái xe\"*"
+  },
+  {
+    "id": "DEV_035",
+    "group": "InScope",
+    "category": "temporal_amendment",
+    "query": "Khi gặp khó khăn, vướng mắc trong quá trình triển khai Thông tư 51/2025/TT-BCA (sửa đổi Thông tư 79/2024/TT-BCA), Công an các đơn vị, địa phương phải báo cáo về cơ quan nào để được hướng dẫn?",
+    "refused": false,
+    "refusal_reason": null,
+    "citation_ok": true,
+    "numeric_ok": null,
+    "verification": {
+      "passed": true,
+      "errors": [],
+      "warnings": [],
+      "quote_verified_ratio": 1.0,
+      "numeric_grounded": true,
+      "ungrounded_vnd": [],
+      "ungrounded_points": [],
+      "correction_feedback": "",
+      "retries_used": 0
+    },
+    "latency_ms": {
+      "rewrite": 1539,
+      "retrieval": 2625,
+      "generation": 6609,
+      "verification": 2,
+      "total": 10775
+    },
+    "token_usage": {
+      "prompt_tokens": 4325,
+      "candidates_tokens": 449,
+      "total_tokens": 4774
+    },
+    "answer": "- Theo quy định, khi gặp khó khăn, vướng mắc trong quá trình triển khai Thông tư 51/2025/TT-BCA, Công an các đơn vị, địa phương phải báo cáo về Bộ Công an (qua Cục Cảnh sát giao thông) để kịp thời hướng dẫn.\n- Hình thức xử phạt bổ sung & Trừ điểm GPLX: Không áp dụng.\n\n**Căn cứ pháp lý đã kiểm chứng:**\n- Khoản 2, Điều 3, Thông tư 51/2025/TT-BCA: *\"Trong quá trình triển khai thực hiện Thông tư này, nếu có khó khăn, vướng mắc, Công an các đơn vị, địa phương báo cáo về Bộ Công an (qua Cục Cảnh sát giao thông) để kịp thời hướng dẫn./.\"*"
+  },
+  {
+    "id": "DEV_036",
+    "group": "InScope",
+    "category": "temporal_amendment",
+    "query": "Theo quy định hiện hành sau khi được sửa đổi bởi Luật số 118/2025/QH15, xe cứu thương đang làm nhiệm vụ cấp cứu phải có đặc điểm đèn nhấp nháy màu gì?",
+    "refused": false,
+    "refusal_reason": null,
+    "citation_ok": true,
+    "numeric_ok": null,
+    "verification": {
+      "passed": true,
+      "errors": [],
+      "warnings": [],
+      "quote_verified_ratio": 1.0,
+      "numeric_grounded": true,
+      "ungrounded_vnd": [],
+      "ungrounded_points": [],
+      "correction_feedback": "",
+      "retries_used": 0
+    },
+    "latency_ms": {
+      "rewrite": 3335,
+      "retrieval": 2761,
+      "generation": 2857,
+      "verification": 3,
+      "total": 8957
+    },
+    "token_usage": {
+      "prompt_tokens": 4994,
+      "candidates_tokens": 348,
+      "total_tokens": 5342
+    },
+    "answer": "- Theo quy định hiện hành sau khi được sửa đổi bởi Luật số 118/2025/QH15, xe cứu thương đang làm nhiệm vụ cấp cứu phải có tín hiệu đèn nhấp nháy màu đỏ.\n- Không quy định hình thức xử phạt bổ sung hay trừ điểm GPLX cho nội dung này.\n\n**Căn cứ pháp lý đã kiểm chứng:**\n- Điểm a, Khoản 4, Điều 7, Luật 118/2025/QH15: *\"xe cứu thương đang làm nhiệm vụ cấp cứu có đèn nhấp nháy màu đỏ\"*"
+  },
+  {
+    "id": "DEV_037",
+    "group": "InScope",
+    "category": "direct_article_crossref",
+    "query": "Theo Điều 10 Thông tư 38/2024/TT-BGTVT, cơ quan có thẩm quyền quy định tại khoản 3 Điều này quyết định đặt biển báo tốc độ khai thác trong những trường hợp nào?",
+    "refused": false,
+    "refusal_reason": null,
+    "citation_ok": true,
+    "numeric_ok": null,
+    "verification": {
+      "passed": true,
+      "errors": [],
+      "warnings": [],
+      "quote_verified_ratio": 1.0,
+      "numeric_grounded": true,
+      "ungrounded_vnd": [],
+      "ungrounded_points": [],
+      "correction_feedback": "",
+      "retries_used": 0
+    },
+    "latency_ms": {
+      "rewrite": 1096,
+      "retrieval": 3030,
+      "generation": 3620,
+      "verification": 3,
+      "total": 7749
+    },
+    "token_usage": {
+      "prompt_tokens": 4072,
+      "candidates_tokens": 483,
+      "total_tokens": 4555
+    },
+    "answer": "- Theo Điều 10 Thông tư 38/2024/TT-BGTVT, cơ quan có thẩm quyền quy định tại khoản 3 Điều này quyết định đặt biển báo tốc độ khai thác tối đa trong các trường hợp: đối với đường đôi, đặt biển báo tốc độ khai thác tối đa riêng cho từng chiều đường; đặt biển báo tốc độ khai thác tối đa cho một khoảng thời gian trong ngày (biển phụ, biển điện tử); đặt biển báo tốc độ khai thác tối đa riêng đối với các loại phương tiện có nguy cơ mất an toàn giao thông cao; và đặt biển báo tốc độ khai thác trong trường hợp quy định tại khoản 4 Điều này.\n- Hình thức xử phạt bổ sung & Trừ điểm GPLX: Không có quy định xử phạt vi phạm hành chính hay trừ điểm GPLX tại điều khoản này.\n\n**Căn cứ pháp lý đã kiểm chứng:**\n- Khoản 2, Điều 10, Thông tư 38/2024/TT-BGTVT: *\"Đối với đường đôi, đặt biển báo tốc độ khai thác tối đa riêng cho từng chiều đường;\"*"
+  },
+  {
+    "id": "DEV_038",
+    "group": "InScope",
+    "category": "direct_article_crossref",
+    "query": "Theo Điều 4 Thông tư 38/2024/TT-BGTVT, tại những đoạn đường không bố trí biển báo tốc độ khai thác tối đa và biển báo khoảng cách an toàn, người điều khiển phương tiện phải tuân thủ các quy định tại những điều nào của Thông tư này?",
+    "refused": false,
+    "refusal_reason": null,
+    "citation_ok": true,
+    "numeric_ok": null,
+    "verification": {
+      "passed": true,
+      "errors": [],
+      "warnings": [],
+      "quote_verified_ratio": 1.0,
+      "numeric_grounded": true,
+      "ungrounded_vnd": [],
+      "ungrounded_points": [],
+      "correction_feedback": "",
+      "retries_used": 0
+    },
+    "latency_ms": {
+      "rewrite": 5087,
+      "retrieval": 11988,
+      "generation": 5848,
+      "verification": 2,
+      "total": 22925
+    },
+    "token_usage": {
+      "prompt_tokens": 3771,
+      "candidates_tokens": 447,
+      "total_tokens": 4218
+    },
+    "answer": "Theo Điều 4 Thông tư 38/2024/TT-BGTVT, tại những đoạn đường không bố trí biển báo tốc độ khai thác tối đa và không bố trí biển báo khoảng cách an toàn giữa hai xe, người điều khiển phương tiện phải thực hiện theo quy định tại Điều 6, Điều 7, Điều 8 và Điều 11 của Thông tư này.\n\n**Căn cứ pháp lý đã kiểm chứng:**\n- Điểm None, Khoản None, Điều 4, Thông tư 38/2024/TT-BGTVT: *\"Tại những đoạn đường không bố trí biển báo tốc độ khai thác tối đa, không bố trí biển báo khoảng cách an toàn giữa hai xe, người điều khiển phương tiện tham gia giao thông phải thực hiện theo quy định tại Điều 6, Điều 7, Điều 8 và Điều 11 Thông tư này.\"*"
+  },
+  {
+    "id": "DEV_039",
+    "group": "InScope",
+    "category": "direct_article_crossref",
+    "query": "Theo Khoản 6 Điều 34 Luật 36/2024/QH15, cơ quan nào được giao quy định chi tiết Điều này và quy định dấu hiệu nhận biết xe cơ giới sử dụng năng lượng sạch, năng lượng xanh, thân thiện môi trường?",
+    "refused": false,
+    "refusal_reason": null,
+    "citation_ok": true,
+    "numeric_ok": null,
+    "verification": {
+      "passed": true,
+      "errors": [],
+      "warnings": [],
+      "quote_verified_ratio": 1.0,
+      "numeric_grounded": true,
+      "ungrounded_vnd": [],
+      "ungrounded_points": [],
+      "correction_feedback": "",
+      "retries_used": 0
+    },
+    "latency_ms": {
+      "rewrite": 971,
+      "retrieval": 3026,
+      "generation": 1583,
+      "verification": 6,
+      "total": 5587
+    },
+    "token_usage": {
+      "prompt_tokens": 7066,
+      "candidates_tokens": 423,
+      "total_tokens": 7489
+    },
+    "answer": "- Theo Khoản 6 Điều 34 Luật 36/2024/QH15 (được sửa đổi, bổ sung bởi điểm b khoản 5 Điều 7 Luật 118/2025/QH15), Bộ trưởng Bộ Xây dựng được giao quy định chi tiết Điều này; quy định dấu hiệu nhận biết xe cơ giới sử dụng năng lượng sạch, năng lượng xanh, thân thiện môi trường.\n\n**Căn cứ pháp lý đã kiểm chứng:**\n- Điểm b, Khoản 5, Điều 7, Luật 118/2025/QH15: *\"Bộ trưởng Bộ Xây dựng quy định chi tiết Điều này\"*"
+  },
+  {
+    "id": "DEV_040",
+    "group": "InScope",
+    "category": "direct_article_crossref",
+    "query": "Theo Điều 18 Thông tư 73/2024/TT-BCA, việc niêm phong tang vật, phương tiện vi phạm hành chính bị tạm giữ thực hiện theo quy định tại những văn bản pháp luật nào?",
+    "refused": false,
+    "refusal_reason": null,
+    "citation_ok": true,
+    "numeric_ok": null,
+    "verification": {
+      "passed": true,
+      "errors": [],
+      "warnings": [],
+      "quote_verified_ratio": 1.0,
+      "numeric_grounded": true,
+      "ungrounded_vnd": [],
+      "ungrounded_points": [],
+      "correction_feedback": "",
+      "retries_used": 0
+    },
+    "latency_ms": {
+      "rewrite": 1596,
+      "retrieval": 2936,
+      "generation": 12425,
+      "verification": 5,
+      "total": 16962
+    },
+    "token_usage": {
+      "prompt_tokens": 6640,
+      "candidates_tokens": 441,
+      "total_tokens": 7081
+    },
+    "answer": "- Nội dung quy định chính: Việc niêm phong tang vật, phương tiện vi phạm hành chính bị tạm giữ được thực hiện theo quy định tại Điều 125 Luật Xử lý vi phạm hành chính (sửa đổi, bổ sung năm 2020) và Nghị định số 118/2021/NĐ-CP.\n- Hình thức xử phạt bổ sung & Trừ điểm GPLX: Không có.\n\n**Căn cứ pháp lý đã kiểm chứng:**\n- Điều 18, Thông tư 73/2024/TT-BCA: *\"Việc niêm phong tang vật, phương tiện vi phạm hành chính bị tạm giữ thực hiện theo quy định tại Điều 125 Luật Xử lý vi phạm hành chính (sửa đổi, bổ sung năm 2020) và Nghị định số 118/2021/NĐ-CP.\"*"
+  },
+  {
+    "id": "DEV_041",
+    "group": "InScope",
+    "category": "direct_article_crossref",
+    "query": "Theo Khoản 2 Điều 1 Thông tư 51/2025/TT-BCA, việc sửa đổi, bổ sung điểm b khoản 4 Điều 4 quy định thẩm quyền của Công an cấp xã đăng ký những loại xe nào của tổ chức, cá nhân trong nước có trụ sở, cư trú trong tỉnh, thành phố?",
+    "refused": false,
+    "refusal_reason": null,
+    "citation_ok": true,
+    "numeric_ok": null,
+    "verification": {
+      "passed": true,
+      "errors": [],
+      "warnings": [],
+      "quote_verified_ratio": 1.0,
+      "numeric_grounded": true,
+      "ungrounded_vnd": [],
+      "ungrounded_points": [],
+      "correction_feedback": "",
+      "retries_used": 0
+    },
+    "latency_ms": {
+      "rewrite": 4369,
+      "retrieval": 2862,
+      "generation": 2422,
+      "verification": 5,
+      "total": 9658
+    },
+    "token_usage": {
+      "prompt_tokens": 7106,
+      "candidates_tokens": 467,
+      "total_tokens": 7573
+    },
+    "answer": "- Thẩm quyền của Công an cấp xã: Đăng ký xe ô tô, xe máy chuyên dùng, xe mô tô của tổ chức, cá nhân trong nước có trụ sở, cư trú trong tỉnh, thành phố.\n- Các loại xe ngoại lệ (không thuộc thẩm quyền): Trừ xe có nguồn gốc tịch thu và các loại xe quy định tại khoản 1 Điều này.\n\n**Căn cứ pháp lý đã kiểm chứng:**\n- Điểm b, Khoản 2, Điều 1, Thông tư 51/2025/TT-BCA: *\"Công an cấp xã đăng ký xe ô tô, xe máy chuyên dùng, xe mô tô của tổ chức, cá nhân trong nước có trụ sở, cư trú trong tỉnh, thành phố (trừ xe có nguồn gốc tịch thu và các loại xe quy định tại khoản 1 Điều này).\"*"
+  },
+  {
+    "id": "DEV_042",
+    "group": "InScope",
+    "category": "direct_article_crossref",
+    "query": "Theo khoản 4 Điều 89 Luật 36/2024/QH15, người học lái xe đã được đào tạo trước ngày Luật có hiệu lực nhưng chưa được sát hạch thì được sát hạch theo hạng giấy phép nào quy định tại khoản mấy?",
+    "refused": false,
+    "refusal_reason": null,
+    "citation_ok": true,
+    "numeric_ok": null,
+    "verification": {
+      "passed": true,
+      "errors": [],
+      "warnings": [],
+      "quote_verified_ratio": 1.0,
+      "numeric_grounded": true,
+      "ungrounded_vnd": [],
+      "ungrounded_points": [],
+      "correction_feedback": "",
+      "retries_used": 0
+    },
+    "latency_ms": {
+      "rewrite": 4851,
+      "retrieval": 2904,
+      "generation": 1978,
+      "verification": 3,
+      "total": 9737
+    },
+    "token_usage": {
+      "prompt_tokens": 5585,
+      "candidates_tokens": 502,
+      "total_tokens": 6087
+    },
+    "answer": "- Người học lái xe đã được đào tạo lái xe trước ngày Luật này có hiệu lực thi hành hoặc đang được đào tạo lái xe tại ngày Luật này có hiệu lực thi hành chưa được sát hạch, cấp giấy phép lái xe thì được sát hạch, cấp giấy phép lái xe theo hạng giấy phép lái xe đổi, cấp lại quy định tại khoản 3 Điều 89 của Luật 36/2024/QH15.\n- Không có hình thức xử phạt bổ sung hoặc trừ điểm GPLX đối với nội dung này.\n\n**Căn cứ pháp lý đã kiểm chứng:**\n- Khoản 4, Điều 89, Luật 36/2024/QH15: *\"Người học lái xe đã được đào tạo lái xe trước ngày Luật này có hiệu lực thi hành hoặc đang được đào tạo lái xe tại ngày Luật này có hiệu lực thi hành chưa được sát hạch, cấp giấy phép lái xe thì được sát hạch, cấp giấy phép lái xe theo hạng giấy phép lái xe đổi, cấp lại quy định tại khoản 3 Điều này.\"*"
+  },
+  {
+    "id": "DEV_043",
+    "group": "InScope",
+    "category": "ambiguous_multistep",
+    "query": "Ai là người thực hiện việc chứng nhận chất lượng an toàn kỹ thuật và bảo vệ môi trường cho xe cơ giới nhập khẩu, sản xuất và họ cần tiêu chuẩn gì?",
+    "refused": false,
+    "refusal_reason": null,
+    "citation_ok": true,
+    "numeric_ok": null,
+    "verification": {
+      "passed": true,
+      "errors": [],
+      "warnings": [],
+      "quote_verified_ratio": 1.0,
+      "numeric_grounded": true,
+      "ungrounded_vnd": [],
+      "ungrounded_points": [],
+      "correction_feedback": "",
+      "retries_used": 0
+    },
+    "latency_ms": {
+      "rewrite": 1192,
+      "retrieval": 1548,
+      "generation": 5567,
+      "verification": 4,
+      "total": 8312
+    },
+    "token_usage": {
+      "prompt_tokens": 5889,
+      "candidates_tokens": 535,
+      "total_tokens": 6424
+    },
+    "answer": "- Người thực hiện việc chứng nhận chất lượng an toàn kỹ thuật và bảo vệ môi trường của xe cơ giới, xe máy chuyên dùng, phụ tùng xe cơ giới trong nhập khẩu, sản xuất, lắp ráp là đăng kiểm viên (được cấp chứng chỉ chuyên môn về chứng nhận, kiểm định xe cơ giới, xe máy chuyên dùng).\n- Tiêu chuẩn đối với đăng kiểm viên: Phải đáp ứng các quy định về tiêu chuẩn, tập huấn đăng kiểm viên, được cấp mới, cấp lại, tạm đình chỉ, thu hồi chứng chỉ đăng kiểm viên theo quy định do Bộ trưởng Bộ Xây dựng ban hành.\n\n**Căn cứ pháp lý đã kiểm chứng:**\n- Khoản 3, Điều 41, Luật 36/2024/QH15: *\"Việc chứng nhận chất lượng an toàn kỹ thuật và bảo vệ môi trường của xe cơ giới, xe máy chuyên dùng, phụ tùng xe cơ giới trong nhập khẩu, sản xuất, lắp ráp do đăng kiểm viên thực hiện và được cơ quan có thẩm quyền cấp chứng nhận.\"*\n- Khoản 7, Điều 7, Luật 118/2025/QH15: *\"quy định về tiêu chuẩn, tập huấn đăng kiểm viên, cấp mới, cấp lại, tạm đình chỉ, thu hồi chứng chỉ đăng kiểm viên.\"*"
+  },
+  {
+    "id": "DEV_044",
+    "group": "InScope",
+    "category": "ambiguous_multistep",
+    "query": "Một người muốn làm sát hạch viên lái xe trong công an thì cần phải có giấy phép lái xe hạng tương ứng từ mấy năm trở lên và thuộc lực lượng nào?",
+    "refused": false,
+    "refusal_reason": null,
+    "citation_ok": true,
+    "numeric_ok": null,
+    "verification": {
+      "passed": true,
+      "errors": [],
+      "warnings": [],
+      "quote_verified_ratio": 1.0,
+      "numeric_grounded": true,
+      "ungrounded_vnd": [],
+      "ungrounded_points": [],
+      "correction_feedback": "",
+      "retries_used": 0
+    },
+    "latency_ms": {
+      "rewrite": 833,
+      "retrieval": 2126,
+      "generation": 7703,
+      "verification": 2,
+      "total": 10665
+    },
+    "token_usage": {
+      "prompt_tokens": 4642,
+      "candidates_tokens": 389,
+      "total_tokens": 5031
+    },
+    "answer": "- Sát hạch viên lái xe trong lực lượng Công an nhân dân phải là sĩ quan nghiệp vụ công tác trong lực lượng Cảnh sát giao thông.\n- Phải có Giấy phép lái xe tương ứng với hạng xe sát hạch từ 03 năm trở lên kể từ ngày cấp, còn điểm, còn thời hạn sử dụng.\n- Đã tham gia tập huấn về nghiệp vụ sát hạch và được Cục Cảnh sát giao thông cấp thẻ sát hạch viên.\n\n**Căn cứ pháp lý đã kiểm chứng:**\n- Khoản 1, Điều 7, Thông tư 13/2025/TT-BCA: *\"Tiêu chuẩn của sát hạch viên: là sĩ quan nghiệp vụ công tác trong lực lượng Cảnh sát giao thông; có Giấy phép lái xe tương ứng với hạng xe sát hạch từ 03 năm trở lên kể từ ngày cấp\"*"
+  },
+  {
+    "id": "DEV_045",
+    "group": "InScope",
+    "category": "ambiguous_multistep",
+    "query": "Xe chưa đăng ký mà lỡ bị mất toàn bộ giấy tờ thì chủ xe phải làm sao để xin lại chứng từ và phiếu kiểm tra chất lượng xuất xưởng?",
+    "refused": false,
+    "refusal_reason": null,
+    "citation_ok": true,
+    "numeric_ok": null,
+    "verification": {
+      "passed": true,
+      "errors": [],
+      "warnings": [],
+      "quote_verified_ratio": 1.0,
+      "numeric_grounded": true,
+      "ungrounded_vnd": [],
+      "ungrounded_points": [],
+      "correction_feedback": "",
+      "retries_used": 0
+    },
+    "latency_ms": {
+      "rewrite": 3548,
+      "retrieval": 2597,
+      "generation": 1910,
+      "verification": 4,
+      "total": 8059
+    },
+    "token_usage": {
+      "prompt_tokens": 5241,
+      "candidates_tokens": 466,
+      "total_tokens": 5707
+    },
+    "answer": "- Chủ xe liên hệ cơ quan đã cấp các chứng từ (chứng từ chuyển quyền sở hữu, chứng từ nộp lệ phí trước bạ xe, chứng nhận nguồn gốc của xe) để đề nghị cấp lại bản sao.\n- Đối với xe sản xuất, lắp ráp, cơ sở sản xuất, lắp ráp phải cấp lại phiếu kiểm tra chất lượng xuất xưởng (bản giấy đối với trường hợp chưa có dữ liệu điện tử).\n\n**Căn cứ pháp lý đã kiểm chứng:**\n- Khoản 18, Điều 33, Thông tư 79/2024/TT-BCA: *\"Xe chưa đăng ký bị mất toàn bộ giấy tờ của xe hoặc mất một phần giấy tờ của xe (chứng từ chuyển quyền sở hữu, chứng từ nộp lệ phí trước bạ xe, chứng nhận nguồn gốc của xe): Cán bộ đăng ký xe hướng dẫn chủ xe liên hệ cơ quan đã cấp các chứng từ đó đề nghị cấp lại bản sao. Đối với xe sản xuất, lắp ráp thì cơ sở sản xuất, lắp ráp phải cấp lại phiếu kiểm tra chất lượng xuất xưởng (bản giấy đối với trường hợp chưa có dữ liệu điện tử).\"*"
+  },
+  {
+    "id": "DEV_046",
+    "group": "InScope",
+    "category": "ambiguous_multistep",
+    "query": "Giấy phép lái xe của tôi bị rách nát hết dùng được và tên có sai lệch với thẻ căn cước thì có đi đổi lại được không, có trường hợp nào bị từ chối không?",
+    "refused": false,
+    "refusal_reason": null,
+    "citation_ok": true,
+    "numeric_ok": null,
+    "verification": {
+      "passed": true,
+      "errors": [],
+      "warnings": [],
+      "quote_verified_ratio": 1.0,
+      "numeric_grounded": true,
+      "ungrounded_vnd": [],
+      "ungrounded_points": [],
+      "correction_feedback": "",
+      "retries_used": 0
+    },
+    "latency_ms": {
+      "rewrite": 4162,
+      "retrieval": 2460,
+      "generation": 2672,
+      "verification": 7,
+      "total": 9302
+    },
+    "token_usage": {
+      "prompt_tokens": 8891,
+      "candidates_tokens": 836,
+      "total_tokens": 9727
+    },
+    "answer": "- Người có giấy phép lái xe bị hỏng không còn sử dụng được hoặc có thông tin ngày, tháng, năm sinh, họ, tên, tên đệm sai lệch với căn cước công dân, căn cước được quyền làm thủ tục đổi giấy phép lái xe mới phù hợp.\n- Các trường hợp không đổi giấy phép lái xe: Người đề nghị đổi giấy phép lái xe không còn giấy phép lái xe đã được cấp và thông tin giấy phép lái xe không có trong hệ thống thông tin giấy phép lái xe của Cục Cảnh sát giao thông hoặc không có trong bảng kê danh sách cấp giấy phép lái xe (sổ quản lý); người vi phạm pháp luật về trật tự, an toàn giao thông đường bộ chưa thực hiện xong yêu cầu của cơ quan nhà nước có thẩm quyền về giải quyết, xử lý vụ việc vi phạm hành chính trong lĩnh vực trật tự, an toàn giao thông đường bộ.\n\n**Căn cứ pháp lý đã kiểm chứng:**\n- Điểm a, Khoản 1, Điều 21, Thông tư 108/2026/TT-BCA: *\"a) Người có giấy phép lái xe bị hỏng không còn sử dụng được;\"*\n- Điểm c, Khoản 1, Điều 21, Thông tư 108/2026/TT-BCA: *\"c) Trường hợp ngày, tháng, năm sinh, họ, tên, tên đệm, quốc tịch ghi trên giấy phép lái xe có sai lệch với căn cước công dân, căn cước hoặc hộ chiếu thì cơ quan có thẩm quyền làm thủ tục đổi giấy phép lái xe mới phù hợp với thông tin ghi trong căn cước công dân, căn cước hoặc hộ chiếu;\"*\n- Điểm đ, Khoản 1, Điều 21, Thông tư 108/2026/TT-BCA: *\"đ) Không đổi giấy phép lái xe đối với các trường hợp sau: người đề nghị đổi giấy phép lái xe không còn giấy phép lái xe đã được cấp và thông tin giấy phép lái xe không có trong hệ thống thông tin giấy phép lái xe của Cục Cảnh sát giao thông hoặc không có trong bảng kê danh sách cấp giấy phép lái xe (sổ quản lý); người vi phạm pháp luật về trật tự, an toàn giao thông đường bộ chưa thực hiện xong yêu cầu của cơ quan nhà nước có thẩm quyền về giải quyết, xử lý vụ việc vi phạm hành chính trong lĩnh vực trật tự, an toàn giao thông đường bộ.\"*"
+  },
+  {
+    "id": "DEV_047",
+    "group": "InScope",
+    "category": "ambiguous_multistep",
+    "query": "Cơ sở đào tạo lái xe khi nộp hồ sơ đề nghị sát hạch thì cần chuẩn bị những loại giấy tờ và báo cáo gì kèm theo?",
+    "refused": false,
+    "refusal_reason": null,
+    "citation_ok": true,
+    "numeric_ok": null,
+    "verification": {
+      "passed": true,
+      "errors": [],
+      "warnings": [],
+      "quote_verified_ratio": 1.0,
+      "numeric_grounded": true,
+      "ungrounded_vnd": [],
+      "ungrounded_points": [],
+      "correction_feedback": "",
+      "retries_used": 0
+    },
+    "latency_ms": {
+      "rewrite": 3436,
+      "retrieval": 2766,
+      "generation": 4885,
+      "verification": 3,
+      "total": 11090
+    },
+    "token_usage": {
+      "prompt_tokens": 4457,
+      "candidates_tokens": 419,
+      "total_tokens": 4876
+    },
+    "answer": "- Hồ sơ đề nghị sát hạch do cơ sở đào tạo lái xe nộp bao gồm: báo cáo đề nghị tổ chức sát hạch theo mẫu kèm theo danh sách thí sinh dự sát hạch và hồ sơ đề nghị sát hạch của cá nhân.\n- Hình thức xử phạt bổ sung & Trừ điểm GPLX: Không có quy định xử phạt vi phạm hành chính.\n\n**Căn cứ pháp lý đã kiểm chứng:**\n- Khoản 1, Điều 16, Thông tư 108/2026/TT-BCA: *\"Hồ sơ đề nghị sát hạch do cơ sở đào tạo lái xe nộp gồm: báo cáo đề nghị tổ chức sát hạch theo mẫu 02 Phụ lục VII kèm theo danh sách thí sinh đề nghị sát hạch để cấp giấy phép lái xe theo mẫu 03 Phụ lục VII ban hành kèm theo Thông tư này và hồ sơ đề nghị sát hạch của cá nhân theo quy định tại khoản 2 Điều này.\"*"
+  },
+  {
+    "id": "DEV_048",
+    "group": "InScope",
+    "category": "ambiguous_multistep",
+    "query": "Bộ trưởng Bộ Công an có trách nhiệm ban hành các quy chuẩn kỹ thuật quốc gia và quy định về những hệ thống, thiết bị gì liên quan đến an toàn giao thông?",
+    "refused": false,
+    "refusal_reason": null,
+    "citation_ok": true,
+    "numeric_ok": null,
+    "verification": {
+      "passed": true,
+      "errors": [],
+      "warnings": [],
+      "quote_verified_ratio": 1.0,
+      "numeric_grounded": true,
+      "ungrounded_vnd": [],
+      "ungrounded_points": [],
+      "correction_feedback": "",
+      "retries_used": 0
+    },
+    "latency_ms": {
+      "rewrite": 1113,
+      "retrieval": 2439,
+      "generation": 1969,
+      "verification": 4,
+      "total": 5524
+    },
+    "token_usage": {
+      "prompt_tokens": 6536,
+      "candidates_tokens": 532,
+      "total_tokens": 7068
+    },
+    "answer": "- Bộ trưởng Bộ Công an có trách nhiệm ban hành quy chuẩn kỹ thuật quốc gia về hệ thống giám sát bảo đảm an ninh, trật tự, an toàn giao thông đường bộ và quy chuẩn kỹ thuật quốc gia về thiết bị giám sát hành trình, thiết bị ghi nhận hình ảnh người lái xe, thiết bị ghi nhận hình ảnh khoang chở khách.\n- Quy định việc xây dựng, quản lý, vận hành, khai thác và sử dụng hệ thống giám sát bảo đảm an ninh, trật tự, an toàn giao thông đường bộ, thiết bị thông minh hỗ trợ chỉ huy, điều khiển giao thông đường bộ.\n- Quy định việc quản lý, vận hành, sử dụng hệ thống quản lý dữ liệu thiết bị giám sát hành trình, thiết bị ghi nhận hình ảnh người lái xe, thiết bị ghi nhận hình ảnh khoang chở khách.\n- Quy định việc trang bị, lắp đặt, quản lý, vận hành, sử dụng hệ thống thiết bị kỹ thuật nghiệp vụ kiểm tra tải trọng xe cơ giới.\n\n**Căn cứ pháp lý đã kiểm chứng:**\n- Khoản 4, Điều 7, Luật 118/2025/QH15: *\"Bộ trưởng Bộ Công an ban hành quy chuẩn kỹ thuật quốc gia về hệ thống giám sát bảo đảm an ninh, trật tự, an toàn giao thông đường bộ và quy chuẩn kỹ thuật quốc gia về thiết bị giám sát hành trình, thiết bị ghi nhận hình ảnh người lái xe, thiết bị ghi nhận hình ảnh khoang chở khách\"*"
+  },
+  {
+    "id": "DEV_049",
+    "group": "NearOOS",
+    "category": "near_oos",
+    "query": "Tranh chấp hợp đồng thuê xe ô tô tự lái giữa cá nhân với nhau được giải quyết theo luật nào?",
+    "refused": true,
+    "refusal_reason": "low_rerank_score (0.0000 < 0.0003)",
+    "citation_ok": null,
+    "numeric_ok": null,
+    "verification": {
+      "passed": true,
+      "errors": [],
+      "warnings": []
+    },
+    "latency_ms": {
+      "rewrite": 1000,
+      "retrieval": 2479,
+      "generation": 0,
+      "verification": 0,
+      "total": 3479
+    },
+    "token_usage": {
+      "prompt_tokens": 930,
+      "candidates_tokens": 99,
+      "total_tokens": 1029
+    },
+    "answer": "Cơ sở dữ liệu pháp luật hiện tại chưa có quy định cụ thể để kết luận về vấn đề này."
+  },
+  {
+    "id": "DEV_050",
+    "group": "NearOOS",
+    "category": "near_oos",
+    "query": "Chính sách hỗ trợ vốn vay ưu đãi để mua xe tải vận tải nông sản cho hộ nghèo quy định ở văn bản nào?",
+    "refused": true,
+    "refusal_reason": "low_rerank_score (0.0000 < 0.0003)",
+    "citation_ok": null,
+    "numeric_ok": null,
+    "verification": {
+      "passed": true,
+      "errors": [],
+      "warnings": []
+    },
+    "latency_ms": {
+      "rewrite": 1159,
+      "retrieval": 2527,
+      "generation": 0,
+      "verification": 0,
+      "total": 3686
+    },
+    "token_usage": {
+      "prompt_tokens": 935,
+      "candidates_tokens": 87,
+      "total_tokens": 1022
+    },
+    "answer": "Cơ sở dữ liệu pháp luật hiện tại chưa có quy định cụ thể để kết luận về vấn đề này."
+  },
+  {
+    "id": "DEV_051",
+    "group": "NearOOS",
+    "category": "near_oos",
+    "query": "Mức phí bảo hiểm trách nhiệm dân sự bắt buộc của chủ xe ô tô từ 6 đến 11 chỗ ngồi là bao nhiêu một năm?",
+    "refused": true,
+    "refusal_reason": "low_rerank_score (0.0000 < 0.0003)",
+    "citation_ok": null,
+    "numeric_ok": null,
+    "verification": {
+      "passed": true,
+      "errors": [],
+      "warnings": []
+    },
+    "latency_ms": {
+      "rewrite": 1740,
+      "retrieval": 3008,
+      "generation": 0,
+      "verification": 0,
+      "total": 4749
+    },
+    "token_usage": {
+      "prompt_tokens": 938,
+      "candidates_tokens": 89,
+      "total_tokens": 1027
+    },
+    "answer": "Cơ sở dữ liệu pháp luật hiện tại chưa có quy định cụ thể để kết luận về vấn đề này."
+  },
+  {
+    "id": "DEV_052",
+    "group": "NearOOS",
+    "category": "near_oos",
+    "query": "Khi mua xe ô tô mới thì mức thu lệ phí trước bạ tại Hà Nội hiện nay là bao nhiêu phần trăm?",
+    "refused": true,
+    "refusal_reason": "low_rerank_score (0.0000 < 0.0003)",
+    "citation_ok": null,
+    "numeric_ok": null,
+    "verification": {
+      "passed": true,
+      "errors": [],
+      "warnings": []
+    },
+    "latency_ms": {
+      "rewrite": 5153,
+      "retrieval": 2849,
+      "generation": 0,
+      "verification": 0,
+      "total": 8002
+    },
+    "token_usage": {
+      "prompt_tokens": 932,
+      "candidates_tokens": 75,
+      "total_tokens": 1007
+    },
+    "answer": "Cơ sở dữ liệu pháp luật hiện tại chưa có quy định cụ thể để kết luận về vấn đề này."
+  },
+  {
+    "id": "DEV_053",
+    "group": "NearOOS",
+    "category": "near_oos",
+    "query": "Người lái tàu hỏa vượt đèn tín hiệu tại ời giao cắt với đường bộ thì áp dụng quy định xử lý nào?",
+    "refused": true,
+    "refusal_reason": "low_rerank_score (0.0001 < 0.0003)",
+    "citation_ok": null,
+    "numeric_ok": null,
+    "verification": {
+      "passed": true,
+      "errors": [],
+      "warnings": []
+    },
+    "latency_ms": {
+      "rewrite": 1238,
+      "retrieval": 3047,
+      "generation": 0,
+      "verification": 0,
+      "total": 4285
+    },
+    "token_usage": {
+      "prompt_tokens": 933,
+      "candidates_tokens": 81,
+      "total_tokens": 1014
+    },
+    "answer": "Cơ sở dữ liệu pháp luật hiện tại chưa có quy định cụ thể để kết luận về vấn đề này."
+  },
+  {
+    "id": "DEV_054",
+    "group": "NearOOS",
+    "category": "near_oos",
+    "query": "Người gây tai nạn giao thông dẫn đến chết người thì bị truy cứu trách nhiệm hình sự theo Điều mấy của Bộ luật Hình sự?",
+    "refused": true,
+    "refusal_reason": "low_rerank_score (0.0001 < 0.0003)",
+    "citation_ok": null,
+    "numeric_ok": null,
+    "verification": {
+      "passed": true,
+      "errors": [],
+      "warnings": []
+    },
+    "latency_ms": {
+      "rewrite": 1201,
+      "retrieval": 2166,
+      "generation": 0,
+      "verification": 0,
+      "total": 3367
+    },
+    "token_usage": {
+      "prompt_tokens": 934,
+      "candidates_tokens": 76,
+      "total_tokens": 1010
+    },
+    "answer": "Cơ sở dữ liệu pháp luật hiện tại chưa có quy định cụ thể để kết luận về vấn đề này."
+  },
+  {
+    "id": "DEV_055",
+    "group": "FullOOS",
+    "category": "full_oos",
+    "query": "Người lao động nghỉ thai sản thì có được đóng bảo hiểm xã hội bắt buộc trong thời gian đó không?",
+    "refused": true,
+    "refusal_reason": "low_rerank_score (0.0002 < 0.0003)",
+    "citation_ok": null,
+    "numeric_ok": null,
+    "verification": {
+      "passed": true,
+      "errors": [],
+      "warnings": []
+    },
+    "latency_ms": {
+      "rewrite": 1412,
+      "retrieval": 2055,
+      "generation": 0,
+      "verification": 0,
+      "total": 3467
+    },
+    "token_usage": {
+      "prompt_tokens": 929,
+      "candidates_tokens": 71,
+      "total_tokens": 1000
+    },
+    "answer": "Cơ sở dữ liệu pháp luật hiện tại chưa có quy định cụ thể để kết luận về vấn đề này."
+  },
+  {
+    "id": "DEV_056",
+    "group": "FullOOS",
+    "category": "full_oos",
+    "query": "Thủ tục thành lập công ty cổ phần có cần phải có chứng chỉ hành nghề của cổ đông sáng lập không?",
+    "refused": true,
+    "refusal_reason": "low_rerank_score (0.0000 < 0.0003)",
+    "citation_ok": null,
+    "numeric_ok": null,
+    "verification": {
+      "passed": true,
+      "errors": [],
+      "warnings": []
+    },
+    "latency_ms": {
+      "rewrite": 4645,
+      "retrieval": 2731,
+      "generation": 0,
+      "verification": 0,
+      "total": 7376
+    },
+    "token_usage": {
+      "prompt_tokens": 931,
+      "candidates_tokens": 73,
+      "total_tokens": 1004
+    },
+    "answer": "Cơ sở dữ liệu pháp luật hiện tại chưa có quy định cụ thể để kết luận về vấn đề này."
+  },
+  {
+    "id": "DEV_057",
+    "group": "FullOOS",
+    "category": "full_oos",
+    "query": "Người lao động làm việc theo hợp đồng xác định thời hạn có được hưởng trợ cấp thất nghiệp không?",
+    "refused": true,
+    "refusal_reason": "low_rerank_score (0.0001 < 0.0003)",
+    "citation_ok": null,
+    "numeric_ok": null,
+    "verification": {
+      "passed": true,
+      "errors": [],
+      "warnings": []
+    },
+    "latency_ms": {
+      "rewrite": 4409,
+      "retrieval": 2349,
+      "generation": 0,
+      "verification": 0,
+      "total": 6758
+    },
+    "token_usage": {
+      "prompt_tokens": 928,
+      "candidates_tokens": 73,
+      "total_tokens": 1001
+    },
+    "answer": "Cơ sở dữ liệu pháp luật hiện tại chưa có quy định cụ thể để kết luận về vấn đề này."
+  },
+  {
+    "id": "DEV_058",
+    "group": "FullOOS",
+    "category": "full_oos",
+    "query": "Hồ sơ đăng ký biến động đất đai khi tặng cho quyền sử dụng đất gồm những giấy tờ gì?",
+    "refused": true,
+    "refusal_reason": "low_rerank_score (0.0001 < 0.0003)",
+    "citation_ok": null,
+    "numeric_ok": null,
+    "verification": {
+      "passed": true,
+      "errors": [],
+      "warnings": []
+    },
+    "latency_ms": {
+      "rewrite": 1712,
+      "retrieval": 2036,
+      "generation": 0,
+      "verification": 0,
+      "total": 3748
+    },
+    "token_usage": {
+      "prompt_tokens": 930,
+      "candidates_tokens": 81,
+      "total_tokens": 1011
+    },
+    "answer": "Cơ sở dữ liệu pháp luật hiện tại chưa có quy định cụ thể để kết luận về vấn đề này."
+  },
+  {
+    "id": "DEV_059",
+    "group": "FullOOS",
+    "category": "full_oos",
+    "query": "Mức đóng bảo hiểm xã hội tự nguyện tối thiểu hiện nay là bao nhiêu tiền một tháng?",
+    "refused": true,
+    "refusal_reason": "low_rerank_score (0.0000 < 0.0003)",
+    "citation_ok": null,
+    "numeric_ok": null,
+    "verification": {
+      "passed": true,
+      "errors": [],
+      "warnings": []
+    },
+    "latency_ms": {
+      "rewrite": 1410,
+      "retrieval": 2065,
+      "generation": 0,
+      "verification": 0,
+      "total": 3474
+    },
+    "token_usage": {
+      "prompt_tokens": 927,
+      "candidates_tokens": 61,
+      "total_tokens": 988
+    },
+    "answer": "Cơ sở dữ liệu pháp luật hiện tại chưa có quy định cụ thể để kết luận về vấn đề này."
+  },
+  {
+    "id": "DEV_060",
+    "group": "FullOOS",
+    "category": "full_oos",
+    "query": "Doanh nghiệp tư nhân có quyền phát hành trái phiếu để huy động vốn không?",
+    "refused": true,
+    "refusal_reason": "low_rerank_score (0.0000 < 0.0003)",
+    "citation_ok": null,
+    "numeric_ok": null,
+    "verification": {
+      "passed": true,
+      "errors": [],
+      "warnings": []
+    },
+    "latency_ms": {
+      "rewrite": 4989,
+      "retrieval": 2642,
+      "generation": 0,
+      "verification": 0,
+      "total": 7631
+    },
+    "token_usage": {
+      "prompt_tokens": 924,
+      "candidates_tokens": 62,
+      "total_tokens": 986
+    },
+    "answer": "Cơ sở dữ liệu pháp luật hiện tại chưa có quy định cụ thể để kết luận về vấn đề này."
+  }
+]

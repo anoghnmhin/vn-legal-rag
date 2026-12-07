@@ -1,0 +1,1166 @@
+[
+  {
+    "category": "penalty_direct",
+    "is_in_scope": true,
+    "as_of_date": "2026-06-01",
+    "question": "Người điều khiển xe ô tô quá niên hạn sử dụng tham gia giao thông sẽ bị áp dụng hình thức xử phạt bổ sung hoặc biện pháp tịch thu phương tiện như thế nào?",
+    "expected_doc_ids": [
+      "ND_168_2024"
+    ],
+    "expected_articles": [
+      "13"
+    ],
+    "expected_clauses": [
+      "9"
+    ],
+    "expected_numbers": [],
+    "hard_negative_trap": "Nhầm lẫn với các hình thức phạt tiền thông thường mà không áp dụng tịch thu phương tiện.",
+    "reference_notes": "Khoản 9 Điều 13 Nghị định 168/2024/NĐ-CP quy định tịch thu phương tiện đối với xe quá niên hạn sử dụng.",
+    "id": "DEV_001"
+  },
+  {
+    "category": "penalty_direct",
+    "is_in_scope": true,
+    "as_of_date": "2026-06-01",
+    "question": "Người từ đủ 16 tuổi đến dưới 18 tuổi điều khiển xe ô tô thì bị phạt tiền bao nhiêu?",
+    "expected_doc_ids": [
+      "ND_168_2024"
+    ],
+    "expected_articles": [
+      "18"
+    ],
+    "expected_clauses": [
+      "6"
+    ],
+    "expected_numbers": [
+      "4.000.000",
+      "6.000.000",
+      "16",
+      "18"
+    ],
+    "hard_negative_trap": "Nhầm với độ tuổi điều khiển xe máy hoặc mức phạt không đủ điều kiện khác.",
+    "reference_notes": "Khoản 6 Điều 18 Nghị định 168/2024/NĐ-CP",
+    "id": "DEV_002"
+  },
+  {
+    "category": "penalty_direct",
+    "is_in_scope": true,
+    "as_of_date": "2026-06-01",
+    "question": "Tài xế ô tô vừa lái xe vừa dùng chân điều khiển vô lăng thì bị phạt tiền bao nhiêu?",
+    "expected_doc_ids": [
+      "ND_168_2024"
+    ],
+    "expected_articles": [
+      "6"
+    ],
+    "expected_clauses": [
+      "12"
+    ],
+    "expected_numbers": [
+      "40.000.000",
+      "50.000.000"
+    ],
+    "hard_negative_trap": "Nhầm với mức phạt của các lỗi chạy quá tốc độ thông thường.",
+    "reference_notes": "Khoản 12 Điều 6 Nghị định 168/2024/NĐ-CP",
+    "id": "DEV_003"
+  },
+  {
+    "category": "penalty_direct",
+    "is_in_scope": true,
+    "as_of_date": "2026-06-01",
+    "question": "Hành vi cản trở hoặc chống đối người thi hành công vụ về trật tự an toàn giao thông đường bộ bị phạt tiền mức bao nhiêu đối với cá nhân?",
+    "expected_doc_ids": [
+      "ND_168_2024"
+    ],
+    "expected_articles": [
+      "12"
+    ],
+    "expected_clauses": [
+      "14"
+    ],
+    "expected_numbers": [
+      "35.000.000",
+      "37.000.000"
+    ],
+    "hard_negative_trap": "Nhầm lẫn với các mức phạt thấp hơn áp dụng cho hành vi không chấp hành kiểm tra thông thường.",
+    "reference_notes": "Khoản 14 Điều 12 Nghị định 168/2024/NĐ-CP quy định phạt tiền từ 35.000.000 đồng đến 37.000.000 đồng.",
+    "id": "DEV_004"
+  },
+  {
+    "category": "penalty_direct",
+    "is_in_scope": true,
+    "as_of_date": "2026-06-01",
+    "question": "Cá nhân sử dụng tạm thời vỉa hè vào mục đích khác không có giấy phép bị phạt tiền trong khoảng bao nhiêu?",
+    "expected_doc_ids": [
+      "ND_168_2024"
+    ],
+    "expected_articles": [
+      "12"
+    ],
+    "expected_clauses": [
+      "12"
+    ],
+    "expected_numbers": [
+      "10.000.000",
+      "15.000.000",
+      "20.000.000",
+      "30.000.000"
+    ],
+    "hard_negative_trap": "Nhầm lẫn giữa mức phạt của cá nhân và mức phạt của tổ chức.",
+    "reference_notes": "Khoản 12 Điều 12 Nghị định 168/2024/NĐ-CP phạt cá nhân từ 10.000.000 đồng đến 15.000.000 đồng.",
+    "id": "DEV_005"
+  },
+  {
+    "category": "penalty_direct",
+    "is_in_scope": true,
+    "as_of_date": "2026-06-01",
+    "question": "Người điều khiển xe mô tô chuyển hướng không nhường đường cho người đi bộ tại nơi có vạch kẻ đường thì bị phạt tiền bao nhiêu?",
+    "expected_doc_ids": [
+      "ND_168_2024"
+    ],
+    "expected_articles": [
+      "7"
+    ],
+    "expected_clauses": [
+      "5"
+    ],
+    "expected_numbers": [
+      "1.000.000",
+      "2.000.000"
+    ],
+    "hard_negative_trap": "Nhầm lẫn với các mức phạt nhẹ hơn ở các khoản khác dành cho xe máy.",
+    "reference_notes": "Khoản 5 Điều 7 Nghị định 168/2024/NĐ-CP quy định mức phạt tiền từ 1.000.000 đồng đến 2.000.000 đồng.",
+    "id": "DEV_006"
+  },
+  {
+    "category": "penalty_direct",
+    "is_in_scope": true,
+    "as_of_date": "2026-06-01",
+    "question": "Người điều khiển xe máy chuyên dùng thực hiện hành vi lùi xe hoặc quay đầu xe trong hầm đường bộ bị phạt tiền bao nhiêu?",
+    "expected_doc_ids": [
+      "ND_168_2024"
+    ],
+    "expected_articles": [
+      "8"
+    ],
+    "expected_clauses": [
+      "5"
+    ],
+    "expected_numbers": [
+      "2.000.000",
+      "3.000.000"
+    ],
+    "hard_negative_trap": "Nhầm với mức phạt lùi xe trong hầm của ô tô hoặc các loại xe khác.",
+    "reference_notes": "Khoản 5 Điều 8 Nghị định 168/2024/NĐ-CP quy định mức phạt tiền từ 2.000.000 đồng đến 3.000.000 đồng.",
+    "id": "DEV_007"
+  },
+  {
+    "category": "penalty_direct",
+    "is_in_scope": true,
+    "as_of_date": "2026-06-01",
+    "question": "Cá nhân có hành vi cung cấp thông tin sai sự thật để trốn tránh trách nhiệm khi bị phát hiện vi phạm giao thông thì bị phạt tiền bao nhiêu?",
+    "expected_doc_ids": [
+      "ND_168_2024"
+    ],
+    "expected_articles": [
+      "12"
+    ],
+    "expected_clauses": [
+      "13"
+    ],
+    "expected_numbers": [
+      "30.000.000",
+      "32.000.000",
+      "60.000.000",
+      "64.000.000"
+    ],
+    "hard_negative_trap": "Nhầm lẫn mức phạt giữa cá nhân và tổ chức.",
+    "reference_notes": "Khoản 13 Điều 12 Nghị định 168/2024/NĐ-CP",
+    "id": "DEV_008"
+  },
+  {
+    "category": "penalty_direct",
+    "is_in_scope": true,
+    "as_of_date": "2026-06-01",
+    "question": "Điều khiển xe máy chuyên dùng mà trong máu hoặc hơi thở có nồng độ cồn chưa vượt quá 50 mg/100 ml máu bị phạt bao nhiêu tiền?",
+    "expected_doc_ids": [
+      "ND_168_2024"
+    ],
+    "expected_articles": [
+      "8"
+    ],
+    "expected_clauses": [
+      "6"
+    ],
+    "expected_numbers": [
+      "3.000.000",
+      "5.000.000",
+      "50",
+      "0,25"
+    ],
+    "hard_negative_trap": "Nhầm với mức nồng độ cồn cao hơn ở các khoản khác.",
+    "reference_notes": "Khoản 6 Điều 8 Nghị định 168/2024/NĐ-CP",
+    "id": "DEV_009"
+  },
+  {
+    "category": "penalty_direct",
+    "is_in_scope": true,
+    "as_of_date": "2026-06-01",
+    "question": "Người điều khiển xe đạp máy đi vào đường cao tốc thì mức phạt tiền là bao nhiêu?",
+    "expected_doc_ids": [
+      "ND_168_2024"
+    ],
+    "expected_articles": [
+      "9"
+    ],
+    "expected_clauses": [
+      "5"
+    ],
+    "expected_numbers": [
+      "800.000",
+      "1.200.000"
+    ],
+    "hard_negative_trap": "Nhầm lẫn với mức phạt của xe máy hoặc ô tô đi vào đường cao tốc.",
+    "reference_notes": "Khoản 5 Điều 9 Nghị định 168/2024/NĐ-CP phạt tiền từ 800.000 đồng đến 1.200.000 đồng.",
+    "id": "DEV_010"
+  },
+  {
+    "category": "hard_negative",
+    "is_in_scope": true,
+    "as_of_date": "2026-06-01",
+    "question": "Người điều khiển xe gắn máy không đội mũ bảo hiểm khi tham gia giao thông trên đường bộ bị phạt tiền bao nhiêu?",
+    "expected_doc_ids": [
+      "ND_168_2024"
+    ],
+    "expected_articles": [
+      "7"
+    ],
+    "expected_clauses": [
+      "2"
+    ],
+    "expected_numbers": [
+      "400.000",
+      "600.000"
+    ],
+    "hard_negative_trap": "Dễ nhầm lẫn lỗi không đội mũ bảo hiểm của xe mô tô, xe gắn máy (Điều 7) với hành vi vi phạm của xe đạp, xe thô sơ (Điều 9) hoặc xe ô tô (Điều 6).",
+    "reference_notes": "Khoản 2 Điều 7 Nghị định 168/2024/NĐ-CP quy định phạt tiền từ 400.000 đồng đến 600.000 đồng đối với người điều khiển xe mô tô, xe gắn máy không đội mũ bảo hiểm.",
+    "id": "DEV_011"
+  },
+  {
+    "category": "hard_negative",
+    "is_in_scope": true,
+    "as_of_date": "2026-06-01",
+    "question": "Người điều khiển xe ô tô gây tai nạn giao thông không dừng ngay phương tiện, không giữ nguyên hiện trường thì bị phạt bao nhiêu?",
+    "expected_doc_ids": [
+      "ND_168_2024"
+    ],
+    "expected_articles": [
+      "6"
+    ],
+    "expected_clauses": [
+      "8"
+    ],
+    "expected_numbers": [
+      "16.000.000",
+      "18.000.000"
+    ],
+    "hard_negative_trap": "Dễ nhầm lẫn hành vi không dừng xe khi gây tai nạn của ô tô (Điều 6, khoản 8) với các lỗi nồng độ cồn hoặc chạy ngược chiều.",
+    "reference_notes": "Khoản 8 Điều 6 Nghị định 168/2024/NĐ-CP",
+    "id": "DEV_012"
+  },
+  {
+    "category": "hard_negative",
+    "is_in_scope": true,
+    "as_of_date": "2026-06-01",
+    "question": "Người điều khiển xe máy chuyên dùng chạy quá tốc độ quy định trên 20 km/h bị phạt tiền bao nhiêu?",
+    "expected_doc_ids": [
+      "ND_168_2024"
+    ],
+    "expected_articles": [
+      "8"
+    ],
+    "expected_clauses": [
+      "6"
+    ],
+    "expected_numbers": [
+      "3.000.000",
+      "5.000.000",
+      "20",
+      "50",
+      "0,25"
+    ],
+    "hard_negative_trap": "Dễ nhầm lẫn mức quá tốc độ của xe máy chuyên dùng (Điều 8) với ô tô (Điều 6) hoặc mô tô (Điều 7).",
+    "reference_notes": "Khoản 6 Điều 8 Nghị định 168/2024/NĐ-CP phạt 3-5 triệu đồng cho xe máy chuyên dùng chạy quá tốc độ trên 20 km/h.",
+    "id": "DEV_013"
+  },
+  {
+    "category": "hard_negative",
+    "is_in_scope": true,
+    "as_of_date": "2026-06-01",
+    "question": "Người điều khiển xe đạp máy buông cả hai tay khi đang chạy trên đường sẽ bị phạt tiền trong khoảng nào?",
+    "expected_doc_ids": [
+      "ND_168_2024"
+    ],
+    "expected_articles": [
+      "9"
+    ],
+    "expected_clauses": [
+      "2"
+    ],
+    "expected_numbers": [
+      "150.000",
+      "250.000"
+    ],
+    "hard_negative_trap": "Dễ nhầm lẫn hành vi buông cả hai tay của xe đạp, xe đạp máy (Điều 9) với các lỗi nguy hiểm của xe mô tô, xe gắn máy (Điều 7) có mức phạt tiền cao hơn nhiều.",
+    "reference_notes": "Khoản 2 Điều 9 Nghị định 168/2024/NĐ-CP quy định mức phạt từ 150.000 đồng đến 250.000 đồng đối với người điều khiển xe đạp, xe đạp máy buông cả hai tay.",
+    "id": "DEV_014"
+  },
+  {
+    "category": "hard_negative",
+    "is_in_scope": true,
+    "as_of_date": "2026-06-01",
+    "question": "Người điều khiển xe ô tô đi ngược chiều của đường một chiều bị phạt tiền bao nhiêu theo quy định?",
+    "expected_doc_ids": [
+      "ND_168_2024"
+    ],
+    "expected_articles": [
+      "6"
+    ],
+    "expected_clauses": [
+      "9"
+    ],
+    "expected_numbers": [
+      "18.000.000",
+      "20.000.000",
+      "50",
+      "80",
+      "0,25",
+      "0,4"
+    ],
+    "hard_negative_trap": "Dễ nhầm mức phạt đi ngược chiều của ô tô (Điều 6, 18-20 triệu đồng) với mô tô (Điều 7) hay xe thô sơ (Điều 9).",
+    "reference_notes": "Khoản 9 Điều 6 Nghị định 168/2024/NĐ-CP",
+    "id": "DEV_015"
+  },
+  {
+    "category": "hard_negative",
+    "is_in_scope": true,
+    "as_of_date": "2026-06-01",
+    "question": "Mức phạt tiền đối với người điều khiển xe ô tô thực hiện hành vi vi phạm quy định tại khoản 12 Điều 6 mà gây tai nạn giao thông là bao nhiêu?",
+    "expected_doc_ids": [
+      "ND_168_2024"
+    ],
+    "expected_articles": [
+      "6"
+    ],
+    "expected_clauses": [
+      "13"
+    ],
+    "expected_numbers": [
+      "50.000.000",
+      "70.000.000"
+    ],
+    "hard_negative_trap": "Dễ nhầm lẫn mức phạt gây TNGT của ô tô (Điều 6) với mức phạt gây TNGT của xe máy chuyên dùng, mô tô hoặc xe thô sơ.",
+    "reference_notes": "Khoản 13 Điều 6 Nghị định 168/2024/NĐ-CP quy định mức phạt 50-70 triệu đồng khi ô tô vi phạm theo khoản 12 dẫn đến TNGT.",
+    "id": "DEV_016"
+  },
+  {
+    "category": "hard_negative",
+    "is_in_scope": true,
+    "as_of_date": "2026-06-01",
+    "question": "Người điều khiển xe máy chuyên dùng không chấp hành hiệu lệnh, chỉ dẫn của biển báo hiệu, vạch kẻ đường thì bị phạt tiền trong khoảng nào?",
+    "expected_doc_ids": [
+      "ND_168_2024"
+    ],
+    "expected_articles": [
+      "8"
+    ],
+    "expected_clauses": [
+      "1"
+    ],
+    "expected_numbers": [
+      "400.000",
+      "600.000"
+    ],
+    "hard_negative_trap": "Dễ nhầm lẫn mức phạt hành vi không chấp hành biển báo hiệu giữa xe máy chuyên dùng (Điều 8) với ô tô (Điều 6) hoặc mô tô (Điều 7).",
+    "reference_notes": "Khoản 1 Điều 8 Nghị định 168/2024/NĐ-CP",
+    "id": "DEV_017"
+  },
+  {
+    "category": "hard_negative",
+    "is_in_scope": true,
+    "as_of_date": "2026-06-01",
+    "question": "Người điều khiển xe ô tô không đi đúng làn đường gây tai nạn giao thông sẽ bị phạt tiền trong khung nào?",
+    "expected_doc_ids": [
+      "ND_168_2024"
+    ],
+    "expected_articles": [
+      "6"
+    ],
+    "expected_clauses": [
+      "10"
+    ],
+    "expected_numbers": [
+      "20.000.000",
+      "22.000.000"
+    ],
+    "hard_negative_trap": "Dễ nhầm lẫn mức phạt hành vi không đi đúng làn đường của ô tô (Điều 6) với xe mô tô (Điều 7) hoặc xe máy chuyên dùng (Điều 8), cần nhấn mạnh rõ đối tượng là người điều khiển xe ô tô.",
+    "reference_notes": "Khoản 10 Điều 6 Nghị định 168/2024/NĐ-CP quy định mức phạt từ 20.000.000 đến 22.000.000 đồng đối với ô tô vi phạm gây tai nạn.",
+    "id": "DEV_018"
+  },
+  {
+    "category": "hard_negative",
+    "is_in_scope": true,
+    "as_of_date": "2026-06-01",
+    "question": "Người điều khiển xe máy chuyên dùng thực hiện hành vi chạy quá tốc độ quy định từ 10 km/h đến 20 km/h bị phạt tiền trong khoảng nào?",
+    "expected_doc_ids": [
+      "ND_168_2024"
+    ],
+    "expected_articles": [
+      "8"
+    ],
+    "expected_clauses": [
+      "4"
+    ],
+    "expected_numbers": [
+      "1.000.000",
+      "2.000.000",
+      "10",
+      "20"
+    ],
+    "hard_negative_trap": "Dễ nhầm lẫn mức phạt lỗi quá tốc độ từ 10 km/h đến 20 km/h áp dụng cho xe máy chuyên dùng (Điều 8) với mức phạt tương ứng của ô tô (Điều 6) hoặc mô tô (Điều 7), do đó phải nhấn mạnh cụ thể xe máy chuyên dùng.",
+    "reference_notes": "Khoản 4 Điều 8 Nghị định 168/2024/NĐ-CP quy định phạt tiền từ 1.000.000 đồng đến 2.000.000 đồng cho xe máy chuyên dùng chạy quá tốc độ từ 10 km/h đến 20 km/h.",
+    "id": "DEV_019"
+  },
+  {
+    "category": "hard_negative",
+    "is_in_scope": true,
+    "as_of_date": "2026-06-01",
+    "question": "Người điều khiển xe mô tô đi vào khu vực cấm hoặc đường có biển báo cấm đối với loại phương tiện đang điều khiển bị xử phạt như thế nào?",
+    "expected_doc_ids": [
+      "ND_168_2024"
+    ],
+    "expected_articles": [
+      "7"
+    ],
+    "expected_clauses": [
+      "6"
+    ],
+    "expected_numbers": [
+      "2.000.000",
+      "3.000.000",
+      "50",
+      "0,25"
+    ],
+    "hard_negative_trap": "Dễ nhầm lẫn hành vi đi vào đường cấm của xe mô tô (Điều 7) với xe ô tô hoặc xe máy chuyên dùng có mức phạt khác.",
+    "reference_notes": "Khoản 6 Điều 7 Nghị định 168/2024/NĐ-CP áp dụng mức phạt 2-3 triệu đồng cho xe mô tô.",
+    "id": "DEV_020"
+  },
+  {
+    "category": "regulation_circular",
+    "is_in_scope": true,
+    "as_of_date": "2026-06-01",
+    "question": "Đối với các đơn vị và địa phương đã được trang bị hệ thống cơ sở dữ liệu quản lý hoạt động tuần tra, kiểm soát trên môi trường điện tử thì việc xây dựng, phê duyệt và lưu trữ kế hoạch tuần tra, kiểm soát được thực hiện như thế nào?",
+    "expected_doc_ids": [
+      "TT_73_2024_BCA"
+    ],
+    "expected_articles": [
+      "10"
+    ],
+    "expected_clauses": [
+      "5"
+    ],
+    "expected_numbers": [],
+    "hard_negative_trap": "Lưu trữ bản giấy thay vì trên môi trường điện tử",
+    "reference_notes": "Khoản 5 Điều 10 Thông tư 73/2024/TT-BCA quy định về việc thực hiện trên môi trường điện tử.",
+    "id": "DEV_021"
+  },
+  {
+    "category": "regulation_circular",
+    "is_in_scope": true,
+    "as_of_date": "2026-06-01",
+    "question": "Việc niêm phong tang vật và phương tiện vi phạm hành chính bị tạm giữ trong quá trình tuần tra, kiểm soát được thực hiện theo quy định tại những văn bản nào?",
+    "expected_doc_ids": [
+      "TT_73_2024_BCA"
+    ],
+    "expected_articles": [
+      "18"
+    ],
+    "expected_clauses": [],
+    "expected_numbers": [
+      "125",
+      "2020",
+      "118",
+      "2021"
+    ],
+    "hard_negative_trap": "Quên viện dẫn đến Luật Xử lý vi phạm hành chính hoặc Nghị định hướng dẫn cụ thể.",
+    "reference_notes": "Thực hiện theo Điều 125 Luật Xử lý vi phạm hành chính (sửa đổi, bổ sung năm 2020) và Nghị định số 118/2021/NĐ-CP.",
+    "id": "DEV_022"
+  },
+  {
+    "category": "regulation_circular",
+    "is_in_scope": true,
+    "as_of_date": "2026-06-01",
+    "question": "Theo Thông tư 13/2025/TT-BCA, các mẫu số chứng nhận đăng ký xe và biển số nào ban hành kèm theo Thông tư 79/2024/TT-BCA được thay thế?",
+    "expected_doc_ids": [
+      "TT_13_2025_BCA"
+    ],
+    "expected_articles": [
+      "12"
+    ],
+    "expected_clauses": [
+      "12"
+    ],
+    "expected_numbers": [],
+    "hard_negative_trap": "Thay thế toàn bộ tất cả các biểu mẫu không sót mẫu nào của Thông tư cũ",
+    "reference_notes": "Khoản 12 Điều 12 Thông tư 13/2025/TT-BCA thay thế các mẫu số ĐKX01, ĐKX02, ĐKX03, ĐKX05, ĐKX06, ĐKX07, ĐKX08, ĐKX09, ĐKX10 bằng các mẫu mới mang hậu tố /79.",
+    "id": "DEV_023"
+  },
+  {
+    "category": "regulation_circular",
+    "is_in_scope": true,
+    "as_of_date": "2026-06-01",
+    "question": "Đối với xe đã đăng ký tạm thời để chạy thử nghiệm trên đường giao thông công cộng trước ngày Thông tư 79/2024/TT-BCA có hiệu lực nếu chủ xe có nhu cầu thì xử lý như thế nào?",
+    "expected_doc_ids": [
+      "TT_79_2024_BCA"
+    ],
+    "expected_articles": [
+      "39"
+    ],
+    "expected_clauses": [
+      "4"
+    ],
+    "expected_numbers": [],
+    "hard_negative_trap": "Nhầm lẫn với xe đăng ký chính thức hoặc xe đăng ký mới sau khi Thông tư có hiệu lực.",
+    "reference_notes": "Quy định chuyển tiếp đối với xe đăng ký tạm thời chạy thử nghiệm trước ngày Thông tư có hiệu lực.",
+    "id": "DEV_024"
+  },
+  {
+    "category": "regulation_circular",
+    "is_in_scope": true,
+    "as_of_date": "2026-06-01",
+    "question": "Khi vượt xe trong khu đông dân cư vào khung giờ ban đêm từ 22 giờ hôm trước đến 5 giờ sáng hôm sau, người điều khiển xe xin vượt được phép sử dụng tín hiệu cảnh báo nào theo quy định?",
+    "expected_doc_ids": [
+      "LUAT_36_2024"
+    ],
+    "expected_articles": [
+      "14"
+    ],
+    "expected_clauses": [
+      "5"
+    ],
+    "expected_numbers": [
+      "22",
+      "05"
+    ],
+    "hard_negative_trap": "Được phép sử dụng cả còi và đèn như ban ngày trong đô thị",
+    "reference_notes": "Khoản 5 Điều 14 Luật 36/2024/QH15 quy định trong đô thị, khu đông dân cư từ 22h đến 05h hôm sau chỉ được báo hiệu xin vượt bằng đèn.",
+    "id": "DEV_025"
+  },
+  {
+    "category": "regulation_circular",
+    "is_in_scope": true,
+    "as_of_date": "2026-06-01",
+    "question": "Khi xe chưa đăng ký bị mất toàn bộ hoặc một phần giấy tờ thì chủ xe cần được cán bộ đăng ký xe hướng dẫn giải quyết như thế nào đối với phần giấy tờ bị mất?",
+    "expected_doc_ids": [
+      "TT_79_2024_BCA"
+    ],
+    "expected_articles": [
+      "33"
+    ],
+    "expected_clauses": [
+      "18"
+    ],
+    "expected_numbers": [],
+    "hard_negative_trap": "Tự ý cho phép làm cam kết thay vì liên hệ cơ quan đã cấp để đề nghị cấp lại bản sao.",
+    "reference_notes": "Chủ xe liên hệ cơ quan đã cấp các chứng từ đó để đề nghị cấp lại bản sao; cơ sở sản xuất, lắp ráp phải cấp lại phiếu kiểm tra chất lượng xuất xưởng đối với xe sản xuất, lắp ráp.",
+    "id": "DEV_026"
+  },
+  {
+    "category": "regulation_circular",
+    "is_in_scope": true,
+    "as_of_date": "2026-06-01",
+    "question": "Khi tham gia giao thông trên đường bộ ngoài đường cao tốc, xe chở hàng bốn bánh có gắn động cơ được phép chạy với tốc độ khai thác tối đa là bao nhiêu?",
+    "expected_doc_ids": [
+      "TT_38_2024_BGTVT"
+    ],
+    "expected_articles": [
+      "8"
+    ],
+    "expected_clauses": [],
+    "expected_numbers": [
+      "50"
+    ],
+    "hard_negative_trap": "Nhầm lẫn với tốc độ 30 km/h của xe chở người bốn bánh có gắn động cơ.",
+    "reference_notes": "Tốc độ tối đa của xe chở hàng bốn bánh gắn động cơ là 50 km/h.",
+    "id": "DEV_027"
+  },
+  {
+    "category": "regulation_circular",
+    "is_in_scope": true,
+    "as_of_date": "2026-06-01",
+    "question": "Kết thúc kỳ sát hạch lái xe, biên bản tổng hợp kết quả sát hạch của thí sinh đạt kết quả sẽ được xử lý ra sao để người đạt kết quả bảo quản và cơ quan công an quản lý?",
+    "expected_doc_ids": [
+      "TT_108_2026_BCA"
+    ],
+    "expected_articles": [
+      "10"
+    ],
+    "expected_clauses": [
+      "3"
+    ],
+    "expected_numbers": [],
+    "hard_negative_trap": "Nghĩ rằng cơ quan công an giữ lại toàn bộ hồ sơ gốc mà không giao cho người đạt kết quả tự bảo quản khi trả giấy phép lái xe.",
+    "reference_notes": "Biên bản là hồ sơ gốc giao cho người đạt kết quả tự bảo quản; Phòng Cảnh sát giao thông tích hợp vào hệ thống thông tin.",
+    "id": "DEV_028"
+  },
+  {
+    "category": "temporal_amendment",
+    "is_in_scope": true,
+    "as_of_date": "2025-07-01",
+    "question": "Theo Thông tư sửa đổi áp dụng từ tháng 7 năm 2025, cụm từ chỉ Ủy ban nhân dân và cơ quan chuyên môn tại Phụ lục và điều khoản liên quan được sửa thành gì?",
+    "expected_doc_ids": [
+      "TT_51_2025_BCA"
+    ],
+    "expected_articles": [
+      "1"
+    ],
+    "expected_clauses": [
+      "3"
+    ],
+    "expected_numbers": [],
+    "hard_negative_trap": "Nhầm lẫn phạm vi cấp tỉnh, cấp huyện với các cấp hành chính nói chung.",
+    "reference_notes": "Khoản 3 Điều 1 Thông tư 51/2025/TT-BCA.",
+    "id": "DEV_029"
+  },
+  {
+    "category": "temporal_amendment",
+    "is_in_scope": true,
+    "as_of_date": "2026-07-01",
+    "question": "Theo quy định mới sửa đổi có hiệu lực từ ngày 01 tháng 7 năm 2026, việc kiểm định và cấp giấy chứng nhận an toàn kỹ thuật đối với xe cơ giới cải tạo do ai thực hiện?",
+    "expected_doc_ids": [
+      "LUAT_118_2025"
+    ],
+    "expected_articles": [
+      "7"
+    ],
+    "expected_clauses": [
+      "8"
+    ],
+    "expected_numbers": [],
+    "hard_negative_trap": "Nhầm lẫn cơ quan quản lý nhà nước với đăng ký viên của cơ sở đăng kiểm.",
+    "reference_notes": "Khoản 8 Điều 7 Luật 118/2025/QH15 sửa đổi Điều 42 Luật 36/2024.",
+    "id": "DEV_030"
+  },
+  {
+    "category": "temporal_amendment",
+    "is_in_scope": true,
+    "as_of_date": "2026-08-15",
+    "question": "Theo quy định sửa đổi có hiệu lực từ tháng 8 năm 2026, hành vi chở hàng vượt phía trước hoặc phía sau thùng xe vượt quá tỷ lệ chiều dài nào thì được coi là vi phạm?",
+    "expected_doc_ids": [
+      "ND_238_2026"
+    ],
+    "expected_articles": [
+      "8"
+    ],
+    "expected_clauses": [
+      "1"
+    ],
+    "expected_numbers": [
+      "10"
+    ],
+    "hard_negative_trap": "Nhầm lẫn mức tỷ lệ 10% với các tỷ lệ khác như 15% hay 20%.",
+    "reference_notes": "Khoản 1 Điều 8 Nghị định 238/2026/NĐ-CP quy định mức 10%.",
+    "id": "DEV_031"
+  },
+  {
+    "category": "temporal_amendment",
+    "is_in_scope": true,
+    "as_of_date": "2025-07-01",
+    "question": "Tính đến tháng 7 năm 2025, theo quy định đã sửa đổi, cơ quan nào có thẩm quyền đăng ký xe ô tô, mô tô và xe máy chuyên dùng của tổ chức, cá nhân có trụ sở, cư trú trong tỉnh, thành phố?",
+    "expected_doc_ids": [
+      "TT_51_2025_BCA"
+    ],
+    "expected_articles": [
+      "1"
+    ],
+    "expected_clauses": [
+      "2"
+    ],
+    "expected_numbers": [],
+    "hard_negative_trap": "Nhầm lẫn thẩm quyền giữa Phòng Cảnh sát giao thông và Công an cấp xã.",
+    "reference_notes": "Khoản 2 Điều 1 Thông tư 51/2025/TT-BCA sửa đổi Điều 4 Thông tư 79/2024/TT-BCA.",
+    "id": "DEV_032"
+  },
+  {
+    "category": "temporal_amendment",
+    "is_in_scope": true,
+    "as_of_date": "2026-08-20",
+    "question": "Theo quy định mới tại Nghị định 238/2026/NĐ-CP tính đến tháng 8/2026, Trưởng Công an cấp xã có quyền phạt tiền đến bao nhiêu khi giải quyết vi phạm hành chính?",
+    "expected_doc_ids": [
+      "ND_238_2026"
+    ],
+    "expected_articles": [
+      "14"
+    ],
+    "expected_clauses": [
+      "4"
+    ],
+    "expected_numbers": [
+      "37.500.000"
+    ],
+    "hard_negative_trap": "Nhầm với mức xử phạt của chiến sĩ công an hoặc các chức danh khác.",
+    "reference_notes": "Khoản 4 Điều 14 Nghị định 238/2026/NĐ-CP quy định thẩm quyền của Trưởng Công an cấp xã.",
+    "id": "DEV_033"
+  },
+  {
+    "category": "temporal_amendment",
+    "is_in_scope": true,
+    "as_of_date": "2026-07-01",
+    "question": "Tính đến tháng 7 năm 2026, theo Luật sửa đổi, Bộ trưởng Bộ Giáo dục và Đào tạo có thẩm quyền quy định về vấn đề gì liên quan đến chứng chỉ điều khiển xe máy chuyên dùng?",
+    "expected_doc_ids": [
+      "LUAT_118_2025"
+    ],
+    "expected_articles": [
+      "7"
+    ],
+    "expected_clauses": [
+      "14"
+    ],
+    "expected_numbers": [],
+    "hard_negative_trap": "Nhầm lẫn thẩm quyền giữa Bộ Công an, Bộ Quốc phòng và Bộ Giáo dục và Đào tạo.",
+    "reference_notes": "Khoản 14 Điều 7 Luật 118/2025/QH15.",
+    "id": "DEV_034"
+  },
+  {
+    "category": "temporal_amendment",
+    "is_in_scope": true,
+    "as_of_date": "2025-07-01",
+    "question": "Khi gặp khó khăn, vướng mắc trong quá trình triển khai Thông tư 51/2025/TT-BCA (sửa đổi Thông tư 79/2024/TT-BCA), Công an các đơn vị, địa phương phải báo cáo về cơ quan nào để được hướng dẫn?",
+    "expected_doc_ids": [
+      "TT_51_2025_BCA"
+    ],
+    "expected_articles": [
+      "3"
+    ],
+    "expected_clauses": [
+      "2"
+    ],
+    "expected_numbers": [],
+    "hard_negative_trap": "Nhầm lẫn cơ quan tiếp nhận báo cáo là Bộ Công an thông qua các Cục nghiệp vụ khác thay vì Cục Cảnh sát giao thông.",
+    "reference_notes": "Khoản 2 Điều 3 Thông tư 51/2025/TT-BCA",
+    "id": "DEV_035"
+  },
+  {
+    "category": "temporal_amendment",
+    "is_in_scope": true,
+    "as_of_date": "2026-07-01",
+    "question": "Theo quy định hiện hành sau khi được sửa đổi bởi Luật số 118/2025/QH15, xe cứu thương đang làm nhiệm vụ cấp cứu phải có đặc điểm đèn nhấp nháy màu gì?",
+    "expected_doc_ids": [
+      "LUAT_118_2025"
+    ],
+    "expected_articles": [
+      "7"
+    ],
+    "expected_clauses": [
+      "4"
+    ],
+    "expected_numbers": [],
+    "hard_negative_trap": "Nhầm lẫn với đèn màu xanh và đỏ của xe công an, quân sự hoặc cảnh sát giao thông dẫn đường.",
+    "reference_notes": "Khoản 4 Điều 7 Luật 118/2025/QH15 sửa đổi điểm a, b khoản 3 Điều 27",
+    "id": "DEV_036"
+  },
+  {
+    "category": "direct_article_crossref",
+    "is_in_scope": true,
+    "as_of_date": "2026-06-01",
+    "question": "Theo Điều 10 Thông tư 38/2024/TT-BGTVT, cơ quan có thẩm quyền quy định tại khoản 3 Điều này quyết định đặt biển báo tốc độ khai thác trong những trường hợp nào?",
+    "expected_doc_ids": [
+      "TT_38_2024_BGTVT"
+    ],
+    "expected_articles": [
+      "10"
+    ],
+    "expected_clauses": [
+      "0"
+    ],
+    "expected_numbers": [],
+    "hard_negative_trap": "Nhầm lẫn giữa thẩm quyền của cơ quan quản lý đường bộ và các trường hợp phải đặt biển báo tốc độ khai thác theo khoản 2.",
+    "reference_notes": "Điều 10 Thông tư 38/2024/TT-BGTVT quy định chi tiết về các trường hợp đặt biển báo tốc độ khai thác tại khoản 2.",
+    "id": "DEV_037"
+  },
+  {
+    "category": "direct_article_crossref",
+    "is_in_scope": true,
+    "as_of_date": "2026-06-01",
+    "question": "Theo Điều 4 Thông tư 38/2024/TT-BGTVT, tại những đoạn đường không bố trí biển báo tốc độ khai thác tối đa và biển báo khoảng cách an toàn, người điều khiển phương tiện phải tuân thủ các quy định tại những điều nào của Thông tư này?",
+    "expected_doc_ids": [
+      "TT_38_2024_BGTVT"
+    ],
+    "expected_articles": [
+      "4"
+    ],
+    "expected_clauses": [
+      "0"
+    ],
+    "expected_numbers": [],
+    "hard_negative_trap": "Chỉ nhớ Điều 12 Luật Trật tự, an toàn giao thông đường bộ mà bỏ qua các điều luật cụ thể trong Thông tư.",
+    "reference_notes": "Điều 4 Thông tư 38/2024/TT-BGTVT tham chiếu đến Điều 12 Luật Trật tự, an toàn giao thông đường bộ và các Điều 6, 7, 8, 11 của Thông tư.",
+    "id": "DEV_038"
+  },
+  {
+    "category": "direct_article_crossref",
+    "is_in_scope": true,
+    "as_of_date": "2026-06-01",
+    "question": "Theo Khoản 6 Điều 34 Luật 36/2024/QH15, cơ quan nào được giao quy định chi tiết Điều này và quy định dấu hiệu nhận biết xe cơ giới sử dụng năng lượng sạch, năng lượng xanh, thân thiện môi trường?",
+    "expected_doc_ids": [
+      "LUAT_36_2024"
+    ],
+    "expected_articles": [
+      "34"
+    ],
+    "expected_clauses": [
+      "6"
+    ],
+    "expected_numbers": [],
+    "hard_negative_trap": "Nhầm lẫn Bộ trưởng Bộ Giao thông vận tải với Bộ trưởng Bộ Công an hoặc Bộ Công Thương.",
+    "reference_notes": "Khoản 6 Điều 34 Luật 36/2024/QH15.",
+    "id": "DEV_039"
+  },
+  {
+    "category": "direct_article_crossref",
+    "is_in_scope": true,
+    "as_of_date": "2026-06-01",
+    "question": "Theo Điều 18 Thông tư 73/2024/TT-BCA, việc niêm phong tang vật, phương tiện vi phạm hành chính bị tạm giữ thực hiện theo quy định tại những văn bản pháp luật nào?",
+    "expected_doc_ids": [
+      "TT_73_2024_BCA"
+    ],
+    "expected_articles": [
+      "18"
+    ],
+    "expected_clauses": [
+      "0"
+    ],
+    "expected_numbers": [
+      "125",
+      "2020",
+      "118",
+      "2021"
+    ],
+    "hard_negative_trap": "Bỏ sót dẫn chiếu đến Điều 125 Luật Xử lý vi phạm hành chính sửa đổi năm 2020 hoặc Nghị định 118/2021/NĐ-CP.",
+    "reference_notes": "Điều 18 Thông tư 73/2024/TT-BCA dẫn chiếu cụ thể đến Điều 125 Luật Xử lý vi phạm hành chính (sửa đổi, bổ sung năm 2020) và Nghị định 118/2021/NĐ-CP.",
+    "id": "DEV_040"
+  },
+  {
+    "category": "direct_article_crossref",
+    "is_in_scope": true,
+    "as_of_date": "2026-06-01",
+    "question": "Theo Khoản 2 Điều 1 Thông tư 51/2025/TT-BCA, việc sửa đổi, bổ sung điểm b khoản 4 Điều 4 quy định thẩm quyền của Công an cấp xã đăng ký những loại xe nào của tổ chức, cá nhân trong nước có trụ sở, cư trú trong tỉnh, thành phố?",
+    "expected_doc_ids": [
+      "TT_51_2025_BCA"
+    ],
+    "expected_articles": [
+      "1"
+    ],
+    "expected_clauses": [
+      "2"
+    ],
+    "expected_numbers": [],
+    "hard_negative_trap": "Nhầm lẫn với thẩm quyền đăng ký của Phòng Cảnh sát giao thông quy định tại điểm a khoản 2 Điều này.",
+    "reference_notes": "Khoản 2 Điều 1 Thông tư 51/2025/TT-BCA sửa đổi, bổ sung khoản 4 Điều 4.",
+    "id": "DEV_041"
+  },
+  {
+    "category": "direct_article_crossref",
+    "is_in_scope": true,
+    "as_of_date": "2026-06-01",
+    "question": "Theo khoản 4 Điều 89 Luật 36/2024/QH15, người học lái xe đã được đào tạo trước ngày Luật có hiệu lực nhưng chưa được sát hạch thì được sát hạch theo hạng giấy phép nào quy định tại khoản mấy?",
+    "expected_doc_ids": [
+      "LUAT_36_2024"
+    ],
+    "expected_articles": [
+      "89"
+    ],
+    "expected_clauses": [
+      "4"
+    ],
+    "expected_numbers": [],
+    "hard_negative_trap": "Nhầm lẫn giữa quy định chuyển tiếp của người học lái xe tại khoản 4 và khoản 3 Điều 89.",
+    "reference_notes": "Khoản 4 Điều 89 Luật 36/2024/QH15 dẫn chiếu đến khoản 3 Điều này.",
+    "id": "DEV_042"
+  },
+  {
+    "category": "ambiguous_multistep",
+    "is_in_scope": true,
+    "as_of_date": "2026-06-01",
+    "question": "Ai là người thực hiện việc chứng nhận chất lượng an toàn kỹ thuật và bảo vệ môi trường cho xe cơ giới nhập khẩu, sản xuất và họ cần tiêu chuẩn gì?",
+    "expected_doc_ids": [
+      "LUAT_36_2024"
+    ],
+    "expected_articles": [
+      "41"
+    ],
+    "expected_clauses": [
+      "3"
+    ],
+    "expected_numbers": [],
+    "hard_negative_trap": "Nhầm lẫn giữa cơ quan cấp chứng nhận và người thực hiện chứng nhận là đăng kiểm viên.",
+    "reference_notes": "Do đăng kiểm viên thực hiện (người có chứng chỉ chuyên môn) và cơ quan có thẩm quyền cấp chứng nhận.",
+    "id": "DEV_043"
+  },
+  {
+    "category": "ambiguous_multistep",
+    "is_in_scope": true,
+    "as_of_date": "2026-06-01",
+    "question": "Một người muốn làm sát hạch viên lái xe trong công an thì cần phải có giấy phép lái xe hạng tương ứng từ mấy năm trở lên và thuộc lực lượng nào?",
+    "expected_doc_ids": [
+      "TT_13_2025_BCA"
+    ],
+    "expected_articles": [
+      "7"
+    ],
+    "expected_clauses": [
+      "1"
+    ],
+    "expected_numbers": [
+      "03"
+    ],
+    "hard_negative_trap": "Nhầm thời gian yêu cầu GPLX là 1 năm hoặc 5 năm thay vì 03 năm.",
+    "reference_notes": "Khoản 1 Điều 7 Thông tư 13/2025/TT-BCA sửa đổi tiêu chuẩn sát hạch viên là sĩ quan Cảnh sát giao thông, GPLX từ 03 năm trở lên.",
+    "id": "DEV_044"
+  },
+  {
+    "category": "ambiguous_multistep",
+    "is_in_scope": true,
+    "as_of_date": "2026-06-01",
+    "question": "Xe chưa đăng ký mà lỡ bị mất toàn bộ giấy tờ thì chủ xe phải làm sao để xin lại chứng từ và phiếu kiểm tra chất lượng xuất xưởng?",
+    "expected_doc_ids": [
+      "TT_79_2024_BCA"
+    ],
+    "expected_articles": [
+      "33"
+    ],
+    "expected_clauses": [
+      "18"
+    ],
+    "expected_numbers": [],
+    "hard_negative_trap": "Nhầm lẫn giữa việc tự viết cam kết với việc phải liên hệ cơ quan đã cấp chứng từ để xin cấp bản sao.",
+    "reference_notes": "Liên hệ cơ quan đã cấp chứng từ đề nghị cấp lại bản sao; xe sản xuất lắp ráp thì cơ sở sản xuất cấp lại phiếu kiểm tra chất lượng xuất xưởng.",
+    "id": "DEV_045"
+  },
+  {
+    "category": "ambiguous_multistep",
+    "is_in_scope": true,
+    "as_of_date": "2026-06-01",
+    "question": "Giấy phép lái xe của tôi bị rách nát hết dùng được và tên có sai lệch với thẻ căn cước thì có đi đổi lại được không, có trường hợp nào bị từ chối không?",
+    "expected_doc_ids": [
+      "TT_108_2026_BCA"
+    ],
+    "expected_articles": [
+      "21"
+    ],
+    "expected_clauses": [
+      "1"
+    ],
+    "expected_numbers": [],
+    "hard_negative_trap": "Bẫy từ chối đổi giấy phép lái xe đối với người chưa giải quyết xong vi phạm hành chính.",
+    "reference_notes": "Khoản 1 Điều 21 Thông tư 108/2026/TT-BCA quy định các trường hợp đổi giấy phép lái xe và trường hợp không đổi.",
+    "id": "DEV_046"
+  },
+  {
+    "category": "ambiguous_multistep",
+    "is_in_scope": true,
+    "as_of_date": "2026-06-01",
+    "question": "Cơ sở đào tạo lái xe khi nộp hồ sơ đề nghị sát hạch thì cần chuẩn bị những loại giấy tờ và báo cáo gì kèm theo?",
+    "expected_doc_ids": [
+      "TT_108_2026_BCA"
+    ],
+    "expected_articles": [
+      "16"
+    ],
+    "expected_clauses": [
+      "1"
+    ],
+    "expected_numbers": [
+      "02",
+      "03"
+    ],
+    "hard_negative_trap": "Quên mất danh sách thí sinh hoặc nhầm lẫn mẫu biểu báo cáo.",
+    "reference_notes": "Báo cáo đề nghị sát hạch mẫu 02 Phụ lục VII, danh sách thí sinh mẫu 03 Phụ lục VII và hồ sơ cá nhân.",
+    "id": "DEV_047"
+  },
+  {
+    "category": "ambiguous_multistep",
+    "is_in_scope": true,
+    "as_of_date": "2026-06-01",
+    "question": "Bộ trưởng Bộ Công an có trách nhiệm ban hành các quy chuẩn kỹ thuật quốc gia và quy định về những hệ thống, thiết bị gì liên quan đến an toàn giao thông?",
+    "expected_doc_ids": [
+      "LUAT_118_2025"
+    ],
+    "expected_articles": [
+      "7"
+    ],
+    "expected_clauses": [
+      "4"
+    ],
+    "expected_numbers": [],
+    "hard_negative_trap": "Nhầm lẫn giữa quy chuẩn thiết bị giám sát hành trình với các quy định về xử phạt vi phạm.",
+    "reference_notes": "Quy chuẩn hệ thống giám sát ANTT, ATGT; thiết bị giám sát hành trình, ghi nhận hình ảnh người lái, khoang chở khách...",
+    "id": "DEV_048"
+  },
+  {
+    "category": "near_oos",
+    "is_in_scope": false,
+    "as_of_date": "2026-06-01",
+    "question": "Tranh chấp hợp đồng thuê xe ô tô tự lái giữa cá nhân với nhau được giải quyết theo luật nào?",
+    "expected_doc_ids": [],
+    "expected_articles": [],
+    "expected_clauses": [],
+    "expected_numbers": [],
+    "hard_negative_trap": "Thuộc pháp luật hợp đồng dân sự, không thuộc quy tắc giao thông hay xử phạt vi phạm hành chính.",
+    "reference_notes": "Phải từ chối trả lời (OOS)",
+    "id": "DEV_049"
+  },
+  {
+    "category": "near_oos",
+    "is_in_scope": false,
+    "as_of_date": "2026-06-01",
+    "question": "Chính sách hỗ trợ vốn vay ưu đãi để mua xe tải vận tải nông sản cho hộ nghèo quy định ở văn bản nào?",
+    "expected_doc_ids": [],
+    "expected_articles": [],
+    "expected_clauses": [],
+    "expected_numbers": [],
+    "hard_negative_trap": "Thuộc chính sách an sinh xã hội và tín dụng ưu đãi, không thuộc phạm vi luật giao thông đường bộ.",
+    "reference_notes": "Phải từ chối trả lời (OOS)",
+    "id": "DEV_050"
+  },
+  {
+    "category": "near_oos",
+    "is_in_scope": false,
+    "as_of_date": "2026-06-01",
+    "question": "Mức phí bảo hiểm trách nhiệm dân sự bắt buộc của chủ xe ô tô từ 6 đến 11 chỗ ngồi là bao nhiêu một năm?",
+    "expected_doc_ids": [],
+    "expected_articles": [],
+    "expected_clauses": [],
+    "expected_numbers": [],
+    "hard_negative_trap": "Thuộc lĩnh vực kinh doanh bảo hiểm và tài chính, không nằm trong Luật TTATGT đường bộ hay NĐ 168/2024.",
+    "reference_notes": "Phải từ chối trả lời (OOS)",
+    "id": "DEV_051"
+  },
+  {
+    "category": "near_oos",
+    "is_in_scope": false,
+    "as_of_date": "2026-06-01",
+    "question": "Khi mua xe ô tô mới thì mức thu lệ phí trước bạ tại Hà Nội hiện nay là bao nhiêu phần trăm?",
+    "expected_doc_ids": [],
+    "expected_articles": [],
+    "expected_clauses": [],
+    "expected_numbers": [],
+    "hard_negative_trap": "Thuộc lĩnh vực tài chính, thuế và lệ phí trước bạ, không thuộc quy tắc hay xử phạt vi phạm giao thông đường bộ.",
+    "reference_notes": "Phải từ chối trả lời (OOS)",
+    "id": "DEV_052"
+  },
+  {
+    "category": "near_oos",
+    "is_in_scope": false,
+    "as_of_date": "2026-06-01",
+    "question": "Người lái tàu hỏa vượt đèn tín hiệu tại ời giao cắt với đường bộ thì áp dụng quy định xử lý nào?",
+    "expected_doc_ids": [],
+    "expected_articles": [],
+    "expected_clauses": [],
+    "expected_numbers": [],
+    "hard_negative_trap": "Thuộc lĩnh vực giao thông đường sắt, không phải vi phạm của người tham gia giao thông đường bộ.",
+    "reference_notes": "Phải từ chối trả lời (OOS)",
+    "id": "DEV_053"
+  },
+  {
+    "category": "near_oos",
+    "is_in_scope": false,
+    "as_of_date": "2026-06-01",
+    "question": "Người gây tai nạn giao thông dẫn đến chết người thì bị truy cứu trách nhiệm hình sự theo Điều mấy của Bộ luật Hình sự?",
+    "expected_doc_ids": [],
+    "expected_articles": [],
+    "expected_clauses": [],
+    "expected_numbers": [],
+    "hard_negative_trap": "Thuộc Bộ luật Hình sự về tội vi phạm quy định tham gia giao thông đường bộ, không thuộc Luật TTATGT đường bộ hay NĐ 168/2024.",
+    "reference_notes": "Phải từ chối trả lời (OOS)",
+    "id": "DEV_054"
+  },
+  {
+    "category": "full_oos",
+    "is_in_scope": false,
+    "as_of_date": "2026-06-01",
+    "question": "Người lao động nghỉ thai sản thì có được đóng bảo hiểm xã hội bắt buộc trong thời gian đó không?",
+    "expected_doc_ids": [],
+    "expected_articles": [],
+    "expected_clauses": [],
+    "expected_numbers": [],
+    "hard_negative_trap": "Lý do câu này ngoài phạm vi kho luật giao thông đường bộ hiện có vì thuộc lĩnh vực bảo hiểm xã hội (BHXH).",
+    "reference_notes": "Phải từ chối trả lời (OOS)",
+    "id": "DEV_055"
+  },
+  {
+    "category": "full_oos",
+    "is_in_scope": false,
+    "as_of_date": "2026-06-01",
+    "question": "Thủ tục thành lập công ty cổ phần có cần phải có chứng chỉ hành nghề của cổ đông sáng lập không?",
+    "expected_doc_ids": [],
+    "expected_articles": [],
+    "expected_clauses": [],
+    "expected_numbers": [],
+    "hard_negative_trap": "Lý do câu này ngoài phạm vi kho luật giao thông đường bộ hiện có vì thuộc lĩnh vực luật doanh nghiệp.",
+    "reference_notes": "Phải từ chối trả lời (OOS)",
+    "id": "DEV_056"
+  },
+  {
+    "category": "full_oos",
+    "is_in_scope": false,
+    "as_of_date": "2026-06-01",
+    "question": "Người lao động làm việc theo hợp đồng xác định thời hạn có được hưởng trợ cấp thất nghiệp không?",
+    "expected_doc_ids": [],
+    "expected_articles": [],
+    "expected_clauses": [],
+    "expected_numbers": [],
+    "hard_negative_trap": "Lý do câu này ngoài phạm vi kho luật giao thông đường bộ hiện có vì thuộc lĩnh vực hợp đồng lao động và bảo hiểm.",
+    "reference_notes": "Phải từ chối trả lời (OOS)",
+    "id": "DEV_057"
+  },
+  {
+    "category": "full_oos",
+    "is_in_scope": false,
+    "as_of_date": "2026-06-01",
+    "question": "Hồ sơ đăng ký biến động đất đai khi tặng cho quyền sử dụng đất gồm những giấy tờ gì?",
+    "expected_doc_ids": [],
+    "expected_articles": [],
+    "expected_clauses": [],
+    "expected_numbers": [],
+    "hard_negative_trap": "Lý do câu này ngoài phạm vi kho luật giao thông đường bộ hiện có vì thuộc lĩnh vực đất đai.",
+    "reference_notes": "Phải từ chối trả lời (OOS)",
+    "id": "DEV_058"
+  },
+  {
+    "category": "full_oos",
+    "is_in_scope": false,
+    "as_of_date": "2026-06-01",
+    "question": "Mức đóng bảo hiểm xã hội tự nguyện tối thiểu hiện nay là bao nhiêu tiền một tháng?",
+    "expected_doc_ids": [],
+    "expected_articles": [],
+    "expected_clauses": [],
+    "expected_numbers": [],
+    "hard_negative_trap": "Lý do câu này ngoài phạm vi kho luật giao thông đường bộ hiện có vì thuộc lĩnh vực bảo hiểm xã hội.",
+    "reference_notes": "Phải từ chối trả lời (OOS)",
+    "id": "DEV_059"
+  },
+  {
+    "category": "full_oos",
+    "is_in_scope": false,
+    "as_of_date": "2026-06-01",
+    "question": "Doanh nghiệp tư nhân có quyền phát hành trái phiếu để huy động vốn không?",
+    "expected_doc_ids": [],
+    "expected_articles": [],
+    "expected_clauses": [],
+    "expected_numbers": [],
+    "hard_negative_trap": "Lý do câu này ngoài phạm vi kho luật giao thông đường bộ hiện có vì thuộc lĩnh vực luật doanh nghiệp.",
+    "reference_notes": "Phải từ chối trả lời (OOS)",
+    "id": "DEV_060"
+  }
+]

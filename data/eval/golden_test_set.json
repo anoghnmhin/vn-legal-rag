@@ -1,0 +1,191 @@
+[
+  {
+    "id": "GT_01",
+    "category": "Xử phạt & Trừ điểm (Xe máy)",
+    "question": "Đi xe máy vượt đèn đỏ bị phạt bao nhiêu tiền và trừ mấy điểm bằng lái?",
+    "is_out_of_scope": false,
+    "expected_doc_number": "168/2024/NĐ-CP",
+    "expected_dieu": "7",
+    "required_facts": [
+      "4.000.000",
+      "6.000.000",
+      "04 điểm",
+      "Điều 7"
+    ]
+  },
+  {
+    "id": "GT_02",
+    "category": "Xử phạt & Trừ điểm (Ô tô)",
+    "question": "Lái xe ô tô mà trong hơi thở có nồng độ cồn 0,3 miligam/1 lít khí thở thì bị phạt sao?",
+    "is_out_of_scope": false,
+    "expected_doc_number": "168/2024/NĐ-CP",
+    "expected_dieu": "6",
+    "required_facts": [
+      "18.000.000",
+      "20.000.000",
+      "10 điểm",
+      "Điều 6"
+    ]
+  },
+  {
+    "id": "GT_03",
+    "category": "Xử phạt & Trừ điểm (Ô tô)",
+    "question": "Xe ô tô vượt đèn đỏ bị phạt tiền bao nhiêu và bị trừ bao nhiêu điểm giấy phép lái xe?",
+    "is_out_of_scope": false,
+    "expected_doc_number": "168/2024/NĐ-CP",
+    "expected_dieu": "6",
+    "required_facts": [
+      "18.000.000",
+      "20.000.000",
+      "04 điểm",
+      "Điều 6"
+    ]
+  },
+  {
+    "id": "GT_04",
+    "category": "Xử phạt hành chính (Xe máy)",
+    "question": "Người ngồi trên xe mô tô không đội mũ bảo hiểm khi tham gia giao thông bị phạt bao nhiêu tiền?",
+    "is_out_of_scope": false,
+    "expected_doc_number": "168/2024/NĐ-CP",
+    "expected_dieu": "7",
+    "required_facts": [
+      "400.000",
+      "600.000",
+      "Điều 7"
+    ]
+  },
+  {
+    "id": "GT_05",
+    "category": "Xử phạt & Trừ điểm (Xe máy)",
+    "question": "Đi xe máy ngược chiều của đường một chiều bị xử phạt như thế nào?",
+    "is_out_of_scope": false,
+    "expected_doc_number": "168/2024/NĐ-CP",
+    "expected_dieu": "7",
+    "required_facts": [
+      "4.000.000",
+      "6.000.000",
+      "Điều 7"
+    ]
+  },
+  {
+    "id": "GT_06",
+    "category": "Xử phạt & Tước bằng (Xe máy)",
+    "question": "Điều khiển xe mô tô mà trong hơi thở có nồng độ cồn vượt quá 0,4 miligam/1 lít khí thở bị phạt ra sao?",
+    "is_out_of_scope": false,
+    "expected_doc_number": "168/2024/NĐ-CP",
+    "expected_dieu": "7",
+    "required_facts": [
+      "8.000.000",
+      "10.000.000",
+      "Điều 7"
+    ]
+  },
+  {
+    "id": "GT_07",
+    "category": "Xử phạt & Trừ điểm (Ô tô)",
+    "question": "Lái xe ô tô mở cửa xe không bảo đảm an toàn gây tai nạn giao thông bị phạt bao nhiêu tiền và trừ mấy điểm?",
+    "is_out_of_scope": false,
+    "expected_doc_number": "168/2024/NĐ-CP",
+    "expected_dieu": "6",
+    "required_facts": [
+      "20.000.000",
+      "22.000.000",
+      "10 điểm",
+      "Điều 6"
+    ]
+  },
+  {
+    "id": "GT_08",
+    "category": "Xử phạt & Trừ điểm (Ô tô)",
+    "question": "Xe ô tô chạy quá tốc độ quy định trên 35 km/h bị phạt tiền và trừ điểm thế nào?",
+    "is_out_of_scope": false,
+    "expected_doc_number": "168/2024/NĐ-CP",
+    "expected_dieu": "6",
+    "required_facts": [
+      "12.000.000",
+      "14.000.000",
+      "06 điểm",
+      "Điều 6"
+    ]
+  },
+  {
+    "id": "GT_09",
+    "category": "Phân hạng GPLX (Luật 36/2024)",
+    "question": "Giấy phép lái xe hạng B theo Luật Trật tự, an toàn giao thông đường bộ được lái những loại xe nào?",
+    "is_out_of_scope": false,
+    "expected_doc_number": "36/2024/QH15",
+    "expected_dieu": "57",
+    "required_facts": [
+      "08 chỗ",
+      "3.500 kg",
+      "Điều 57"
+    ]
+  },
+  {
+    "id": "GT_10",
+    "category": "Điểm GPLX (Luật 36/2024)",
+    "question": "Mỗi giấy phép lái xe có tổng cộng bao nhiêu điểm trong một năm?",
+    "is_out_of_scope": false,
+    "expected_doc_number": "36/2024/QH15",
+    "expected_dieu": "58",
+    "required_facts": [
+      "12 điểm",
+      "Điều 58"
+    ]
+  },
+  {
+    "id": "GT_11",
+    "category": "Độ tuổi lái xe (Luật 36/2024)",
+    "question": "Người đủ bao nhiêu tuổi thì được điều khiển xe gắn máy có dung tích xi-lanh dưới 50 cm3?",
+    "is_out_of_scope": false,
+    "expected_doc_number": "36/2024/QH15",
+    "expected_dieu": "59",
+    "required_facts": [
+      "16 tuổi",
+      "Điều 59"
+    ]
+  },
+  {
+    "id": "GT_12",
+    "category": "Văn bản sửa đổi (Luật 118/2025)",
+    "question": "Quy định mới về phương tiện giao thông thông minh theo Điều 34 sửa đổi là gì?",
+    "is_out_of_scope": false,
+    "expected_doc_number": "118/2025/QH15",
+    "expected_dieu": "7",
+    "required_facts": [
+      "thông minh",
+      "không cần có sự điều khiển trực tiếp"
+    ]
+  },
+  {
+    "id": "GT_13",
+    "category": "Tra cứu trực tiếp số Điều",
+    "question": "Điều 7 Nghị định 168/2024/NĐ-CP quy định xử phạt đối với nhóm phương tiện nào?",
+    "is_out_of_scope": false,
+    "expected_doc_number": "168/2024/NĐ-CP",
+    "expected_dieu": "7",
+    "required_facts": [
+      "xe mô tô",
+      "xe gắn máy",
+      "Điều 7"
+    ]
+  },
+  {
+    "id": "GT_14",
+    "category": "Out-of-Scope (Đất đai)",
+    "question": "Thủ tục sang tên sổ đỏ đất thổ cư năm 2026 mất bao nhiêu tiền thuế?",
+    "is_out_of_scope": true,
+    "expected_doc_number": "",
+    "expected_dieu": "",
+    "required_facts": []
+  },
+  {
+    "id": "GT_15",
+    "category": "Out-of-Scope (Thuế TNCN)",
+    "question": "Mức phạt chậm nộp tờ khai quyết toán thuế thu nhập cá nhân là bao nhiêu tiền?",
+    "is_out_of_scope": true,
+    "expected_doc_number": "",
+    "expected_dieu": "",
+    "required_facts": []
+  }
+]
