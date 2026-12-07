@@ -2,7 +2,7 @@ import json
 import re
 import unicodedata
 from pathlib import Path
-from typing import Any, Dict, List, Optional, Tuple
+from typing import Any, Dict, List, Optional, Set, Tuple
 
 import bm25s
 import torch
@@ -18,17 +18,76 @@ from src.config import (
     EMBEDDING_MODEL,
     PARENTS_FILE,
     QDRANT_DIR,
+    RAW_DIR,
     RERANKER_MODEL,
 )
+from src.retrieval.temporal import is_effective_at, normalize_as_of_date
 
-RE_TARGET_DIEU = re.compile(r"Điều\s+(\d+[a-zđ]?)", re.IGNORECASE)
+RE_DIEU_LIST = re.compile(
+    r"Điều\s+(\d+[a-zđ]?(?!\s*/\s*\d{4})(?:\s*(?:,|và)\s*(?:Điều\s+)?\d+[a-zđ]?(?!\s*/\s*\d{4}))*)",
+    re.IGNORECASE,
+)
+RE_DIEU_NUM = re.compile(r"\b(\d+[a-zđ]?)\b", re.IGNORECASE)
+RE_QUOTED_PHRASE = re.compile(r'[“"«‘\']([^”"»’\']{4,120})[”"»’\']')
 RE_STRUCT_PAIR = re.compile(r"\b(điều|khoản|điểm|mục|chương)\s+(\d+[a-zđ]?|[ivxlcdm]+)\b", re.IGNORECASE)
+RE_DOC_REF = re.compile(r"(?<![/\d\-])0*(\d{1,4})/((?:19|20)\d{2})(?!\d)")
+METADATA_FILE = RAW_DIR / "metadata.json"
+
+GLOBAL_REPLACEMENT_TRIGGERS = (
+    "thay thế cụm từ",
+    "bãi bỏ cụm từ",
+    "bỏ cụm từ",
+)
+
+
+def _compact_alnum(text: str) -> str:
+    norm = unicodedata.normalize("NFC", text or "").lower()
+    return re.sub(r"[\s\-_]+", "", norm)
 
 
 def tokenize_legal_vi(text: str) -> List[str]:
     text = unicodedata.normalize("NFC", text).lower()
     text = RE_STRUCT_PAIR.sub(lambda m: f"{m.group(1)}_{m.group(2)}", text)
-    return re.findall(r"[a-zA-ZÀ-ỹ0-9_]+(?:[./-][a-zA-ZÀ-ỹ0-9_]+)*", text)
+    raw_tokens = re.findall(r"[a-zA-ZÀ-ỹ0-9_]+(?:[./-][a-zA-ZÀ-ỹ0-9_]+)*", text)
+    expanded: List[str] = []
+    for tok in raw_tokens:
+        expanded.append(tok)
+        if "/" in tok:
+            prefix = tok.split("/", 1)[0]
+            if len(prefix) >= 2:
+                expanded.append(prefix)
+    return expanded
+
+
+def _extract_target_dieus(text: str) -> Set[str]:
+    dieus: Set[str] = set()
+    for match in RE_DIEU_LIST.finditer(text or ""):
+        for num in RE_DIEU_NUM.findall(match.group(1)):
+            dieus.add(num.lower())
+    return dieus
+
+
+def _extract_quoted_phrases(text: str) -> List[str]:
+    return [m.group(1).strip().lower() for m in RE_QUOTED_PHRASE.finditer(text or "") if m.group(1).strip()]
+
+
+def _extract_doc_keys(text: str) -> Set[str]:
+    return {
+        f"{int(m.group(1))}/{m.group(2)}"
+        for m in RE_DOC_REF.finditer(text or "")
+        if int(m.group(1)) > 0
+    }
+
+
+def _extract_code_tokens(query: str) -> List[str]:
+    norm_q = unicodedata.normalize("NFC", query or "")
+    tokens: List[str] = []
+    for m in re.finditer(r"\b([a-zA-ZÀ-ỹ]{2,6})\s*[-]?\s*(\d{1,3})\b", norm_q):
+        prefix = m.group(1).lower()
+        if prefix in ("điều", "khoản", "mục", "chương", "phần", "điểm", "mẫu"):
+            continue
+        tokens.append(f"{prefix}{m.group(2)}")
+    return list(dict.fromkeys(tokens))
 
 
 def _load_jsonl(path: Path) -> List[Dict[str, Any]]:
@@ -38,8 +97,14 @@ def _load_jsonl(path: Path) -> List[Dict[str, Any]]:
         return [json.loads(line) for line in f if line.strip()]
 
 
+def _load_doc_metadata(path: Path) -> Dict[str, Dict[str, Any]]:
+    if not path.exists():
+        return {}
+    items = json.loads(path.read_text(encoding="utf-8"))
+    return {item["doc_id"]: item for item in items if isinstance(item, dict) and item.get("doc_id")}
+
+
 def _enrich_with_title(ch: Dict[str, Any]) -> str:
-    """Đảm bảo tiêu đề Điều (chứa tên nhóm phương tiện/chủ thể) luôn đi kèm nội dung Khoản."""
     text = ch.get("text", "")
     title = ch.get("dieu_title", "").strip()
     if title and title.lower() not in text.lower():
@@ -52,20 +117,68 @@ class LegalHybridRetriever:
         self.device = DEVICE if torch.cuda.is_available() else "cpu"
         self.dtype = torch.float16 if self.device == "cuda" else torch.float32
 
+        self.doc_meta_map = _load_doc_metadata(METADATA_FILE)
         self.parents_list = _load_jsonl(PARENTS_FILE)
         self.parents_map: Dict[str, Dict[str, Any]] = {p["parent_id"]: p for p in self.parents_list}
         self.chunks: List[Dict[str, Any]] = _load_jsonl(CHUNKS_FILE)
 
-        # Ánh xạ điều khoản sửa đổi (Luật 118/2025, NĐ 238/2026)
-        self.amendments_by_target: Dict[Tuple[str, str], List[Dict[str, Any]]] = {}
         for ch in self.chunks:
-            target_doc = ch.get("amends_doc_id")
-            if target_doc:
-                target_dieus = set(RE_TARGET_DIEU.findall(ch.get("raw_text", "")))
-                for d_num in target_dieus:
-                    self.amendments_by_target.setdefault((target_doc, d_num.lower()), []).append(ch)
+            meta = self.doc_meta_map.get(ch.get("doc_id", ""), {})
+            if not ch.get("effective_date") and meta.get("effective_date"):
+                ch["effective_date"] = meta["effective_date"]
+            if not ch.get("amends_doc_id") and meta.get("amends_doc_id"):
+                ch["amends_doc_id"] = meta["amends_doc_id"]
 
-        # Ánh xạ các khoản xử phạt bổ sung (tước GPLX) & trừ điểm GPLX ở cuối mỗi Điều
+        doc_num_to_id: Dict[str, str] = {
+            meta["doc_number"].lower(): did
+            for did, meta in self.doc_meta_map.items()
+            if meta.get("doc_number")
+        }
+
+        self.amendments_by_target: Dict[Tuple[str, str], List[Dict[str, Any]]] = {}
+        self.global_amendments_by_doc: Dict[str, List[Dict[str, Any]]] = {}
+        self.amending_docs_by_base: Dict[str, Set[str]] = {}
+        doc_level_targets: Dict[str, Set[str]] = {}
+
+        for ch in self.chunks:
+            doc_id = ch.get("doc_id", "")
+            target_docs: List[str] = []
+
+            amends = ch.get("amends_doc_id")
+            if isinstance(amends, str) and amends:
+                target_docs.append(amends)
+            elif isinstance(amends, list):
+                target_docs.extend([a for a in amends if a])
+
+            doc_title_low = self.doc_meta_map.get(doc_id, {}).get("doc_title", "").lower()
+            if "sửa đổi" in doc_title_low:
+                parent_head = self.parents_map.get(ch.get("parent_id", ""), {}).get("text", "")[:500]
+                search_blob = f"{ch.get('dieu_title', '')} {parent_head} {ch.get('raw_text', '')}".lower()
+                for d_num_low, d_id in doc_num_to_id.items():
+                    if d_id != doc_id and d_num_low in search_blob and d_id not in target_docs:
+                        target_docs.append(d_id)
+
+            if not target_docs:
+                continue
+
+            doc_level_targets.setdefault(doc_id, set()).update(target_docs)
+
+            raw_text = ch.get("raw_text", "")
+            raw_low = raw_text.lower()
+            target_dieus = _extract_target_dieus(raw_text)
+            is_global_replace = any(kw in raw_low for kw in GLOBAL_REPLACEMENT_TRIGGERS)
+
+            for target_doc in target_docs:
+                self.amending_docs_by_base.setdefault(target_doc, set()).add(doc_id)
+                for d_num in target_dieus:
+                    self.amendments_by_target.setdefault((target_doc, d_num), []).append(ch)
+                if is_global_replace and (not target_dieus or "toàn bộ" in raw_low):
+                    self.global_amendments_by_doc.setdefault(target_doc, []).append(ch)
+
+        for amend_doc_id, targets in doc_level_targets.items():
+            for t_doc in targets:
+                self.amending_docs_by_base.setdefault(t_doc, set()).add(amend_doc_id)
+
         self.penalty_tail_by_article: Dict[Tuple[str, str], List[Dict[str, Any]]] = {}
         for ch in self.chunks:
             raw_lower = ch.get("raw_text", "").lower()
@@ -100,6 +213,214 @@ class LegalHybridRetriever:
         QDRANT_DIR.mkdir(parents=True, exist_ok=True)
         self.qdrant = QdrantClient(path=str(QDRANT_DIR))
         self.bm25 = bm25s.BM25.load(str(BM25_DIR), load_corpus=False) if BM25_DIR.exists() else None
+
+    def _is_chunk_allowed(
+        self,
+        ch: Dict[str, Any],
+        domain: Optional[str],
+        only_valid: bool,
+        as_of_date: Optional[str],
+    ) -> bool:
+        if only_valid and ch.get("status") != "còn hiệu lực":
+            return False
+        if domain and ch.get("domain") != domain:
+            return False
+        if as_of_date and not is_effective_at(ch, as_of_date, self.doc_meta_map):
+            return False
+        return True
+
+    def _matches_target_doc_scope(self, ch: Dict[str, Any], base_doc_id: str) -> int:
+        base_meta = self.doc_meta_map.get(base_doc_id, {})
+        base_title_low = base_meta.get("doc_title", "").lower()
+        base_keys = _extract_doc_keys(f"{base_doc_id} {base_meta.get('doc_number', '')}")
+
+        dieu_title_low = ch.get("dieu_title", "").lower()
+        raw_text = ch.get("raw_text", "")
+        raw_low = raw_text.lower()
+
+        core_title = re.sub(r"^(?:luật|nghị\s+định|thông\s+tư)\s+", "", base_title_low).strip()
+
+        if "sửa đổi, bổ sung" in dieu_title_low:
+            if (core_title and core_title in dieu_title_low) or any(k in dieu_title_low for k in base_keys):
+                return 1
+            return -1
+
+        mentioned_keys = _extract_doc_keys(raw_text)
+        own_keys = _extract_doc_keys(f"{ch.get('doc_id', '')} {ch.get('doc_number', '')}")
+        foreign_keys = mentioned_keys - own_keys - base_keys
+        if foreign_keys and not (mentioned_keys & base_keys) and not (core_title and core_title in raw_low):
+            return -1
+
+        if (core_title and core_title in raw_low) or (mentioned_keys & base_keys):
+            return 1
+
+        return 0
+
+    def _find_valid_amendments_for_source(
+        self,
+        base_doc_id: str,
+        base_dieu: str,
+        base_chunk_id: str,
+        base_context_text: str,
+        domain: Optional[str],
+        only_valid: bool,
+        as_of_date: Optional[str],
+        query: str = "",
+    ) -> List[Dict[str, Any]]:
+        article_key = (base_doc_id, base_dieu.lower())
+        candidates: List[Dict[str, Any]] = []
+        seen_ids: Set[str] = {base_chunk_id}
+
+        for a in self.amendments_by_target.get(article_key, []):
+            cid = a["chunk_id"]
+            if cid in seen_ids:
+                continue
+            if not self._is_chunk_allowed(a, domain=domain, only_valid=only_valid, as_of_date=as_of_date):
+                continue
+            if self._matches_target_doc_scope(a, base_doc_id) < 0:
+                continue
+            candidates.append(a)
+            seen_ids.add(cid)
+
+        base_text_low = (base_context_text or "").lower()
+        for a in self.global_amendments_by_doc.get(base_doc_id, []):
+            cid = a["chunk_id"]
+            if cid in seen_ids:
+                continue
+            if not self._is_chunk_allowed(a, domain=domain, only_valid=only_valid, as_of_date=as_of_date):
+                continue
+            if self._matches_target_doc_scope(a, base_doc_id) < 0:
+                continue
+            quoted_phrases = _extract_quoted_phrases(a.get("raw_text", ""))
+            if quoted_phrases and any(phrase in base_text_low for phrase in quoted_phrases):
+                candidates.append(a)
+                seen_ids.add(cid)
+
+        code_tokens = _extract_code_tokens(query)
+        amending_doc_ids = self.amending_docs_by_base.get(base_doc_id, set())
+        if code_tokens and amending_doc_ids:
+            for ch in self.chunks:
+                if ch.get("doc_id") not in amending_doc_ids:
+                    continue
+                cid = ch["chunk_id"]
+                if cid in seen_ids:
+                    continue
+                if not self._is_chunk_allowed(ch, domain=domain, only_valid=only_valid, as_of_date=as_of_date):
+                    continue
+                if self._matches_target_doc_scope(ch, base_doc_id) < 0:
+                    continue
+                compact_blob = _compact_alnum(
+                    f"{ch.get('dieu_title', '')} {ch.get('text', '')} {ch.get('raw_text', '')}"
+                )
+                if any(ct in compact_blob for ct in code_tokens):
+                    candidates.append(ch)
+                    seen_ids.add(cid)
+
+        return candidates
+
+    def _expand_valid_amendments(
+        self,
+        results: List[Dict[str, Any]],
+        domain: Optional[str],
+        only_valid: bool,
+        as_of_date: Optional[str],
+        top_k: int,
+        max_extra: int = 4,
+        query: str = "",
+    ) -> List[Dict[str, Any]]:
+        if not results:
+            return results
+
+        q_tokens = set(tokenize_legal_vi(query))
+        code_tokens = _extract_code_tokens(query)
+        present_chunk_ids: Set[str] = {r["chunk_id"] for r in results}
+        injected: List[Dict[str, Any]] = []
+
+        for base_res in results[:3]:
+            valid_amends = self._find_valid_amendments_for_source(
+                base_doc_id=base_res["doc_id"],
+                base_dieu=str(base_res.get("dieu", "")),
+                base_chunk_id=base_res["chunk_id"],
+                base_context_text=base_res.get("context_text", ""),
+                domain=domain,
+                only_valid=only_valid,
+                as_of_date=as_of_date,
+                query=query,
+            )
+            if not valid_amends:
+                continue
+
+            base_khoan = str(base_res.get("khoan", "")).strip()
+
+            def _amend_priority(ch: Dict[str, Any]) -> Tuple[int, int, int]:
+                raw_low = ch.get("raw_text", "").lower()
+                compact_blob = _compact_alnum(f"{ch.get('text', '')} {raw_low}")
+                code_hit = 1 if (code_tokens and any(ct in compact_blob for ct in code_tokens)) else 0
+                scope_score = max(0, self._matches_target_doc_scope(ch, base_res["doc_id"]))
+                khoan_hit = (
+                    1
+                    if (
+                        base_khoan
+                        and base_khoan != "0"
+                        and re.search(rf"\bkhoản\s+{re.escape(base_khoan)}\b", raw_low)
+                    )
+                    else 0
+                )
+                global_hit = 1 if any(kw in raw_low for kw in GLOBAL_REPLACEMENT_TRIGGERS) else 0
+                overlap = len(q_tokens & set(tokenize_legal_vi(raw_low))) if q_tokens else 0
+                return (
+                    code_hit * 4 + khoan_hit * 3 + global_hit * 2 + scope_score,
+                    khoan_hit + global_hit,
+                    overlap,
+                )
+
+            valid_amends.sort(key=_amend_priority, reverse=True)
+
+            base_res["has_amendment"] = True
+            pointer_notes: List[str] = []
+
+            for idx_a, a in enumerate(valid_amends):
+                a_eff = a.get("effective_date") or self.doc_meta_map.get(a["doc_id"], {}).get("effective_date")
+                pointer_notes.append(f"{a['citation']} (hiệu lực từ {a_eff or 'N/A'})")
+
+                if a["chunk_id"] in present_chunk_ids or len(injected) >= max_extra:
+                    continue
+
+                present_chunk_ids.add(a["chunk_id"])
+                injected_score = round(float(base_res["rerank_score"]) - 0.002 * (idx_a + 1), 4)
+                injected.append({
+                    "chunk_id": a["chunk_id"],
+                    "parent_id": a["parent_id"],
+                    "doc_id": a["doc_id"],
+                    "citation": a["citation"],
+                    "doc_number": a["doc_number"],
+                    "effective_date": a_eff,
+                    "amends_doc_id": a.get("amends_doc_id") or base_res["doc_id"],
+                    "applied_as_of_date": as_of_date,
+                    "dieu": a["dieu"],
+                    "khoan": a.get("khoan", "0"),
+                    "dieu_title": a["dieu_title"],
+                    "rerank_score": injected_score,
+                    "context_scope": "amendment_link",
+                    "has_amendment": False,
+                    "is_injected_amendment": True,
+                    "linked_base_doc_id": base_res["doc_id"],
+                    "context_text": _enrich_with_title(a),
+                })
+
+            if pointer_notes:
+                unique_notes = "; ".join(dict.fromkeys(pointer_notes))
+                base_res["context_text"] = (
+                    f"{base_res['context_text']}\n\n"
+                    f"[LƯU Ý HIỆU LỰC: Nội dung liên quan có sửa đổi, bổ sung tại {unique_notes} — đối chiếu nguồn đi kèm.]"
+                )
+
+        if not injected:
+            return results
+
+        merged = results + injected
+        merged.sort(key=lambda x: float(x.get("rerank_score", 0.0)), reverse=True)
+        return merged[: max(top_k, len(results[:top_k]) + min(3, len(injected)))]
 
     def build_indexes(self, batch_size: int = 16) -> int:
         if not self.chunks:
@@ -145,9 +466,11 @@ class LegalHybridRetriever:
         query: str,
         domain: Optional[str] = None,
         only_valid: bool = True,
+        as_of_date: Optional[str] = None,
     ) -> Tuple[List[int], set]:
         dieu_matches = re.findall(r"\bĐiều\s+(\d+[a-zđ]?)\b", query, flags=re.IGNORECASE)
-        if not dieu_matches:
+        code_tokens = _extract_code_tokens(query)
+        if not dieu_matches and not code_tokens:
             return [], set()
 
         khoan_matches = re.findall(r"\bkhoản\s+(\d+[a-z]?)\b", query, flags=re.IGNORECASE)
@@ -157,14 +480,19 @@ class LegalHybridRetriever:
         target_docs = [d.lower() for d in doc_num_matches]
 
         exact_clause_hits: List[int] = []
+        code_hits: List[int] = []
         article_hits_by_doc: Dict[str, List[int]] = {}
 
         for idx, ch in enumerate(self.chunks):
-            if only_valid and ch.get("status") != "còn hiệu lực":
+            if not self._is_chunk_allowed(ch, domain=domain, only_valid=only_valid, as_of_date=as_of_date):
                 continue
-            if domain and ch.get("domain") != domain:
-                continue
-            if ch.get("dieu", "").lower() not in target_dieus:
+
+            if code_tokens:
+                compact_txt = _compact_alnum(ch.get("text", ""))
+                if any(ct in compact_txt for ct in code_tokens):
+                    code_hits.append(idx)
+
+            if not target_dieus or ch.get("dieu", "").lower() not in target_dieus:
                 continue
             if target_docs:
                 doc_num = ch.get("doc_number", "").lower()
@@ -182,13 +510,12 @@ class LegalHybridRetriever:
             else:
                 article_hits_by_doc.setdefault(ch["doc_id"], []).append(idx)
 
-        # Lấy tối đa 6 khoản mỗi văn bản để Luật 36 không chiếm hết suất của NĐ 168
         balanced_article_hits: List[int] = []
         for doc_indices in article_hits_by_doc.values():
             balanced_article_hits.extend(doc_indices[:6])
 
-        ordered_ids = list(dict.fromkeys(exact_clause_hits + balanced_article_hits))
-        strong_floor_ids = set(exact_clause_hits) if target_khoans else set(ordered_ids)
+        ordered_ids = list(dict.fromkeys(code_hits + exact_clause_hits + balanced_article_hits))
+        strong_floor_ids = set(code_hits) | (set(exact_clause_hits) if target_khoans else set(ordered_ids))
         return ordered_ids, strong_floor_ids
 
     def search(
@@ -197,10 +524,10 @@ class LegalHybridRetriever:
         top_k: int = 6,
         domain: Optional[str] = "giao_thong",
         only_valid: bool = True,
+        as_of_date: Optional[str] = None,
         candidate_pool: int = 40,
         expand_parent: bool = True,
         max_parent_chars: int = 5500,
-        # --- Các cờ phục vụ Ablation Study (mặc định True = hành vi đầy đủ) ---
         use_dense: bool = True,
         use_bm25: bool = True,
         use_direct_lookup: bool = True,
@@ -210,6 +537,8 @@ class LegalHybridRetriever:
     ) -> List[Dict[str, Any]]:
         if use_bm25 and self.bm25 is None:
             raise RuntimeError("Chưa có BM25 index. Hãy chạy scripts/02_build_index.py trước.")
+
+        norm_date = normalize_as_of_date(as_of_date)
 
         conditions = []
         if only_valid:
@@ -222,38 +551,48 @@ class LegalHybridRetriever:
         if use_dense:
             with torch.inference_mode():
                 q_vec = self.embed_model.encode(query, normalize_embeddings=True).tolist()
-            dense_hits = self.qdrant.query_points(
+            fetch_limit = min(len(self.chunks), candidate_pool * 3) if norm_date else candidate_pool
+            raw_dense_hits = self.qdrant.query_points(
                 collection_name=COLLECTION_NAME,
                 query=q_vec,
                 query_filter=q_filter,
-                limit=candidate_pool,
+                limit=fetch_limit,
             ).points
+            for hit in raw_dense_hits:
+                idx = int(hit.id)
+                if 0 <= idx < len(self.chunks) and self._is_chunk_allowed(
+                    self.chunks[idx], domain=domain, only_valid=only_valid, as_of_date=norm_date
+                ):
+                    dense_hits.append(hit)
+                    if len(dense_hits) >= candidate_pool:
+                        break
 
         sparse_ids: List[int] = []
         if use_bm25:
             q_tokens = tokenize_legal_vi(query)
             if q_tokens:
-                k_fetch = min(len(self.chunks), candidate_pool * 3)
+                k_fetch = min(len(self.chunks), candidate_pool * 4)
                 doc_ids, scores = self.bm25.retrieve([q_tokens], k=k_fetch, show_progress=False)
                 for doc_id, score in zip(doc_ids[0], scores[0]):
                     if float(score) <= 0:
                         continue
                     idx = int(doc_id)
                     ch = self.chunks[idx]
-                    if only_valid and ch.get("status") != "còn hiệu lực":
-                        continue
-                    if domain and ch.get("domain") != domain:
+                    if not self._is_chunk_allowed(
+                        ch, domain=domain, only_valid=only_valid, as_of_date=norm_date
+                    ):
                         continue
                     sparse_ids.append(idx)
                     if len(sparse_ids) >= candidate_pool:
                         break
 
         direct_ids, strong_direct_set = (
-            self._direct_citation_lookup(query, domain=domain, only_valid=only_valid)
+            self._direct_citation_lookup(
+                query, domain=domain, only_valid=only_valid, as_of_date=norm_date
+            )
             if use_direct_lookup
             else ([], set())
         )
-        direct_id_set = set(direct_ids)
         rrf_scores: Dict[int, float] = {}
         k_rrf = 60
 
@@ -297,12 +636,12 @@ class LegalHybridRetriever:
         results: List[Dict[str, Any]] = []
         seen_parent_ids = set()
         attached_tail_articles = set()
-        attached_amend_articles = set()
 
         for ch, score in top_items:
             parent_id = ch["parent_id"]
             parent_obj = self.parents_map.get(parent_id)
             article_key = (ch["doc_id"], ch["dieu"].lower())
+            eff_date = ch.get("effective_date") or self.doc_meta_map.get(ch["doc_id"], {}).get("effective_date")
 
             if expand_parent and parent_obj and parent_obj["char_len"] <= max_parent_chars:
                 if parent_id in seen_parent_ids:
@@ -324,7 +663,6 @@ class LegalHybridRetriever:
                             f"[QUY ĐỊNH XỬ PHẠT BỔ SUNG & TRỪ ĐIỂM GPLX CÙNG ĐIỀU]:\n{tail_block}"
                         )
 
-                # Bổ sung khoản liền kề (±1) trong cùng Điều để không sót khung mức phạt kề cận
                 khoan_match = re.match(r"^\d+", str(ch.get("khoan", "")).strip())
                 if khoan_match and int(khoan_match.group(0)) > 0:
                     k_int = int(khoan_match.group(0))
@@ -343,29 +681,34 @@ class LegalHybridRetriever:
                         neighbor_block = "\n\n".join(dict.fromkeys(neighbors))
                         context_text = f"{context_text}\n\n[KHOẢN LIỀN KỀ CÙNG ĐIỀU]:\n{neighbor_block}"
 
-            amendments = self.amendments_by_target.get(article_key, []) if attach_amendments else []
-            amendment_texts = [a["text"] for a in amendments if a["chunk_id"] != ch["chunk_id"]]
-            if amendment_texts and article_key not in attached_amend_articles:
-                attached_amend_articles.add(article_key)
-                amendment_block = "\n\n".join(dict.fromkeys(amendment_texts))
-                context_text = (
-                    f"{context_text}\n\n"
-                    f"[CẬP NHẬT SỬA ĐỔI, BỔ SUNG MỚI NHẤT LIÊN QUAN]:\n{amendment_block}"
-                )
-
             results.append({
                 "chunk_id": ch["chunk_id"],
                 "parent_id": parent_id,
                 "doc_id": ch["doc_id"],
                 "citation": ch["citation"],
                 "doc_number": ch["doc_number"],
+                "effective_date": eff_date,
+                "amends_doc_id": ch.get("amends_doc_id"),
+                "applied_as_of_date": norm_date,
                 "dieu": ch["dieu"],
                 "khoan": ch.get("khoan", "0"),
                 "dieu_title": ch["dieu_title"],
                 "rerank_score": round(score, 4),
                 "context_scope": context_scope,
-                "has_amendment": bool(amendment_texts),
+                "has_amendment": False,
+                "is_injected_amendment": False,
                 "context_text": context_text,
             })
+
+        if attach_amendments:
+            results = self._expand_valid_amendments(
+                results=results,
+                domain=domain,
+                only_valid=only_valid,
+                as_of_date=norm_date,
+                top_k=top_k,
+                max_extra=4,
+                query=query,
+            )
 
         return results

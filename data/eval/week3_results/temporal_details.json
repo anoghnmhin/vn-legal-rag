@@ -1,0 +1,400 @@
+[
+  {
+    "pair_id": "TEMP_PAIR_01",
+    "chain": "ND_168_2024 <- ND_238_2026 (hiệu lực 2026-08-15)",
+    "phase": "before",
+    "as_of_date": "2026-08-01",
+    "query": "Thẩm quyền phạt tiền của Trưởng Công an cấp xã đối với vi phạm hành chính về trật tự, an toàn giao thông đường bộ là bao nhiêu?",
+    "passed": true,
+    "no_future_leak": true,
+    "leaked_docs": [],
+    "keyword_hits": [
+      "168/2024"
+    ],
+    "expected_keywords": [
+      "168/2024"
+    ],
+    "verification": {
+      "passed": true,
+      "errors": [],
+      "warnings": [],
+      "quote_verified_ratio": 1.0,
+      "numeric_grounded": true,
+      "doc_grounded": true,
+      "ungrounded_vnd": [],
+      "ungrounded_points": [],
+      "ungrounded_docs": [],
+      "ungrounded_percentages": [],
+      "suspicious_embedded_docs": [],
+      "correction_feedback": "",
+      "retries_used": 1
+    },
+    "answer": "- Thẩm quyền phạt tiền: Trưởng Công an cấp xã có quyền phạt tiền đến 2.500.000 đồng đối với hành vi vi phạm hành chính về trật tự, an toàn giao thông đường bộ.\n- Hình thức xử phạt bổ sung & Trừ điểm GPLX: Không quy định trong điều khoản này.\n\n**Căn cứ pháp lý đã kiểm chứng:**\n- Điểm b, Khoản 3, Điều 43, Nghị định 168/2024/NĐ-CP: *\"Phạt tiền đến 2.500.000 đồng;\"*"
+  },
+  {
+    "pair_id": "TEMP_PAIR_01",
+    "chain": "ND_168_2024 <- ND_238_2026 (hiệu lực 2026-08-15)",
+    "phase": "after",
+    "as_of_date": "2026-09-01",
+    "query": "Thẩm quyền phạt tiền của Trưởng Công an cấp xã đối với vi phạm hành chính về trật tự, an toàn giao thông đường bộ là bao nhiêu?",
+    "passed": true,
+    "no_future_leak": true,
+    "leaked_docs": [],
+    "keyword_hits": [
+      "238/2026",
+      "37.500.000"
+    ],
+    "expected_keywords": [
+      "238/2026",
+      "37.500.000"
+    ],
+    "verification": {
+      "passed": true,
+      "errors": [],
+      "warnings": [],
+      "quote_verified_ratio": 1.0,
+      "numeric_grounded": true,
+      "doc_grounded": true,
+      "ungrounded_vnd": [],
+      "ungrounded_points": [],
+      "ungrounded_docs": [],
+      "ungrounded_percentages": [],
+      "suspicious_embedded_docs": [],
+      "correction_feedback": "",
+      "retries_used": 0
+    },
+    "answer": "- Mức phạt tiền tối đa: Trưởng Công an cấp xã có quyền phạt tiền đến 37.500.000 đồng đối với vi phạm hành chính về trật tự, an toàn giao thông đường bộ.\n- Hình thức xử phạt bổ sung & Trừ điểm GPLX: Không quy định cụ thể trừ điểm GPLX tại điều khoản thẩm quyền này.\n\n**Căn cứ pháp lý đã kiểm chứng:**\n- Điểm b, Khoản 4, Điều 14, Nghị định 238/2026/NĐ-CP: *\"Trưởng Công an cấp xã có quyền: ... b) Phạt tiền đến 37.500.000 đồng;\"*"
+  },
+  {
+    "pair_id": "TEMP_PAIR_02",
+    "chain": "ND_168_2024 <- ND_238_2026 (hiệu lực 2026-08-15)",
+    "phase": "before",
+    "as_of_date": "2026-05-01",
+    "query": "Người điều khiển xe ô tô tải chở hàng vượt phía trước hoặc phía sau thùng xe vượt quá bao nhiêu phần trăm chiều dài toàn bộ của xe thì bị xử phạt?",
+    "passed": true,
+    "no_future_leak": true,
+    "leaked_docs": [],
+    "keyword_hits": [
+      "168/2024",
+      "1,1 lần"
+    ],
+    "expected_keywords": [
+      "168/2024",
+      "1,1 lần"
+    ],
+    "verification": {
+      "passed": true,
+      "errors": [],
+      "warnings": [],
+      "quote_verified_ratio": 1.0,
+      "numeric_grounded": true,
+      "doc_grounded": true,
+      "ungrounded_vnd": [],
+      "ungrounded_points": [],
+      "ungrounded_docs": [],
+      "ungrounded_percentages": [],
+      "suspicious_embedded_docs": [],
+      "correction_feedback": "",
+      "retries_used": 1
+    },
+    "answer": "- Mức phạt tiền chính: Phạt tiền từ 800.000 đồng đến 1.000.000 đồng đối với người điều khiển xe ô tô tải, máy kéo và các loại xe tương tự xe ô tô vận chuyển hàng hóa có hành vi chở hàng vượt phía trước, phía sau thùng xe trên 1,1 lần chiều dài toàn bộ của xe theo thiết kế.\n- Hình thức xử phạt bổ sung & Trừ điểm GPLX: Bị trừ điểm giấy phép lái xe 02 điểm.\n\n**Căn cứ pháp lý đã kiểm chứng:**\n- Điểm b, Khoản 2, Điều 21, Nghị định 168/2024/NĐ-CP: *\"chở hàng vượt phía trước, phía sau thùng xe (kể cả rơ moóc và sơ mi rơ moóc) trên 1,1 lần chiều dài toàn bộ của xe theo thiết kế được ghi trong giấy chứng nhận kiểm định\"*\n- Điểm a, Khoản 13, Điều 21, Nghị định 168/2024/NĐ-CP: *\"Thực hiện hành vi quy định tại điểm b, điểm c, điểm đ khoản 2; điểm a khoản 3; khoản 4; khoản 5; điểm c, điểm d, điểm đ khoản 6 Điều này bị trừ điểm giấy phép lái xe (khi điều khiển xe ô tô) 02 điểm;\"*"
+  },
+  {
+    "pair_id": "TEMP_PAIR_02",
+    "chain": "ND_168_2024 <- ND_238_2026 (hiệu lực 2026-08-15)",
+    "phase": "after",
+    "as_of_date": "2026-09-01",
+    "query": "Người điều khiển xe ô tô tải chở hàng vượt phía trước hoặc phía sau thùng xe vượt quá bao nhiêu phần trăm chiều dài toàn bộ của xe thì bị xử phạt?",
+    "passed": true,
+    "no_future_leak": true,
+    "leaked_docs": [],
+    "keyword_hits": [
+      "238/2026",
+      "10%"
+    ],
+    "expected_keywords": [
+      "238/2026",
+      "10%"
+    ],
+    "verification": {
+      "passed": true,
+      "errors": [],
+      "warnings": [],
+      "quote_verified_ratio": 1.0,
+      "numeric_grounded": true,
+      "doc_grounded": true,
+      "ungrounded_vnd": [],
+      "ungrounded_points": [],
+      "ungrounded_docs": [],
+      "ungrounded_percentages": [],
+      "suspicious_embedded_docs": [],
+      "correction_feedback": "",
+      "retries_used": 0
+    },
+    "answer": "- Mức phạt tiền chính: Phạt tiền từ 800.000 đồng đến 1.000.000 đồng đối với hành vi chở hàng vượt phía trước, phía sau thùng xe trên 10% chiều dài toàn bộ của xe theo thiết kế được ghi trong chứng nhận kiểm định an toàn kỹ thuật và bảo vệ môi trường của xe.\n- Hình thức xử phạt bổ sung & Trừ điểm GPLX: Bị trừ 02 điểm Giấy phép lái xe.\n- Cập nhật hiệu lực sửa đổi: Quy định liên quan đã được sửa đổi, bổ sung bởi 238/2026/NĐ-CP.\n\n**Căn cứ pháp lý đã kiểm chứng:**\n- Điểm b, Khoản 1, Điều 8, Nghị định 238/2026/NĐ-CP: *\"chở hàng vượt phía trước, phía sau thùng xe (kể cả rơ moóc và sơ mi rơ moóc) trên 10% chiều dài toàn bộ của xe theo thiết kế được ghi trong chứng nhận kiểm định an toàn kỹ thuật và bảo vệ môi trường của xe\"*\n- Điểm b, Khoản 2, Điều 21, Nghị định 168/2024/NĐ-CP: *\"Phạt tiền từ 800.000 đồng đến 1.000.000 đồng đối với một trong các hành vi vi phạm sau đây\"*\n- Điểm a, Khoản 13, Điều 21, Nghị định 168/2024/NĐ-CP: *\"Thực hiện hành vi quy định tại điểm b, điểm c, điểm đ khoản 2; điểm a khoản 3; khoản 4; khoản 5; điểm c, điểm d, điểm đ khoản 6 Điều này bị trừ điểm giấy phép lái xe (khi điều khiển xe ô tô) 02 điểm;\"*"
+  },
+  {
+    "pair_id": "TEMP_PAIR_03",
+    "chain": "LUAT_36_2024 <- LUAT_118_2025 (hiệu lực 2026-07-01)",
+    "phase": "before",
+    "as_of_date": "2026-06-01",
+    "query": "Xe cứu thương đang làm nhiệm vụ cấp cứu thì có tín hiệu đèn ưu tiên màu gì theo quy định của Luật Trật tự, an toàn giao thông đường bộ?",
+    "passed": true,
+    "no_future_leak": true,
+    "leaked_docs": [],
+    "keyword_hits": [
+      "36/2024"
+    ],
+    "expected_keywords": [
+      "36/2024"
+    ],
+    "verification": {
+      "passed": true,
+      "errors": [],
+      "warnings": [],
+      "quote_verified_ratio": 1.0,
+      "numeric_grounded": true,
+      "doc_grounded": true,
+      "ungrounded_vnd": [],
+      "ungrounded_points": [],
+      "ungrounded_docs": [],
+      "ungrounded_percentages": [],
+      "suspicious_embedded_docs": [],
+      "correction_feedback": "",
+      "retries_used": 0
+    },
+    "answer": "- Xe cứu thương đang làm nhiệm vụ cấp cứu có đèn nhấp nháy màu đỏ.\n\n**Căn cứ pháp lý đã kiểm chứng:**\n- Điểm a, Khoản 3, Điều 27, Luật 36/2024/QH15: *\"Xe chữa cháy của Cảnh sát phòng cháy, chữa cháy và cứu nạn, cứu hộ và xe chữa cháy của các lực lượng khác được huy động đi làm nhiệm vụ chữa cháy, xe của lực lượng quân sự đi làm nhiệm vụ khẩn cấp, xe cứu thương đang làm nhiệm vụ cấp cứu có đèn nhấp nháy màu đỏ;\"*"
+  },
+  {
+    "pair_id": "TEMP_PAIR_03",
+    "chain": "LUAT_36_2024 <- LUAT_118_2025 (hiệu lực 2026-07-01)",
+    "phase": "after",
+    "as_of_date": "2026-07-15",
+    "query": "Xe cứu thương đang làm nhiệm vụ cấp cứu thì có tín hiệu đèn ưu tiên màu gì theo quy định của Luật Trật tự, an toàn giao thông đường bộ?",
+    "passed": true,
+    "no_future_leak": true,
+    "leaked_docs": [],
+    "keyword_hits": [
+      "118/2025",
+      "đỏ"
+    ],
+    "expected_keywords": [
+      "118/2025",
+      "đỏ"
+    ],
+    "verification": {
+      "passed": true,
+      "errors": [],
+      "warnings": [],
+      "quote_verified_ratio": 1.0,
+      "numeric_grounded": true,
+      "doc_grounded": true,
+      "ungrounded_vnd": [],
+      "ungrounded_points": [],
+      "ungrounded_docs": [],
+      "ungrounded_percentages": [],
+      "suspicious_embedded_docs": [],
+      "correction_feedback": "",
+      "retries_used": 0
+    },
+    "answer": "- Xe cứu thương đang làm nhiệm vụ cấp cứu phải có tín hiệu đèn ưu tiên màu đỏ theo quy định tại Luật 36/2024/QH15 và Luật 118/2025/QH15.\n- Hình thức xử phạt bổ sung & Trừ điểm GPLX: Không quy định.\n\n**Căn cứ pháp lý đã kiểm chứng:**\n- Điểm a, Khoản 3, Điều 27, Luật 36/2024/QH15: *\"xe chữa cháy của Cảnh sát phòng cháy, chữa cháy và cứu nạn, cứu hộ và xe chữa cháy của các lực lượng khác được huy động đi làm nhiệm vụ chữa cháy, xe của lực lượng quân sự đi làm nhiệm vụ khẩn cấp, xe cứu thương đang làm nhiệm vụ cấp cứu có đèn nhấp nháy màu đỏ\"*\n- Điểm a, Khoản 4, Điều 7, Luật 118/2025/QH15: *\"Xe chữa cháy của Cảnh sát phòng cháy, chữa cháy và cứu nạn, cứu hộ và xe chữa cháy của các lực lượng khác được huy động đi làm nhiệm vụ chữa cháy, xe cứu thương đang làm nhiệm vụ cấp cứu có đèn nhấp nháy màu đỏ;\"*"
+  },
+  {
+    "pair_id": "TEMP_PAIR_04",
+    "chain": "LUAT_36_2024 <- LUAT_118_2025 (hiệu lực 2026-07-01)",
+    "phase": "before",
+    "as_of_date": "2026-06-15",
+    "query": "Cơ quan nào có thẩm quyền quy định dấu hiệu nhận biết xe cơ giới sử dụng năng lượng sạch, năng lượng xanh, thân thiện môi trường theo khoản 6 Điều 34 Luật Trật tự, an toàn giao thông đường bộ?",
+    "passed": true,
+    "no_future_leak": true,
+    "leaked_docs": [],
+    "keyword_hits": [
+      "36/2024"
+    ],
+    "expected_keywords": [
+      "36/2024"
+    ],
+    "verification": {
+      "passed": true,
+      "errors": [],
+      "warnings": [],
+      "quote_verified_ratio": 1.0,
+      "numeric_grounded": true,
+      "doc_grounded": true,
+      "ungrounded_vnd": [],
+      "ungrounded_points": [],
+      "ungrounded_docs": [],
+      "ungrounded_percentages": [],
+      "suspicious_embedded_docs": [],
+      "correction_feedback": "",
+      "retries_used": 0
+    },
+    "answer": "Theo quy định tại khoản 6 Điều 34 Luật số 36/2024/QH15, cơ quan có thẩm quyền quy định chi tiết và quy định dấu hiệu nhận biết xe cơ giới sử dụng năng lượng sạch, năng lượng xanh, thân thiện môi trường là Bộ trưởng Bộ Giao thông vận tải.\n\n**Căn cứ pháp lý đã kiểm chứng:**\n- Khoản 6, Điều 34, Luật 36/2024/QH15: *\"Bộ trưởng Bộ Giao thông vận tải quy định chi tiết Điều này; quy định dấu hiệu nhận biết xe cơ giới sử dụng năng lượng sạch, năng lượng xanh, thân thiện môi trường.\"*"
+  },
+  {
+    "pair_id": "TEMP_PAIR_04",
+    "chain": "LUAT_36_2024 <- LUAT_118_2025 (hiệu lực 2026-07-01)",
+    "phase": "after",
+    "as_of_date": "2026-08-01",
+    "query": "Cơ quan nào có thẩm quyền quy định dấu hiệu nhận biết xe cơ giới sử dụng năng lượng sạch, năng lượng xanh, thân thiện môi trường theo khoản 6 Điều 34 Luật Trật tự, an toàn giao thông đường bộ?",
+    "passed": true,
+    "no_future_leak": true,
+    "leaked_docs": [],
+    "keyword_hits": [
+      "118/2025",
+      "Xây dựng"
+    ],
+    "expected_keywords": [
+      "118/2025",
+      "Xây dựng"
+    ],
+    "verification": {
+      "passed": true,
+      "errors": [],
+      "warnings": [],
+      "quote_verified_ratio": 1.0,
+      "numeric_grounded": true,
+      "doc_grounded": true,
+      "ungrounded_vnd": [],
+      "ungrounded_points": [],
+      "ungrounded_docs": [],
+      "ungrounded_percentages": [],
+      "suspicious_embedded_docs": [],
+      "correction_feedback": "",
+      "retries_used": 0
+    },
+    "answer": "- Nội dung quy định: Bộ trưởng Bộ Xây dựng quy định chi tiết Điều 34 về phân loại phương tiện giao thông đường bộ, bao gồm việc quy định dấu hiệu nhận biết xe cơ giới sử dụng năng lượng sạch, năng lượng xanh, thân thiện môi trường.\n- Hình thức xử phạt bổ sung & Trừ điểm GPLX: Không quy định.\n\n**Căn cứ pháp lý đã kiểm chứng:**\n- Điểm b, Khoản 5, Điều 7, Luật 118/2025/QH15: *\"Bộ trưởng Bộ Xây dựng quy định chi tiết Điều này.\"*"
+  },
+  {
+    "pair_id": "TEMP_PAIR_05",
+    "chain": "TT_79_2024_BCA <- TT_51_2025_BCA (hiệu lực 2025-07-01)",
+    "phase": "before",
+    "as_of_date": "2025-06-01",
+    "query": "Công an cấp xã có thẩm quyền đăng ký những loại xe nào của tổ chức, cá nhân trong nước có trụ sở, cư trú trong tỉnh, thành phố?",
+    "passed": true,
+    "no_future_leak": true,
+    "leaked_docs": [],
+    "keyword_hits": [
+      "79/2024"
+    ],
+    "expected_keywords": [
+      "79/2024"
+    ],
+    "verification": {
+      "passed": true,
+      "errors": [],
+      "warnings": [],
+      "quote_verified_ratio": 1.0,
+      "numeric_grounded": true,
+      "doc_grounded": true,
+      "ungrounded_vnd": [],
+      "ungrounded_points": [],
+      "ungrounded_docs": [],
+      "ungrounded_percentages": [],
+      "suspicious_embedded_docs": [],
+      "correction_feedback": "",
+      "retries_used": 1
+    },
+    "answer": "- Công an cấp xã, phường, thị trấn thực hiện đăng ký xe mô tô (trừ xe có nguồn gốc tịch thu, xe có dung tích xi lanh từ 175 cm3 trở lên và xe đăng ký biển số xe trúng đấu giá) của tổ chức, cá nhân trong nước có trụ sở, cư trú tại địa phương theo quy định cụ thể tại Khoản 4 và Khoản 5 Điều 4 Thông tư 79/2024/TT-BCA.\n- Cập nhật hiệu lực sửa đổi: Quy định liên quan đã được sửa đổi, bổ sung bởi 13/2025/TT-BCA.\n\n**Căn cứ pháp lý đã kiểm chứng:**\n- Khoản 4, Điều 4, Thông tư 79/2024/TT-BCA: *\"Công an xã, phường, thị trấn (sau đây viết gọn là Công an cấp xã) thực hiện đăng ký xe mô tô (trừ xe có nguồn gốc tịch thu, xe có dung tích xi lanh từ 175 cm3 trở lên và xe đăng ký biển số xe trúng đấu giá) như sau:\"*"
+  },
+  {
+    "pair_id": "TEMP_PAIR_05",
+    "chain": "TT_79_2024_BCA <- TT_51_2025_BCA (hiệu lực 2025-07-01)",
+    "phase": "after",
+    "as_of_date": "2025-08-01",
+    "query": "Công an cấp xã có thẩm quyền đăng ký những loại xe nào của tổ chức, cá nhân trong nước có trụ sở, cư trú trong tỉnh, thành phố?",
+    "passed": true,
+    "no_future_leak": true,
+    "leaked_docs": [],
+    "keyword_hits": [
+      "51/2025",
+      "cấp xã"
+    ],
+    "expected_keywords": [
+      "51/2025",
+      "cấp xã"
+    ],
+    "verification": {
+      "passed": true,
+      "errors": [],
+      "warnings": [],
+      "quote_verified_ratio": 1.0,
+      "numeric_grounded": true,
+      "doc_grounded": true,
+      "ungrounded_vnd": [],
+      "ungrounded_points": [],
+      "ungrounded_docs": [],
+      "ungrounded_percentages": [],
+      "suspicious_embedded_docs": [],
+      "correction_feedback": "",
+      "retries_used": 0
+    },
+    "answer": "- Công an cấp xã có thẩm quyền đăng ký xe ô tô, xe máy chuyên dùng, xe mô tô của tổ chức, cá nhân trong nước có trụ sở, cư trú trong tỉnh, thành phố (trừ xe có nguồn gốc tịch thu và các loại xe thuộc thẩm quyền của Cục Cảnh sát giao thông hoặc Phòng Cảnh sát giao thông theo quy định tại khoản 1 và khoản 2 Điều 4 Thông tư số 79/2024/TT-BCA được sửa đổi, bổ sung bởi Thông tư số 13/2025/TT-BCA và Thông tư số 51/2025/TT-BCA).\n- Hình thức xử phạt bổ sung & Trừ điểm GPLX: Không quy định.\n\n**Căn cứ pháp lý đã kiểm chứng:**\n- Điểm b, Khoản 2, Điều 1, Thông tư 51/2025/TT-BCA: *\"Công an cấp xã đăng ký xe ô tô, xe máy chuyên dùng, xe mô tô của tổ chức, cá nhân trong nước có trụ sở, cư trú trong tỉnh, thành phố (trừ xe có nguồn gốc tịch thu và các loại xe quy định tại khoản 1 Điều này).\"*"
+  },
+  {
+    "pair_id": "TEMP_PAIR_06",
+    "chain": "TT_79_2024_BCA <- TT_13_2025_BCA (hiệu lực 2025-03-01)",
+    "phase": "before",
+    "as_of_date": "2025-02-15",
+    "query": "Các mẫu chứng nhận đăng ký xe từ ĐKX01 đến ĐKX10 ban hành kèm theo Thông tư 79/2024/TT-BCA được quy định sử dụng như thế nào?",
+    "passed": true,
+    "no_future_leak": true,
+    "leaked_docs": [],
+    "keyword_hits": [
+      "79/2024"
+    ],
+    "expected_keywords": [
+      "79/2024"
+    ],
+    "verification": {
+      "passed": true,
+      "errors": [],
+      "warnings": [],
+      "quote_verified_ratio": 1.0,
+      "numeric_grounded": true,
+      "doc_grounded": true,
+      "ungrounded_vnd": [],
+      "ungrounded_points": [],
+      "ungrounded_docs": [],
+      "ungrounded_percentages": [],
+      "suspicious_embedded_docs": [],
+      "correction_feedback": "",
+      "retries_used": 0
+    },
+    "answer": "- Quy định sử dụng và in ấn các mẫu biểu: Các biểu mẫu quy định tại các điểm a, b, c, đ, e khoản 2 Điều này (bao gồm các mẫu chứng nhận đăng ký xe) được in bảo an tại Viện Khoa học và công nghệ, Bộ Công an. Mẫu chứng nhận đăng ký xe tạm thời (bản điện tử) (Mẫu ĐKX04) được in từ hệ thống đăng ký, quản lý xe. Các mẫu giấy khai đăng ký xe (Mẫu ĐKX10) và quyết định đóng số máy, số khung xe (Mẫu ĐKX09) được in từ cổng dịch vụ công, hệ thống đăng ký, quản lý xe hoặc tự in.\n- Nguyên tắc chung: Khi in không được thay đổi nội dung của biểu mẫu, và Công an các đơn vị, địa phương sử dụng biểu mẫu phải có sổ theo dõi, quản lý theo quy định.\n- Hình thức xử phạt bổ sung & Trừ điểm GPLX: Không quy định trừ điểm GPLX.\n\n**Căn cứ pháp lý đã kiểm chứng:**\n- Khoản 3, Điều 34, Thông tư 79/2024/TT-BCA: *\"Biểu mẫu quy định tại các điểm a, b, c, đ, e, q và r khoản 2 Điều này được in bảo an tại Viện Khoa học và công nghệ, Bộ Công an.\"*\n- Khoản 4, Điều 34, Thông tư 79/2024/TT-BCA: *\"Biểu mẫu quy định tại các điểm d, g, h và điểm p khoản 2 Điều này được in từ hệ thống đăng ký, quản lý xe.\"*\n- Khoản 5, Điều 34, Thông tư 79/2024/TT-BCA: *\"Biểu mẫu quy định tại các điểm i, k, l, m và điểm n khoản 2 Điều này được in từ cổng dịch vụ công hoặc hệ thống đăng ký, quản lý xe hoặc tự in.\"*\n- Khoản 6, Điều 34, Thông tư 79/2024/TT-BCA: *\"Khi in không được thay đổi nội dung của biểu mẫu.\"*"
+  },
+  {
+    "pair_id": "TEMP_PAIR_06",
+    "chain": "TT_79_2024_BCA <- TT_13_2025_BCA (hiệu lực 2025-03-01)",
+    "phase": "after",
+    "as_of_date": "2025-04-01",
+    "query": "Các mẫu chứng nhận đăng ký xe từ ĐKX01 đến ĐKX10 ban hành kèm theo Thông tư 79/2024/TT-BCA được quy định sử dụng như thế nào?",
+    "passed": true,
+    "no_future_leak": true,
+    "leaked_docs": [],
+    "keyword_hits": [
+      "13/2025",
+      "ĐKX01/79"
+    ],
+    "expected_keywords": [
+      "13/2025",
+      "ĐKX01/79"
+    ],
+    "verification": {
+      "passed": true,
+      "errors": [],
+      "warnings": [],
+      "quote_verified_ratio": 1.0,
+      "numeric_grounded": true,
+      "doc_grounded": true,
+      "ungrounded_vnd": [],
+      "ungrounded_points": [],
+      "ungrounded_docs": [],
+      "ungrounded_percentages": [],
+      "suspicious_embedded_docs": [],
+      "correction_feedback": "",
+      "retries_used": 0
+    },
+    "answer": "- Thay thế các mẫu số ĐKX01, ĐKX02, ĐKX03, ĐKX05, ĐKX06, ĐKX07, ĐKX08, ĐKX09 và ĐKX10 ban hành kèm theo Thông tư số 79/2024/TT-BCA bằng các mẫu số ĐKX01/79, ĐKX02/79, ĐKX03/79, ĐKX05/79, ĐKX06/79, ĐKX07/79, ĐKX08/79, ĐKX09/79 và ĐKX10/79 ban hành kèm theo Thông tư 13/2025/TT-BCA.\n- Biểu mẫu quy định tại điểm a, b, c, đ, e khoản 2 Điều 34 Thông tư 79/2024/TT-BCA được in bảo an tại Viện Khoa học và công nghệ, Bộ Công an và phải có sổ theo dõi, quản lý theo quy định.\n- Biểu mẫu quy định tại điểm g, h khoản 2 Điều 34 Thông tư 79/2024/TT-BCA được in từ hệ thống đăng ký, quản lý xe.\n- Biểu mẫu quy định tại điểm i, k khoản 2 Điều 34 Thông tư 79/2024/TT-BCA được in từ cổng dịch vụ công hoặc hệ thống đăng ký, quản lý xe hoặc tự in.\n- Khi in không được thay đổi nội dung của biểu mẫu.\n\n**Căn cứ pháp lý đã kiểm chứng:**\n- Khoản 12, Điều 12, Thông tư 13/2025/TT-BCA: *\"Thay thế các mẫu số ĐKX01, ĐKX02, ĐKX03, ĐKX05, ĐKX06, ĐKX07, ĐKX08, ĐKX09 và ĐKX10 ban hành kèm theo Thông tư số 79/2024/TT-BCA\"*\n- Khoản 3, Điều 34, Thông tư 79/2024/TT-BCA: *\"Biểu mẫu quy định tại các điểm a, b, c, đ, e, q và r khoản 2 Điều này được in bảo an tại Viện Khoa học và công nghệ, Bộ Công an.\"*\n- Khoản 4, Điều 34, Thông tư 79/2024/TT-BCA: *\"Biểu mẫu quy định tại các điểm d, g, h và điểm p khoản 2 Điều này được in từ hệ thống đăng ký, quản lý xe.\"*\n- Khoản 5, Điều 34, Thông tư 79/2024/TT-BCA: *\"Biểu mẫu quy định tại các điểm i, k, l, m và điểm n khoản 2 Điều này được in từ cổng dịch vụ công hoặc hệ thống đăng ký, quản lý xe hoặc tự in.\"*"
+  }
+]
