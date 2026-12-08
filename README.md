@@ -1,12 +1,12 @@
-# ⚖️ VN-Legal-RAG: Hệ thống Tra cứu Pháp luật Giao thông Đường bộ Việt Nam
+# ⚖️ VN-Legal-RAG: Hệ thống Tra cứu & Đối chiếu Pháp luật Giao thông Đường bộ Việt Nam
 
-**VN-Legal-RAG** là hệ thống Hỏi – Đáp và Tra cứu Pháp luật Giao thông đường bộ Việt Nam được xây dựng theo kiến trúc **Local-First Hybrid RAG**. Toàn bộ quá trình phân tách văn bản, lập chỉ mục vector/từ khóa và xếp hạng lại (reranking) đều chạy trực tiếp trên GPU cục bộ (FP16), kết hợp với **Gemini 3.5 Flash Lite** để chuẩn hóa truy vấn và tổng hợp câu trả lời có trích dẫn chính xác đến từng Điểm, Khoản, Điều, Văn bản.
+**VN-Legal-RAG** là hệ thống Hỏi – Đáp và Đối chiếu Pháp luật Giao thông đường bộ Việt Nam được xây dựng theo kiến trúc **Local-First Hybrid RAG**. Toàn bộ quá trình phân tách văn bản, lập chỉ mục vector/từ khóa và tái xếp hạng (reranking) đều chạy trực tiếp trên GPU cục bộ (FP16), kết hợp với **Gemini 3.5 Flash Lite** để chuẩn hóa truy vấn, kiểm soát hiệu lực theo mốc thời gian (`as_of_date`), hậu kiểm trích dẫn tự sửa lỗi (`LegalAnswerVerifier`) và tối ưu tốc độ phản hồi bằng **SQLite Response Cache**.
 
 ---
 
 ## 📑 1. Phạm vi Cơ sở dữ liệu Pháp lý (10 Văn bản)
 
-Hệ thống quản lý đồng bộ **10 văn bản quy phạm pháp luật** (Luật, Nghị định, Thông tư) kèm cơ chế tự động liên kết quan hệ sửa đổi, bổ sung:
+Hệ thống quản lý đồng bộ **10 văn bản quy phạm pháp luật** (Luật, Nghị định, Thông tư) kèm mốc ngày có hiệu lực (`effective_date`) và cơ chế tự động liên kết quan hệ sửa đổi, bổ sung (`amends_doc_id`):
 
 | STT | Số hiệu văn bản | Loại | Nội dung chính | Quan hệ sửa đổi (`amends_doc_id`) |
 | :-: | :--- | :--- | :--- | :--- |
@@ -23,26 +23,26 @@ Hệ thống quản lý đồng bộ **10 văn bản quy phạm pháp luật** (
 
 ---
 
-## 🧠 2. Kiến trúc & Kỹ thuật Cốt lõi (Advanced Legal RAG)
-
-Để giải quyết các đặc thù khó của văn bản luật Việt Nam (điều luật dài, tách rời mức phạt tiền và mức trừ điểm GPLX, liên tục có văn bản sửa đổi), hệ thống áp dụng chuỗi kỹ thuật chuyên biệt:
+## 🧠 2. Kiến trúc & Kỹ thuật Cốt lõi (8 Phases)
 
 1. **Legal-Aware Parsing & Hierarchical Chunking:**
-   * Phân tách văn bản `.docx` theo cấu trúc phân cấp **Điều (Parent)** $\rightarrow$ **Khoản (Child Chunk)**, luôn bảo toàn tiêu đề Điều (`dieu_title`) chứa nhóm phương tiện/chủ thể áp dụng.
-2. **Query Rewriting (Chuẩn hóa thuật ngữ pháp lý):**
-   * Chuyển đổi ngôn ngữ đời thường sang thuật ngữ luật chuẩn (ví dụ: *"xe máy"* $\rightarrow$ *"xe mô tô, xe gắn máy"*; *"vượt đèn đỏ"* $\rightarrow$ *"không chấp hành hiệu lệnh của đèn tín hiệu giao thông"*; ánh xạ chính xác các khoảng nồng độ cồn `0,25 – 0,4 mg/l`).
-3. **Hybrid Retrieval + RRF (Reciprocal Rank Fusion):**
-   * Kết hợp tìm kiếm ngữ nghĩa (**Dense Vector** trên Qdrant Local) và tìm kiếm từ khóa chính xác (**Sparse BM25S** với bộ tách từ giữ nguyên cặp cấu trúc như `điều_7`, `khoản_13`), hợp nhất thứ hạng bằng công thức RRF.
-4. **Direct Citation Lookup:**
-   * Nhận diện truy vấn hỏi đích danh số `Điều` và số hiệu văn bản bằng Regex để ưu tiên trực tiếp các khoản thuộc Điều đó.
-5. **Cross-Encoder Reranking (GPU FP16):**
-   * Chấm điểm lại top ứng viên bằng mô hình Cross-Encoder chuyên biệt cho tiếng Việt để chọn ra các căn cứ liên quan nhất.
+   * Phân tách văn bản `.docx` theo cấu trúc phân cấp **Điều (Parent)** $\rightarrow$ **Khoản (Child Chunk)**, bảo toàn tiêu đề Điều (`dieu_title`), mốc hiệu lực và gắn cờ các khoản xử phạt bổ sung / trừ điểm GPLX.
+2. **Bảo mật Đầu vào (PII Masking & Prompt Injection Guard):**
+   * Tự động ẩn danh thông tin cá nhân nhạy cảm (CCCD, biển số xe, số điện thoại) và chặn sớm các truy vấn chứa mẫu tấn công Prompt Injection trước khi đi vào pipeline.
+3. **Dual-Query Rewriting & RRF:**
+   * Chuẩn hóa ngôn ngữ đời thường sang thuật ngữ pháp lý chuẩn (ví dụ: *"xe máy"* $\rightarrow$ *"xe mô tô, xe gắn máy"*; ánh xạ chính xác các khoảng nồng độ cồn/tốc độ), đồng thời chạy truy xuất kép trên cả câu hỏi chuẩn hóa và câu hỏi gốc rồi hợp nhất thứ hạng.
+4. **Hybrid Retrieval + Direct Citation Lookup + Cross-Encoder Reranking (GPU FP16):**
+   * Kết hợp tìm kiếm ngữ nghĩa (**Dense Vector** trên Qdrant Local), tìm kiếm từ khóa cấu trúc (**Sparse BM25S** giữ nguyên cặp `điều_7`, `khoản_13`), tra cứu trực tiếp chỉ mục Điều/Khoản bằng Regex và tái xếp hạng bằng Cross-Encoder tiếng Việt.
+5. **Kiểm soát Hiệu lực Thời gian (`as_of_date`) & Cập nhật Cụm từ Sửa đổi Động:**
+   * Tự động trích xuất mốc ngày trong câu hỏi hoặc cho phép người dùng chọn ngày xảy ra vi phạm; loại bỏ tuyệt đối văn bản chưa có hiệu lực tại mốc tra cứu (*Zero-Future-Leak*), tự động tiêm điều khoản sửa đổi tương ứng và cập nhật trực tiếp các quy tắc `"thay thế cụm từ X bằng Y"` vào ngữ cảnh.
 6. **Context Enrichment (Làm giàu ngữ cảnh tự động):**
-   * **Parent-Child Expansion:** Mở rộng lấy toàn văn Điều nếu độ dài phù hợp.
-   * **Tail-Clause Linking:** Tự động kéo các khoản quy định *hình thức xử phạt bổ sung (tước GPLX)* và *trừ điểm GPLX* ở cuối Điều đính kèm vào khoản phạt tiền.
-   * **Automatic Amendment Tracking:** Tự động đối chiếu `amends_doc_id` và đính kèm khối `[CẬP NHẬT SỬA ĐỔI, BỔ SUNG MỚI NHẤT]` từ Luật 118/2025, NĐ 238/2026 hoặc TT 51/2025.
-7. **Out-of-Scope Guardrail (Chống bịa đặt):**
-   * Ngắt sớm trước bước gọi LLM nếu `rerank_score < 0.002`, từ chối an toàn các câu hỏi ngoài phạm vi giao thông đường bộ.
+   * **Parent-Child Expansion:** Mở rộng lấy toàn văn Điều (ngưỡng tối đa `8.500` ký tự) khi phù hợp.
+   * **Tail-Clause Linking:** Tự động đính kèm các khoản quy định *tước quyền sử dụng GPLX* và *trừ điểm GPLX* ở cuối Điều vào khoản phạt tiền.
+7. **Out-of-Scope Guardrail & Self-Correcting Verifier (`LegalAnswerVerifier`):**
+   * Ngắt sớm trước bước gọi LLM khi `rerank_score < 0.0020` để từ chối an toàn các câu hỏi ngoài phạm vi.
+   * Với câu hỏi hợp lệ, bộ `Verifier` tự động đối chiếu trích dẫn nguyên văn (`exact_quote`), mức phạt tiền, số điểm bị trừ và tính hợp lệ theo `as_of_date`; kích hoạt vòng lặp tự sửa lỗi nếu phát hiện sai lệch.
+8. **SQLite Response Cache & Giám sát Vận hành:**
+   * Lưu trữ phản hồi đã kiểm chứng bằng SQLite (WAL mode) với khóa băm cô lập theo `(câu_hỏi_chuẩn_hóa, as_of_date, cấu_hình, model, dấu_vân_tay_corpus)`, giúp giảm độ trễ lặp lại xuống dưới `15 ms` và tiết kiệm `100%` token API.
 
 ---
 
@@ -55,9 +55,9 @@ Hệ thống quản lý đồng bộ **10 văn bản quy phạm pháp luật** (
 | **Reranker Model** | `AITeamVN/Vietnamese_Reranker` | Cross-Encoder chấm điểm độ liên quan ngữ cảnh |
 | **Vector Database** | Qdrant (Local Embedded Mode) | Lưu trữ và tìm kiếm Cosine Similarity không cần Docker/Server |
 | **Sparse Search** | BM25S | Tìm kiếm từ khóa tốc độ cao với bộ tách từ pháp lý tiếng Việt |
-| **LLM (Rewriting & Gen)** | Google Gemini (`gemini-3.5-flash-lite`) | Chuẩn hóa truy vấn (JSON mode) và sinh câu trả lời có trích dẫn |
-| **Document Parsing** | `python-docx` | Đọc và trích xuất cấu trúc văn bản Word (`.docx`) |
-| **Web Interface** | Streamlit | Giao diện tra cứu hội thoại, hiển thị độ trễ và nguyên văn điều luật |
+| **LLM (Rewriting & Gen)** | Google Gemini (`gemini-3.5-flash-lite`) | Chuẩn hóa truy vấn và sinh câu trả lời có cấu trúc JSON |
+| **Response Cache** | SQLite (WAL Mode) | Bộ nhớ đệm phản hồi cô lập theo mốc ngày & tự động làm mới theo corpus |
+| **Web Interface** | Streamlit | Giao diện tra cứu, đối chiếu Trước vs. Sau sửa đổi & giám sát vận hành |
 
 ---
 
@@ -66,39 +66,52 @@ Hệ thống quản lý đồng bộ **10 văn bản quy phạm pháp luật** (
 ```text
 vn-legal-rag/
 ├── app/
-│   └── streamlit_app.py          # Giao diện Web Demo (Phase 6)
+│   └── app.py                        # Giao diện Web App Streamlit (Phase 7 & 8)
 ├── data/
-│   ├── raw/                      # Văn bản .docx gốc & metadata.json
-│   │   ├── metadata.json         # Khai báo thông tin & quan hệ sửa đổi 10 văn bản
-│   │   ├── TT 792024TT-BCA/      # Thư mục con chứa Thông tư 79/2024/TT-BCA
-│   │   └── Thông tư 1082026TT-BCA/ # Thư mục con chứa Thông tư 108/2026/TT-BCA
-│   ├── processed/                # Dữ liệu sau khi phân tách (parents.jsonl, chunks.jsonl)
-│   ├── index/                    # Chỉ mục Qdrant Local & BM25S
-│   └── eval/                     # Golden Test Set & báo cáo đánh giá (eval_report.json)
+│   ├── raw/                          # Văn bản .docx gốc & metadata.json
+│   ├── processed/                    # Dữ liệu sau phân tách (parents.jsonl, chunks.jsonl)
+│   ├── index/                        # Chỉ mục Qdrant Local & BM25S
+│   ├── cache/                        # Cơ sở dữ liệu SQLite Response Cache
+│   └── eval/                         # Bộ kiểm thử & báo cáo định lượng
+│       ├── dev_60.json               # Tập phát triển 60 câu hỏi
+│       ├── test_100.json             # Tập kiểm thử độc lập 100 câu hỏi
+│       ├── ablation_results/         # Báo cáo Ablation Study (report_test_100.md)
+│       ├── week2_results/            # Báo cáo hiệu chỉnh ngưỡng OOS
+│       └── week3_results/            # Báo cáo kiểm thử hiệu lực thời gian (12 kịch bản)
 ├── scripts/
-│   ├── 00_check_gpu.py           # Phase 1: Kiểm tra môi trường CUDA & GPU
-│   ├── 01_ingest_docs.py         # Phase 2: Parse & Chunk văn bản từ metadata.json
-│   ├── 02_build_index.py         # Phase 3: Xây dựng chỉ mục BM25S & Qdrant Vector
-│   ├── 03_test_retrieval.py      # Phase 3: Kiểm thử độc lập bộ truy xuất Hybrid
-│   ├── 04_test_rag_e2e.py        # Phase 4: Kiểm thử toàn luồng End-to-End RAG
-│   └── 05_evaluate_rag.py        # Phase 5: Đánh giá định lượng bằng Golden Test Set
+│   ├── 00_check_gpu.py               # Phase 1: Kiểm tra môi trường CUDA & GPU
+│   ├── 01_ingest_docs.py             # Phase 2: Parse & Chunk văn bản từ metadata.json
+│   ├── 02_build_index.py             # Phase 3: Xây dựng chỉ mục BM25S & Qdrant Vector
+│   ├── 03_test_retrieval.py          # Phase 3: Kiểm thử độc lập bộ truy xuất Hybrid
+│   ├── 04_test_rag_e2e.py            # Phase 4: Kiểm thử toàn luồng End-to-End RAG
+│   ├── 05_evaluate_rag.py            # Phase 5: Đánh giá định lượng Golden Test Set
+│   ├── 07_run_ablation.py            # Phase 6: Thực nghiệm Ablation Study (A1 -> A6)
+│   ├── 08_calibrate_threshold.py     # Phase 6: Hiệu chỉnh ngưỡng từ chối Out-of-Scope
+│   ├── 09_eval_temporal.py           # Phase 6: Kiểm thử đối chứng hiệu lực theo ngày
+│   └── 10_test_cache_ops.py          # Phase 8: Kiểm thử SQLite Response Cache & bảo mật
 ├── src/
-│   ├── config.py                 # Quản lý đường dẫn, biến môi trường & tên mô hình
+│   ├── config.py                     # Quản lý đường dẫn, biến môi trường, ngưỡng & Cache TTL
+│   ├── cache/
+│   │   └── response_cache.py         # SQLiteResponseCache (WAL mode, Corpus Fingerprint)
 │   ├── ingestion/
-│   │   ├── legal_parser.py       # Bộ phân tích cấu trúc Điều/Khoản/Điểm
-│   │   └── chunker.py            # Logic chia chunk & gắn cờ xử phạt bổ sung
+│   │   ├── legal_parser.py           # Bộ phân tích cấu trúc Điều/Khoản/Điểm
+│   │   └── chunker.py                # Logic chia chunk & gắn cờ xử phạt bổ sung
 │   ├── retrieval/
-│   │   └── hybrid_retriever.py   # Hybrid Search, RRF, Rerank, Tail-Clause & Amendment Linking
+│   │   ├── hybrid_retriever.py       # Hybrid Search, RRF, Rerank, Tail-Clause & Amendment Linking
+│   │   └── temporal.py               # Trích xuất & lọc hiệu lực văn bản theo as_of_date
+│   ├── security/
+│   │   └── pii_masker.py             # Che dữ liệu cá nhân (PII) & chặn Prompt Injection
 │   └── generation/
-│       └── rag_pipeline.py       # Query Rewriting, Guardrail, Retry 429 & Gemini Generation
-├── .env                          # Cấu hình API Key & tên mô hình (không commit lên Git)
-├── requirements.txt              # Danh sách thư viện Python
-└── README.md                     # Tài liệu mô tả dự án
+│       ├── rag_pipeline.py           # Dual-Query Rewrite, Cache Lookup, Generation & Retry
+│       └── verifier.py               # Hậu kiểm trích dẫn nguyên văn, số liệu & mốc thời gian
+├── .env                              # Cấu hình API Key & tham số hệ thống (không commit Git)
+├── requirements.txt                  # Danh sách thư viện Python
+└── README.md                         # Tài liệu mô tả dự án
 ```
 
 ---
 
-## 🚀 5. Quy trình Cài đặt & Triển khai (6 Phases)
+## 🚀 5. Quy trình Cài đặt & Triển khai
 
 ### Bước 1: Thiết lập môi trường & Biến cấu hình
 ```powershell
@@ -117,9 +130,12 @@ GEMINI_API_KEY=your_google_ai_studio_api_key
 GEMINI_MODEL=gemini-3.5-flash-lite
 EMBEDDING_MODEL=AITeamVN/Vietnamese_Embedding
 RERANKER_MODEL=AITeamVN/Vietnamese_Reranker
+OOS_RERANK_THRESHOLD=0.0020
+ENABLE_RESPONSE_CACHE=true
+RESPONSE_CACHE_TTL_DAYS=30
 ```
 
-### Bước 2: Chạy tuần tự các Phase xây dựng hệ thống
+### Bước 2: Xây dựng chỉ mục & Khởi chạy Web App
 ```powershell
 # Phase 1: Kiểm tra GPU & CUDA
 python scripts/00_check_gpu.py
@@ -130,28 +146,49 @@ python scripts/01_ingest_docs.py
 # Phase 3: Xây dựng chỉ mục BM25S và Vector Qdrant (FP16 trên GPU)
 python scripts/02_build_index.py
 
-# Phase 4: Kiểm thử End-to-End 4 kịch bản cốt lõi
-python scripts/04_test_rag_e2e.py
+# Phase 7 & 8: Khởi chạy giao diện Web App (Tra cứu, Đối chiếu thời gian & Giám sát Cache)
+python -m streamlit run app/app.py
+```
 
-# Phase 5: Chạy đánh giá định lượng trên Golden Test Set (15 câu hỏi)
-python scripts/05_evaluate_rag.py
+### Bước 3: Chạy bộ kiểm thử hồi quy & đánh giá định lượng
+```powershell
+# Ablation Study trên tập độc lập 100 câu hỏi
+python scripts/07_run_ablation.py --eval-file data/eval/test_100.json --no-cache
 
-# Phase 6: Khởi chạy giao diện Web Demo (Streamlit)
-python -m streamlit run app/streamlit_app.py
+# Hiệu chỉnh và kiểm tra ngưỡng Out-of-Scope
+python scripts/08_calibrate_threshold.py --eval-file data/eval/test_100.json
+
+# Kiểm thử đối chứng hiệu lực theo thời gian (12 kịch bản trước/sau sửa đổi)
+python scripts/09_eval_temporal.py --sleep 3
+
+# Kiểm thử SQLite Response Cache, cô lập mốc ngày & chặn Prompt Injection
+python scripts/10_test_cache_ops.py
 ```
 
 ---
 
-## 📊 6. Kết quả Đánh giá Định lượng (Phase 5)
+## 📊 6. Kết quả Đánh giá Định lượng (Benchmark)
 
-Hệ thống được kiểm thử trên bộ **Golden Test Set gồm 15 tình huống** (bao phủ xử phạt tiền, trừ điểm GPLX, phân hạng/độ tuổi lái xe, văn bản sửa đổi, tra cứu trực tiếp số Điều và câu hỏi ngoài phạm vi):
+### 1. Ablation Study trên tập kiểm thử độc lập `test_100.json` (100 câu hỏi)
 
-| Chỉ số đánh giá | Kết quả đạt được | Ghi chú |
+| Cấu hình | Art R@1 | Art R@4 | Art R@8 | Clause R@4 | MRR@4 | nDCG@4 | NumHit@4 | p50 / p95 (ms) |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| `A1_dense_only` | 0.732 | 0.902 | 0.976 | 0.854 | 0.805 | 0.822 | 0.958 | 55 / 113 |
+| `A2_bm25_only` | 0.744 | 0.939 | 1.000 | 0.866 | 0.824 | 0.839 | 0.936 | 1 / 2 |
+| `A3_hybrid_rrf` | 0.768 | 0.988 | 0.988 | 0.951 | 0.859 | 0.879 | 1.000 | 58 / 72 |
+| `A4_hybrid_direct` | 0.695 | 0.963 | 0.963 | 0.927 | 0.806 | 0.837 | 1.000 | 59 / 86 |
+| `A5_hybrid_rerank` | 0.866 | 1.000 | 1.000 | 0.988 | 0.927 | 0.937 | 1.000 | 1288 / 1520 |
+| **`A6_full_pipeline`** | **0.866** | **1.000** | **1.000** | **0.988** | **0.927** | **0.935** | **1.000** | **1225 / 1431** |
+
+### 2. Chỉ số An toàn, Hiệu lực Thời gian & Hiệu năng Cache
+
+| Hạng mục kiểm thử | Kết quả đạt được | Ghi chú |
 | :--- | :---: | :--- |
-| **Hit Rate@4** (Truy xuất đúng Điều luật) | **100.0% (13/13)** | Mọi câu hỏi trong phạm vi đều tìm trúng Điều luật mục tiêu |
-| **MRR@4** (Độ chính xác xếp hạng đầu) | **0.9231** | 11/13 câu xếp hạng `#1`, 2/13 câu xếp hạng `#2` |
-| **Out-of-Scope Refusal Accuracy** | **100.0% (2/2)** | Ngắt sớm (`generation: 0 ms`), không bịa đặt thông tin |
-| **Độ trễ trung bình toàn luồng (E2E)** | **~4.89 giây / câu** | Bao gồm Query Rewrite + GPU Retrieval + LLM Generation |
+| **Out-of-Scope Refusal F1 (`test_100.json`)** | **0.9730** | Precision = `0.9474`, Recall = `1.0000` (`OOS_RERANK_THRESHOLD = 0.0020`) |
+| **Temporal Accuracy (`09_eval_temporal.py`)** | **100.0% (12/12)** | Trả lời đúng văn bản có hiệu lực tại mốc `as_of_date` trước & sau sửa đổi |
+| **Zero-Future-Leak Rate** | **100.0% (12/12)** | Không rò rỉ quy định chưa có hiệu lực vào câu trả lời |
+| **Verifier Temporal Pass Rate** | **100.0% (12/12)** | 100% câu trả lời vượt qua hậu kiểm trích dẫn & số liệu |
+| **SQLite Response Cache (Warm Hit)** | **~8 ms / câu** | Tiết kiệm `100%` token API cho các câu hỏi lặp lại |
 
 ---
 
@@ -159,5 +196,6 @@ Hệ thống được kiểm thử trên bộ **Golden Test Set gồm 15 tình h
 
 Khi cần bổ sung thêm Luật, Nghị định hoặc Thông tư mới:
 1. Lưu file văn bản ở định dạng **`.docx`** vào `data/raw/` (hỗ trợ cả đường dẫn lồng nhau trong thư mục con).
-2. Thêm khai báo tương ứng vào `data/raw/metadata.json` (điền `amends_doc_id` nếu là văn bản sửa đổi).
-3. Chạy lại 2 lệnh `python scripts/01_ingest_docs.py` và `python scripts/02_build_index.py`, sau đó khởi động lại Streamlit.
+2. Thêm khai báo tương ứng vào `data/raw/metadata.json` (khai báo rõ `effective_date` và `amends_doc_id` nếu là văn bản sửa đổi).
+3. Chạy lại 2 lệnh `python scripts/01_ingest_docs.py` và `python scripts/02_build_index.py`.
+4. Khởi động lại ứng dụng (`python -m streamlit run app/app.py`): hệ thống tự động nhận diện dấu vân tay mới của `chunks.jsonl` để vô hiệu hóa các bản ghi cache cũ và áp dụng ngay văn bản mới.
