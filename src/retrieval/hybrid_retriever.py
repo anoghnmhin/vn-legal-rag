@@ -82,9 +82,9 @@ def _extract_doc_keys(text: str) -> Set[str]:
 def _extract_code_tokens(query: str) -> List[str]:
     norm_q = unicodedata.normalize("NFC", query or "")
     tokens: List[str] = []
-    for m in re.finditer(r"\b([a-zA-ZÀ-ỹ]{2,6})\s*[-]?\s*(\d{1,3})\b", norm_q):
+    for m in re.finditer(r"(?<![a-zA-ZÀ-ỹ0-9])([A-ZĐ]{2,6})\s*[-]?\s*(\d{1,3})(?![a-zA-ZÀ-ỹ])", norm_q):
         prefix = m.group(1).lower()
-        if prefix in ("điều", "khoản", "mục", "chương", "phần", "điểm", "mẫu"):
+        if prefix in ("số", "điều", "khoản", "mục", "chương", "phần", "điểm", "mẫu", "luật", "nghị"):
             continue
         tokens.append(f"{prefix}{m.group(2)}")
     return list(dict.fromkeys(tokens))
@@ -418,9 +418,14 @@ class LegalHybridRetriever:
         if not injected:
             return results
 
-        merged = results + injected
-        merged.sort(key=lambda x: float(x.get("rerank_score", 0.0)), reverse=True)
-        return merged[: max(top_k, len(results[:top_k]) + min(3, len(injected)))]
+        primary = results[:top_k]
+        floor_score = float(primary[-1].get("rerank_score", 0.0)) if primary else 0.0
+        for idx_inj, item in enumerate(injected):
+            item["rerank_score"] = round(
+                min(float(item.get("rerank_score", 0.0)), floor_score - 0.001 * (idx_inj + 1)),
+                4,
+            )
+        return primary + injected[:max_extra]
 
     def build_indexes(self, batch_size: int = 16) -> int:
         if not self.chunks:
