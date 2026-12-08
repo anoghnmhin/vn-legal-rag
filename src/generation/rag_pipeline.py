@@ -9,14 +9,18 @@ from typing import Any, Dict, List, Optional, Set, Tuple
 from google import genai
 from google.genai import errors, types
 
+from src.cache.response_cache import SQLiteResponseCache
 from src.config import (
     ENABLE_DUAL_QUERY,
     ENABLE_PII_MASKING,
+    ENABLE_RESPONSE_CACHE,
     ENABLE_VERIFIER,
     GEMINI_API_KEY,
     GEMINI_MODEL,
     OOS_RERANK_THRESHOLD,
     RAG_TRACE_LOG_FILE,
+    RESPONSE_CACHE_DB_FILE,
+    RESPONSE_CACHE_TTL_DAYS,
     VERIFIER_MAX_RETRIES,
 )
 from src.generation.verifier import LegalAnswerVerifier, format_verified_answer
@@ -291,6 +295,7 @@ class VNLegalRAGPipeline:
         retriever: Optional[LegalHybridRetriever] = None,
         oos_threshold: Optional[float] = None,
         log_file: Optional[Path] = None,
+        cache_db_file: Optional[Path] = None,
     ):
         if not GEMINI_API_KEY:
             raise ValueError("Chưa cấu hình GEMINI_API_KEY trong file .env!")
@@ -302,6 +307,19 @@ class VNLegalRAGPipeline:
         )
         self.verifier = LegalAnswerVerifier()
         self.log_file = Path(log_file) if log_file else RAG_TRACE_LOG_FILE
+
+        chunks_path = Path(__file__).resolve().parents[2] / "data" / "processed" / "chunks.jsonl"
+        if chunks_path.exists():
+            st = chunks_path.stat()
+            corpus_fp = f"{st.st_size}_{int(st.st_mtime)}"
+        else:
+            corpus_fp = "default"
+
+        self.cache = SQLiteResponseCache(
+            db_path=Path(cache_db_file) if cache_db_file else RESPONSE_CACHE_DB_FILE,
+            ttl_days=RESPONSE_CACHE_TTL_DAYS,
+            corpus_fingerprint=corpus_fp,
+        )
 
     def _generate_with_retry(
         self,
@@ -473,11 +491,13 @@ class VNLegalRAGPipeline:
         oos_threshold: Optional[float] = None,
         as_of_date: Optional[str] = None,
         auto_extract_date: bool = True,
+        use_cache: Optional[bool] = None,
         log_trace: bool = True,
     ) -> Dict[str, Any]:
         t_start = time.time()
         dual_enabled = ENABLE_DUAL_QUERY if use_dual_query is None else use_dual_query
         verifier_enabled = ENABLE_VERIFIER if use_verifier is None else use_verifier
+        cache_enabled = ENABLE_RESPONSE_CACHE if use_cache is None else bool(use_cache)
         threshold = self.oos_threshold if oos_threshold is None else float(oos_threshold)
 
         total_tokens = {"prompt_tokens": 0, "candidates_tokens": 0, "total_tokens": 0}
@@ -508,6 +528,7 @@ class VNLegalRAGPipeline:
                 "pii_redactions": sanitized.redactions,
                 "injection_patterns": sanitized.injection_patterns,
                 "verification": {"passed": True, "errors": [], "warnings": []},
+                "cache_hit": False,
                 "token_usage": total_tokens,
                 "latency_ms": {
                     "rewrite": 0,
@@ -520,6 +541,38 @@ class VNLegalRAGPipeline:
             if log_trace:
                 self._append_trace_log(self._build_log_record(result, threshold))
             return result
+
+        cache_key: Optional[str] = None
+        if cache_enabled:
+            cache_key = self.cache.build_key(
+                masked_query=safe_query,
+                as_of_date=effective_as_of,
+                top_k=top_k,
+                use_query_rewrite=use_query_rewrite,
+                use_dual_query=dual_enabled and use_query_rewrite,
+                use_verifier=verifier_enabled,
+                oos_threshold=threshold,
+                model_name=self.model_name,
+            )
+            cached_res = self.cache.get(cache_key)
+            if cached_res is not None:
+                cached_res["as_of_source"] = as_of_source
+                cached_res["pii_redactions"] = sanitized.redactions
+                cached_res["token_usage"] = {
+                    "prompt_tokens": 0,
+                    "candidates_tokens": 0,
+                    "total_tokens": 0,
+                }
+                cached_res["latency_ms"] = {
+                    "rewrite": 0,
+                    "retrieval": 0,
+                    "generation": 0,
+                    "verification": 0,
+                    "total": max(1, round((time.time() - t_start) * 1000)),
+                }
+                if log_trace:
+                    self._append_trace_log(self._build_log_record(cached_res, threshold))
+                return cached_res
 
         t_rw = time.time()
         if use_query_rewrite:
@@ -556,6 +609,7 @@ class VNLegalRAGPipeline:
                 "pii_redactions": sanitized.redactions,
                 "injection_patterns": [],
                 "verification": {"passed": True, "errors": [], "warnings": []},
+                "cache_hit": False,
                 "token_usage": total_tokens,
                 "latency_ms": {
                     "rewrite": round(rewrite_ms),
@@ -565,6 +619,8 @@ class VNLegalRAGPipeline:
                     "total": total_ms,
                 },
             }
+            if cache_enabled and cache_key:
+                self.cache.set(cache_key, safe_query, effective_as_of, self.model_name, result)
             if log_trace:
                 self._append_trace_log(self._build_log_record(result, threshold))
             return result
@@ -677,6 +733,7 @@ class VNLegalRAGPipeline:
             "pii_redactions": sanitized.redactions,
             "injection_patterns": [],
             "verification": verification,
+            "cache_hit": False,
             "token_usage": total_tokens,
             "latency_ms": {
                 "rewrite": round(rewrite_ms),
@@ -686,6 +743,9 @@ class VNLegalRAGPipeline:
                 "total": round((time.time() - t_start) * 1000),
             },
         }
+
+        if cache_enabled and cache_key:
+            self.cache.set(cache_key, safe_query, effective_as_of, self.model_name, result)
 
         if log_trace:
             self._append_trace_log(self._build_log_record(result, threshold))
@@ -703,6 +763,7 @@ class VNLegalRAGPipeline:
             "pii_redactions": result["pii_redactions"],
             "injection_patterns": result["injection_patterns"],
             "oos_threshold": threshold,
+            "cache_hit": bool(result.get("cache_hit", False)),
             "top_sources": [
                 {
                     "citation": s.get("citation"),

@@ -34,3 +34,8 @@ ENABLE_DUAL_QUERY = os.getenv("ENABLE_DUAL_QUERY", "true").lower() == "true"
 ENABLE_PII_MASKING = os.getenv("ENABLE_PII_MASKING", "true").lower() == "true"
 ENABLE_VERIFIER = os.getenv("ENABLE_VERIFIER", "true").lower() == "true"
 VERIFIER_MAX_RETRIES = int(os.getenv("VERIFIER_MAX_RETRIES", "1"))
+
+# --- Phase 8: Response Cache & Operations ---
+ENABLE_RESPONSE_CACHE = os.getenv("ENABLE_RESPONSE_CACHE", "true").lower() in ("1", "true", "yes")
+RESPONSE_CACHE_DB_FILE = Path(os.getenv("RESPONSE_CACHE_DB_FILE", str(DATA_DIR / "cache" / "response_cache.sqlite")))
+RESPONSE_CACHE_TTL_DAYS = int(os.getenv("RESPONSE_CACHE_TTL_DAYS", "30"))
