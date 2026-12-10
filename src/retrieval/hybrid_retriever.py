@@ -25,6 +25,7 @@ from src.config import (
     RAW_DIR,
     RERANKER_MODEL,
 )
+from src.retrieval.query_router import build_query_routing_plan
 from src.retrieval.temporal import is_effective_at, normalize_as_of_date
 
 RE_DIEU_LIST = re.compile(
@@ -35,6 +36,11 @@ RE_DIEU_NUM = re.compile(r"\b(\d+[a-zđ]?)\b", re.IGNORECASE)
 RE_QUOTED_PHRASE = re.compile(r'[“"«‘\']([^”"»’\']{4,120})[”"»’\']')
 RE_STRUCT_PAIR = re.compile(r"\b(điều|khoản|điểm|mục|chương)\s+(\d+[a-zđ]?|[ivxlcdm]+)\b", re.IGNORECASE)
 RE_DOC_REF = re.compile(r"(?<![/\d\-])0*(\d{1,4})/((?:19|20)\d{2})(?!\d)")
+RE_CROSS_REF_DETAIL = re.compile(
+    r"(?:khoản\s+(\d+[a-z]?)\s+)?(?:(Điều\s+này)|Điều\s+(\d+[a-zđ]?))"
+    r"(?:\s+(?:của\s+)?(?:Luật|Nghị\s+định|Thông\s+tư)\s+(?:số\s+)?(\d+/\d{4}(?:/[A-ZĐ\-]+)?))?",
+    re.IGNORECASE,
+)
 METADATA_FILE = RAW_DIR / "metadata.json"
 
 GLOBAL_REPLACEMENT_TRIGGERS = (
@@ -42,6 +48,14 @@ GLOBAL_REPLACEMENT_TRIGGERS = (
     "bãi bỏ cụm từ",
     "bỏ cụm từ",
 )
+
+SPECIFIC_VEHICLE_TAGS = {
+    "oto",
+    "xe_may",
+    "xe_may_chuyen_dung",
+    "xe_tho_so",
+    "nguoi_di_bo",
+}
 
 
 def _compact_alnum(text: str) -> str:
@@ -83,14 +97,15 @@ def _extract_doc_keys(text: str) -> Set[str]:
     }
 
 
+# Thay trong _extract_code_tokens (dòng 104-112):
 def _extract_code_tokens(query: str) -> List[str]:
     norm_q = unicodedata.normalize("NFC", query or "")
     tokens: List[str] = []
-    for m in re.finditer(r"(?<![a-zA-ZÀ-ỹ0-9])([A-ZĐ]{2,6})\s*[-]?\s*(\d{1,3})(?![a-zA-ZÀ-ỹ])", norm_q):
+    for m in re.finditer(r"(?<![a-zA-ZÀ-ỹ0-9])([A-ZĐ]{1,4})\s*[.\-]?\s*(\d{2,3}[a-z]?)(?![a-zA-ZÀ-ỹ0-9])", norm_q):
         prefix = m.group(1).lower()
-        if prefix in ("số", "điều", "khoản", "mục", "chương", "phần", "điểm", "mẫu", "luật", "nghị"):
+        if prefix in ("số", "điều", "khoản", "mục", "chương", "phần", "điểm", "mẫu", "luật", "nghị", "qh", "tt", "nđ", "nd"):
             continue
-        tokens.append(f"{prefix}{m.group(2)}")
+        tokens.append(f"{prefix}{m.group(2).lower()}")
     return list(dict.fromkeys(tokens))
 
 
@@ -163,7 +178,7 @@ class LegalHybridRetriever:
             if not ch.get("vehicle_scopes") and meta.get("vehicle_scopes"):
                 ch["vehicle_scopes"] = meta["vehicle_scopes"]
 
-        doc_num_to_id: Dict[str, str] = {
+        self.doc_num_to_id: Dict[str, str] = {
             meta["doc_number"].lower(): did
             for did, meta in self.doc_meta_map.items()
             if meta.get("doc_number")
@@ -189,7 +204,7 @@ class LegalHybridRetriever:
             if "sửa đổi" in doc_title_low:
                 parent_head = self.parents_map.get(ch.get("parent_id", ""), {}).get("text", "")[:500]
                 search_blob = f"{ch.get('dieu_title', '')} {parent_head} {ch.get('raw_text', '')}".lower()
-                for d_num_low, d_id in doc_num_to_id.items():
+                for d_num_low, d_id in self.doc_num_to_id.items():
                     if d_id != doc_id and d_num_low in search_blob and d_id not in target_docs:
                         target_docs.append(d_id)
 
@@ -263,6 +278,41 @@ class LegalHybridRetriever:
         if as_of_date and not is_effective_at(ch, as_of_date, self.doc_meta_map):
             return False
         return True
+
+    def _compute_routing_alignment(
+        self,
+        ch: Dict[str, Any],
+        preferred_vehicles: List[str],
+        preferred_topics: List[str],
+    ) -> Tuple[float, float]:
+        """
+        Tính điểm tương thích ngữ nghĩa theo nhóm phương tiện & chuyên đề (Phase 10.1):
+        Trả về (rrf_delta, rerank_delta).
+        - Cộng điểm nhẹ khi khớp phương tiện hoặc chuyên đề.
+        - Trừ điểm mềm khi chunk thuộc riêng một loại phương tiện khác (vd: hỏi xe máy nhưng chunk chỉ quy định ô tô).
+        - Giữ nguyên (0.0) với quy định chung ("tat_ca").
+        """
+        rrf_delta = 0.0
+        rerank_delta = 0.0
+
+        q_vehicles = set(preferred_vehicles) & SPECIFIC_VEHICLE_TAGS
+        if q_vehicles:
+            ch_vehicles = set(ch.get("vehicle_scopes") or ["tat_ca"])
+            ch_specific = ch_vehicles & SPECIFIC_VEHICLE_TAGS
+            if ch_specific & q_vehicles:
+                rrf_delta += 0.008
+                rerank_delta += 0.04
+            elif ch_specific and "tat_ca" not in ch_vehicles:
+                rrf_delta -= 0.006
+                rerank_delta -= 0.06
+
+        if preferred_topics:
+            ch_topic = ch.get("topic_group") or ""
+            if ch_topic in preferred_topics:
+                rrf_delta += 0.005
+                rerank_delta += 0.025
+
+        return rrf_delta, rerank_delta
 
     def _matches_target_doc_scope(self, ch: Dict[str, Any], base_doc_id: str) -> int:
         base_meta = self.doc_meta_map.get(base_doc_id, {})
@@ -464,6 +514,129 @@ class LegalHybridRetriever:
             )
         return primary + injected[:max_extra]
 
+    def _resolve_doc_id_by_ref(self, ref_str: Optional[str], fallback_doc_id: str) -> str:
+        if not ref_str:
+            return fallback_doc_id
+        ref_low = ref_str.strip().lower()
+        for d_num_low, did in self.doc_num_to_id.items():
+            if ref_low in d_num_low or d_num_low.startswith(ref_low):
+                return did
+        return fallback_doc_id
+
+    def _expand_cross_references(
+        self,
+        results: List[Dict[str, Any]],
+        domain: Optional[str],
+        only_valid: bool,
+        as_of_date: Optional[str],
+        max_extra: int = 2,
+    ) -> List[Dict[str, Any]]:
+        """
+        Phase 10.2 (Multi-Hop Cross-Reference): Tự động nạp điều khoản được dẫn chiếu
+        bởi 2 nguồn kết quả hàng đầu (ví dụ: 'vi phạm quy định tại khoản 3 Điều 9').
+        """
+        if not results or max_extra <= 0:
+            return results
+
+        covered_articles: Set[Tuple[str, str]] = {
+            (r.get("doc_id", ""), str(r.get("dieu", "")).lower())
+            for r in results
+            if r.get("context_scope") == "full_article"
+        }
+        covered_clauses: Set[Tuple[str, str, str]] = {
+            (r.get("doc_id", ""), str(r.get("dieu", "")).lower(), str(r.get("khoan", "")).lower())
+            for r in results
+        }
+        present_chunk_ids: Set[str] = {r["chunk_id"] for r in results}
+        injected_refs: List[Dict[str, Any]] = []
+
+        for base_res in results[:2]:
+            if len(injected_refs) >= max_extra:
+                break
+            ctx_text = base_res.get("context_text", "")
+            for m in RE_CROSS_REF_DETAIL.finditer(ctx_text):
+                if len(injected_refs) >= max_extra:
+                    break
+                target_khoan = (m.group(1) or "").strip().lower()
+                is_self_dieu = bool(m.group(2))
+                target_dieu = (
+                    str(base_res.get("dieu", "")).lower()
+                    if is_self_dieu
+                    else (m.group(3) or "").strip().lower()
+                )
+                if not target_dieu:
+                    continue
+
+                target_doc_id = self._resolve_doc_id_by_ref(
+                    m.group(4), base_res.get("doc_id", "")
+                )
+
+                if (target_doc_id, target_dieu) in covered_articles:
+                    continue
+                if target_khoan and (target_doc_id, target_dieu, target_khoan) in covered_clauses:
+                    continue
+
+                matched_chunk: Optional[Dict[str, Any]] = None
+                for ch in self.chunks:
+                    if ch.get("doc_id") != target_doc_id:
+                        continue
+                    if str(ch.get("dieu", "")).lower() != target_dieu:
+                        continue
+                    if not self._is_chunk_allowed(
+                        ch, domain=domain, only_valid=only_valid, as_of_date=as_of_date
+                    ):
+                        continue
+                    if target_khoan:
+                        if str(ch.get("khoan", "")).lower() == target_khoan:
+                            matched_chunk = ch
+                            break
+                    elif matched_chunk is None:
+                        matched_chunk = ch
+
+                if not matched_chunk or matched_chunk["chunk_id"] in present_chunk_ids:
+                    continue
+
+                present_chunk_ids.add(matched_chunk["chunk_id"])
+                covered_clauses.add((target_doc_id, target_dieu, str(matched_chunk.get("khoan", "")).lower()))
+                eff_date = matched_chunk.get("effective_date") or self.doc_meta_map.get(target_doc_id, {}).get("effective_date")
+
+                injected_refs.append({
+                    "chunk_id": matched_chunk["chunk_id"],
+                    "parent_id": matched_chunk["parent_id"],
+                    "doc_id": matched_chunk["doc_id"],
+                    "citation": matched_chunk["citation"],
+                    "doc_number": matched_chunk["doc_number"],
+                    "effective_date": eff_date,
+                    "amends_doc_id": matched_chunk.get("amends_doc_id"),
+                    "applied_as_of_date": as_of_date,
+                    "dieu": matched_chunk["dieu"],
+                    "khoan": matched_chunk.get("khoan", "0"),
+                    "dieu_title": matched_chunk["dieu_title"],
+                    "topic_group": matched_chunk.get("topic_group"),
+                    "vehicle_scopes": matched_chunk.get("vehicle_scopes"),
+                    "rerank_score": round(max(0.0, float(base_res["rerank_score"]) - 0.005), 4),
+                    "context_scope": "cross_ref_link",
+                    "has_amendment": False,
+                    "is_injected_amendment": False,
+                    "is_cross_ref": True,
+                    "linked_base_doc_id": base_res["doc_id"],
+                    "context_text": (
+                        f"[DẪN CHIẾU PHÁP LÝ LIÊN QUAN TỪ {base_res['citation']}]\n"
+                        f"{_enrich_with_title(matched_chunk)}"
+                    ),
+                })
+
+        if not injected_refs:
+            return results
+
+        floor_score = float(results[-1].get("rerank_score", 0.0))
+        for idx_r, item in enumerate(injected_refs):
+            item["rerank_score"] = round(
+                max(0.0, min(float(item["rerank_score"]), floor_score - 0.001 * (idx_r + 1))),
+                4,
+            )
+        return results + injected_refs
+
     def _load_existing_qdrant_vectors(self) -> Dict[str, List[float]]:
         """Đọc các vector đã lưu trên Qdrant theo chunk_id để tái sử dụng khi chạy Incremental Indexing."""
         if not self.qdrant.collection_exists(COLLECTION_NAME):
@@ -502,7 +675,6 @@ class LegalHybridRetriever:
         if not self.chunks:
             raise FileNotFoundError(f"Không có dữ liệu tại {CHUNKS_FILE}. Hãy chạy scripts/01_ingest_docs.py trước.")
 
-        # 1. Cập nhật chỉ mục từ khóa BM25S
         corpus_tokens = [tokenize_legal_vi(_enrich_with_title(c)) for c in self.chunks]
         bm25 = bm25s.BM25()
         bm25.index(corpus_tokens, show_progress=False)
@@ -510,7 +682,6 @@ class LegalHybridRetriever:
         bm25.save(str(BM25_DIR))
         self.bm25 = bm25
 
-        # 2. Kiểm tra dấu vân tay từng văn bản để quyết định các chunk cần encode lại
         new_fingerprints = _compute_doc_fingerprints(self.chunks)
         old_manifest: Dict[str, Any] = {}
         if not force_rebuild and INDEX_MANIFEST_FILE.exists():
@@ -560,7 +731,6 @@ class LegalHybridRetriever:
 
         vec_dim = len(final_vectors[0]) if final_vectors and final_vectors[0] is not None else 1024
 
-        # 3. Đồng bộ toàn bộ điểm vector & payload mới lên Qdrant Local
         if self.qdrant.collection_exists(COLLECTION_NAME):
             self.qdrant.delete_collection(COLLECTION_NAME)
 
@@ -580,7 +750,6 @@ class LegalHybridRetriever:
         for start in range(0, len(points), 256):
             self.qdrant.upsert(collection_name=COLLECTION_NAME, points=points[start : start + 256])
 
-        # 4. Lưu Manifest mới & thống kê vận hành
         reused_chunks = len(self.chunks) - len(encode_indices)
         self.last_index_stats = {
             "mode": "full_rebuild" if force_rebuild or not old_doc_hashes else "incremental",
@@ -650,13 +819,13 @@ class LegalHybridRetriever:
 
             raw_low = ch.get("raw_text", "").lower()
             ch_khoan = str(ch.get("khoan", "")).lower()
-            is_clause_related = bool(target_khoans) and (
-                ch_khoan in target_khoans
-                or any(re.search(rf"\bkhoản\s+{re.escape(tk)}\b", raw_low) for tk in target_khoans)
+            is_direct_clause = bool(target_khoans) and (ch_khoan in target_khoans)
+            is_mentioned_clause = bool(target_khoans) and any(
+                re.search(rf"\bkhoản\s+{re.escape(tk)}\b", raw_low) for tk in target_khoans
             )
-            if is_clause_related:
+            if is_direct_clause:
                 exact_clause_hits.append(idx)
-            else:
+            elif is_mentioned_clause or not target_khoans:
                 article_hits_by_doc.setdefault(ch["doc_id"], []).append(idx)
 
         balanced_article_hits: List[int] = []
@@ -683,11 +852,22 @@ class LegalHybridRetriever:
         use_reranker: bool = True,
         attach_tail_penalty: bool = True,
         attach_amendments: bool = True,
+        attach_cross_refs: bool = True,
+        preferred_vehicles: Optional[List[str]] = None,
+        preferred_topics: Optional[List[str]] = None,
     ) -> List[Dict[str, Any]]:
         if use_bm25 and self.bm25 is None:
             raise RuntimeError("Chưa có BM25 index. Hãy chạy scripts/02_build_index.py trước.")
 
         norm_date = normalize_as_of_date(as_of_date)
+
+        if preferred_vehicles is None or preferred_topics is None:
+            auto_plan = build_query_routing_plan(query)
+            active_vehicles = auto_plan.vehicle_scopes if preferred_vehicles is None else preferred_vehicles
+            active_topics = auto_plan.topic_groups if preferred_topics is None else preferred_topics
+        else:
+            active_vehicles = preferred_vehicles
+            active_topics = preferred_topics
 
         conditions = []
         if only_valid:
@@ -758,6 +938,13 @@ class LegalHybridRetriever:
         if not rrf_scores:
             return []
 
+        if active_vehicles or active_topics:
+            for idx in list(rrf_scores.keys()):
+                rrf_delta, _ = self._compute_routing_alignment(
+                    self.chunks[idx], active_vehicles, active_topics
+                )
+                rrf_scores[idx] = max(0.0, rrf_scores[idx] + rrf_delta)
+
         merged_indices = sorted(rrf_scores, key=rrf_scores.get, reverse=True)[:candidate_pool]
         if use_direct_lookup:
             for idx in reversed(direct_ids[:16]):
@@ -775,6 +962,14 @@ class LegalHybridRetriever:
                 score = float(s)
                 if use_direct_lookup and idx in strong_direct_set:
                     score = max(score, 0.85)
+                elif active_vehicles or active_topics:
+                    _, rr_delta = self._compute_routing_alignment(c, active_vehicles, active_topics)
+                    if rr_delta > 0:
+                        # Chỉ cộng điểm tuyệt đối khi ứng viên đã vượt ngưỡng liên quan, tránh làm sai lệch OOS
+                        score = score + rr_delta if score >= 0.05 else score * 1.12
+                    elif rr_delta < 0:
+                        score = score + rr_delta
+                    score = max(0.0, min(1.0, score))
                 scored_candidates.append((c, score))
             ranked = sorted(scored_candidates, key=lambda x: x[1], reverse=True)
         else:
@@ -848,6 +1043,7 @@ class LegalHybridRetriever:
                 "context_scope": context_scope,
                 "has_amendment": False,
                 "is_injected_amendment": False,
+                "is_cross_ref": False,
                 "context_text": context_text,
             })
 
@@ -860,6 +1056,15 @@ class LegalHybridRetriever:
                 top_k=top_k,
                 max_extra=4,
                 query=query,
+            )
+
+        if attach_cross_refs:
+            results = self._expand_cross_references(
+                results=results,
+                domain=domain,
+                only_valid=only_valid,
+                as_of_date=norm_date,
+                max_extra=2,
             )
 
         return results

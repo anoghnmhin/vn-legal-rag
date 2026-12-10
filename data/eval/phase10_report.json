@@ -1,0 +1,95 @@
+{
+  "total_cases": 4,
+  "breakdown": {
+    "PASS": 4
+  },
+  "cases": [
+    {
+      "question": "Xe máy vượt đèn đỏ bị phạt bao nhiêu tiền và trừ mấy điểm bằng lái?",
+      "diagnosis": "PASS",
+      "detail": "Đạt truy xuất và kiểm chứng.",
+      "is_valid": true,
+      "errors": [],
+      "warnings": [],
+      "tag": "10.1_vehicle_routing",
+      "routing": {
+        "vehicle_scopes": [
+          "xe_may"
+        ],
+        "topic_groups": [
+          "01_quy_tac_va_xu_phat",
+          "04_dao_tao_sat_hach_gplx"
+        ],
+        "is_multi_intent": false,
+        "sub_queries": [
+          "Xe máy vượt đèn đỏ bị phạt bao nhiêu tiền và trừ mấy điểm bằng lái?"
+        ]
+      },
+      "cross_refs_injected": 0
+    },
+    {
+      "question": "Người đủ bao nhiêu tuổi được điều khiển xe gắn máy theo Luật Trật tự, an toàn giao thông đường bộ?",
+      "diagnosis": "PASS",
+      "detail": "Đạt truy xuất và kiểm chứng.",
+      "is_valid": true,
+      "errors": [],
+      "warnings": [],
+      "tag": "10.2_cross_reference",
+      "routing": {
+        "vehicle_scopes": [
+          "xe_may"
+        ],
+        "topic_groups": [],
+        "is_multi_intent": false,
+        "sub_queries": [
+          "Người đủ bao nhiêu tuổi được điều khiển xe gắn máy theo Luật Trật tự, an toàn giao thông đường bộ?"
+        ]
+      },
+      "cross_refs_injected": 1
+    },
+    {
+      "question": "Đi xe máy không đội mũ bảo hiểm và không có gương chiếu hậu bên trái bị phạt thế nào?",
+      "diagnosis": "PASS",
+      "detail": "Đạt truy xuất và kiểm chứng.",
+      "is_valid": true,
+      "errors": [],
+      "warnings": [],
+      "tag": "multi_intent",
+      "routing": {
+        "vehicle_scopes": [
+          "xe_may"
+        ],
+        "topic_groups": [
+          "01_quy_tac_va_xu_phat"
+        ],
+        "is_multi_intent": true,
+        "sub_queries": [
+          "Đi xe máy không đội mũ bảo hiểm và không có gương chiếu hậu bên trái bị phạt thế nào?",
+          "Đi xe máy không đội mũ bảo hiểm quy định như thế nào?",
+          "Xe mô tô, xe máy không có gương chiếu hậu bên trái bị xử phạt như thế nào?"
+        ]
+      },
+      "cross_refs_injected": 2
+    },
+    {
+      "question": "Quy định về độ tuổi lái xe gắn máy năm 2025 là bao nhiêu?",
+      "diagnosis": "PASS",
+      "detail": "Đạt truy xuất và kiểm chứng.",
+      "is_valid": true,
+      "errors": [],
+      "warnings": [],
+      "tag": "temporal_as_of_date",
+      "routing": {
+        "vehicle_scopes": [
+          "xe_may"
+        ],
+        "topic_groups": [],
+        "is_multi_intent": false,
+        "sub_queries": [
+          "Quy định về độ tuổi lái xe gắn máy năm 2025 là bao nhiêu?"
+        ]
+      },
+      "cross_refs_injected": 1
+    }
+  ]
+}
