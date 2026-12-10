@@ -1,122 +1,453 @@
 [
   {
     "doc_id": "LUAT_36_2024",
-    "filename": "luat trật tự.docx",
     "doc_number": "36/2024/QH15",
-    "doc_title": "Luật Trật tự, an toàn giao thông đường bộ",
     "doc_type": "Luật",
-    "effective_date": "2025-01-01",
-    "status": "còn hiệu lực",
+    "title": "Luật Trật tự, an toàn giao thông đường bộ",
+    "file_path": "01_quy_tac_va_xu_phat/luat trật tự.docx",
     "domain": "giao_thong",
+    "topic_group": "01_quy_tac_va_xu_phat",
+    "vehicle_scopes": [
+      "tat_ca"
+    ],
+    "effective_date": "2025-01-01",
     "amends_doc_id": null,
-    "include_articles": null
+    "contains_tables": false,
+    "contains_appendices": false
   },
   {
     "doc_id": "LUAT_118_2025",
-    "filename": "118.2025.QH15.docx",
     "doc_number": "118/2025/QH15",
-    "doc_title": "Luật sửa đổi, bổ sung một số điều của 10 luật có liên quan đến an ninh, trật tự",
     "doc_type": "Luật",
-    "effective_date": "2026-07-01",
-    "status": "còn hiệu lực",
+    "title": "Luật sửa đổi, bổ sung một số điều của 10 luật có liên quan đến an ninh, trật tự",
+    "file_path": "01_quy_tac_va_xu_phat/118.2025.QH15.docx",
     "domain": "giao_thong",
+    "topic_group": "01_quy_tac_va_xu_phat",
+    "vehicle_scopes": [
+      "tat_ca"
+    ],
+    "effective_date": "2026-07-01",
     "amends_doc_id": "LUAT_36_2024",
-    "include_articles": ["7", "11"]
+    "contains_tables": false,
+    "contains_appendices": false
   },
   {
     "doc_id": "ND_168_2024",
-    "filename": "168.2024.NĐ.CP.docx",
     "doc_number": "168/2024/NĐ-CP",
-    "doc_title": "Nghị định quy định xử phạt vi phạm hành chính về trật tự, an toàn giao thông trong lĩnh vực giao thông đường bộ; trừ điểm, phục hồi điểm giấy phép lái xe",
     "doc_type": "Nghị định",
-    "effective_date": "2025-01-01",
-    "status": "còn hiệu lực",
+    "title": "Nghị định quy định xử phạt vi phạm hành chính về trật tự, an toàn giao thông trong lĩnh vực giao thông đường bộ; trừ điểm, phục hồi điểm giấy phép lái xe",
+    "file_path": "01_quy_tac_va_xu_phat/168.2024.NĐ.CP.docx",
     "domain": "giao_thong",
+    "topic_group": "01_quy_tac_va_xu_phat",
+    "vehicle_scopes": [
+      "oto",
+      "xe_may",
+      "xe_may_chuyen_dung",
+      "xe_tho_so",
+      "nguoi_di_bo"
+    ],
+    "effective_date": "2025-01-01",
     "amends_doc_id": null,
-    "include_articles": null
+    "contains_tables": false,
+    "contains_appendices": false
   },
   {
     "doc_id": "ND_238_2026",
-    "filename": "238.2026.NĐ.CP.docx",
     "doc_number": "238/2026/NĐ-CP",
-    "doc_title": "Nghị định sửa đổi, bổ sung một số điều của Nghị định số 168/2024/NĐ-CP quy định xử phạt vi phạm hành chính về trật tự, an toàn giao thông trong lĩnh vực giao thông đường bộ; trừ điểm, phục hồi điểm giấy phép lái xe",
     "doc_type": "Nghị định",
-    "effective_date": "2026-08-15",
-    "status": "còn hiệu lực",
+    "title": "Nghị định sửa đổi, bổ sung một số điều của Nghị định số 168/2024/NĐ-CP",
+    "file_path": "01_quy_tac_va_xu_phat/238.2026.NĐ.CP.docx",
     "domain": "giao_thong",
+    "topic_group": "01_quy_tac_va_xu_phat",
+    "vehicle_scopes": [
+      "oto",
+      "xe_may",
+      "xe_may_chuyen_dung",
+      "xe_tho_so"
+    ],
+    "effective_date": "2026-08-15",
     "amends_doc_id": "ND_168_2024",
-    "include_articles": null
+    "contains_tables": false,
+    "contains_appendices": false
+  },
+  {
+    "doc_id": "LUAT_35_2024",
+    "doc_number": "35/2024/QH15",
+    "doc_type": "Luật",
+    "title": "Luật Đường bộ",
+    "file_path": "02_ha_tang_va_van_tai/Luật-35-2024-QH15.docx",
+    "domain": "giao_thong",
+    "topic_group": "02_ha_tang_va_van_tai",
+    "vehicle_scopes": [
+      "tat_ca"
+    ],
+    "effective_date": "2025-01-01",
+    "amends_doc_id": null,
+    "contains_tables": false,
+    "contains_appendices": false
   },
   {
     "doc_id": "TT_38_2024_BGTVT",
-    "filename": "Thông tư 382024TT-BGTVT.docx",
     "doc_number": "38/2024/TT-BGTVT",
-    "doc_title": "Thông tư quy định về tốc độ và khoảng cách an toàn của xe cơ giới, xe máy chuyên dùng tham gia giao thông trên đường bộ",
     "doc_type": "Thông tư",
-    "effective_date": "2025-01-01",
-    "status": "còn hiệu lực",
+    "title": "Thông tư quy định về tốc độ và khoảng cách an toàn của xe cơ giới, xe máy chuyên dùng tham gia giao thông đường bộ",
+    "file_path": "02_ha_tang_va_van_tai/Thông tư 382024TT-BGTVT.docx",
     "domain": "giao_thong",
+    "topic_group": "02_ha_tang_va_van_tai",
+    "vehicle_scopes": [
+      "oto",
+      "xe_may",
+      "xe_may_chuyen_dung"
+    ],
+    "effective_date": "2025-01-01",
     "amends_doc_id": null,
-    "include_articles": null
+    "contains_tables": true,
+    "contains_appendices": false
+  },
+  {
+    "doc_id": "TT_51_2024_BGTVT",
+    "doc_number": "51/2024/TT-BGTVT",
+    "doc_type": "Thông tư",
+    "title": "Thông tư ban hành Quy chuẩn kỹ thuật quốc gia về báo hiệu đường bộ (QCVN 41:2024/BGTVT)",
+    "file_path": "03_bao_hieu_duong_bo/VanBanGoc_Thông tư 51.2024.TT-BGTVT.docx",
+    "domain": "giao_thong",
+    "topic_group": "03_bao_hieu_duong_bo",
+    "vehicle_scopes": [
+      "tat_ca"
+    ],
+    "effective_date": "2025-01-01",
+    "amends_doc_id": null,
+    "contains_tables": true,
+    "contains_appendices": true
+  },
+  {
+    "doc_id": "TT_65_2024_BCA",
+    "doc_number": "65/2024/TT-BCA",
+    "doc_type": "Thông tư",
+    "title": "Thông tư quy định kiểm tra kiến thức pháp luật về trật tự, an toàn giao thông đường bộ để được phục hồi điểm giấy phép lái xe",
+    "file_path": "04_dao_tao_sat_hach_gplx/TT65.2024.docx",
+    "domain": "giao_thong",
+    "topic_group": "04_dao_tao_sat_hach_gplx",
+    "vehicle_scopes": [
+      "oto",
+      "xe_may"
+    ],
+    "effective_date": "2025-01-01",
+    "amends_doc_id": null,
+    "contains_tables": true,
+    "contains_appendices": true
+  },
+  {
+    "doc_id": "ND_94_2026",
+    "doc_number": "94/2026/NĐ-CP",
+    "doc_type": "Nghị định",
+    "title": "Nghị định số 94/2026/NĐ-CP ngày 31/03/2026 quy định về hoạt động đào tạo và sát hạch lái xe",
+    "file_path": "04_dao_tao_sat_hach_gplx/94_2026_ND-CP_31032026.docx",
+    "domain": "giao_thong",
+    "topic_group": "04_dao_tao_sat_hach_gplx",
+    "vehicle_scopes": [
+      "oto",
+      "xe_may"
+    ],
+    "effective_date": "2026-03-31",
+    "amends_doc_id": null,
+    "contains_tables": true,
+    "contains_appendices": true
+  },
+  {
+    "doc_id": "TT_105_2026_BCA",
+    "doc_number": "105/2026/TT-BCA",
+    "doc_type": "Thông tư",
+    "title": "Thông tư số 105/2026/TT-BCA quy định về sát hạch, cấp và sử dụng giấy phép lái xe",
+    "file_path": "04_dao_tao_sat_hach_gplx/105.2026.TT.BCA.docx",
+    "domain": "giao_thong",
+    "topic_group": "04_dao_tao_sat_hach_gplx",
+    "vehicle_scopes": [
+      "oto",
+      "xe_may"
+    ],
+    "effective_date": "2026-07-01",
+    "amends_doc_id": null,
+    "contains_tables": true,
+    "contains_appendices": true
+  },
+  {
+    "doc_id": "ND_89_2026",
+    "doc_number": "89/2026/NĐ-CP",
+    "doc_type": "Nghị định",
+    "title": "Nghị định số 89/2026/NĐ-CP ngày 30/03/2026 về kiểm định an toàn kỹ thuật và bảo vệ môi trường xe cơ giới",
+    "file_path": "05_dang_kiem_va_bao_hiem/89_2026_ND-CP_30032026_3-signed.docx",
+    "domain": "giao_thong",
+    "topic_group": "05_dang_kiem_va_bao_hiem",
+    "vehicle_scopes": [
+      "oto",
+      "xe_may",
+      "xe_may_chuyen_dung"
+    ],
+    "effective_date": "2026-03-30",
+    "amends_doc_id": null,
+    "contains_tables": true,
+    "contains_appendices": true
+  },
+  {
+    "doc_id": "ND_220_2026",
+    "doc_number": "220/2026/NĐ-CP",
+    "doc_type": "Nghị định",
+    "title": "Nghị định số 220/2026/NĐ-CP quy định về bảo hiểm bắt buộc trách nhiệm dân sự của chủ xe cơ giới",
+    "file_path": "05_dang_kiem_va_bao_hiem/Nghị-định-220-2026-NĐ-CP.docx",
+    "domain": "giao_thong",
+    "topic_group": "05_dang_kiem_va_bao_hiem",
+    "vehicle_scopes": [
+      "oto",
+      "xe_may"
+    ],
+    "effective_date": "2026-07-01",
+    "amends_doc_id": null,
+    "contains_tables": true,
+    "contains_appendices": true
   },
   {
     "doc_id": "TT_73_2024_BCA",
-    "filename": "TT 732024TT-BCA.docx",
     "doc_number": "73/2024/TT-BCA",
-    "doc_title": "Thông tư quy định công tác tuần tra, kiểm soát, xử lý vi phạm pháp luật về trật tự, an toàn giao thông đường bộ của Cảnh sát giao thông",
     "doc_type": "Thông tư",
-    "effective_date": "2025-01-01",
-    "status": "còn hiệu lực",
+    "title": "Thông tư quy định công tác tuần tra, kiểm soát, xử lý vi phạm pháp luật về trật tự, an toàn giao thông đường bộ của Cảnh sát giao thông",
+    "file_path": "06_tuan_tra_tai_nan_dang_ky/TT 732024TT-BCA.docx",
     "domain": "giao_thong",
+    "topic_group": "06_tuan_tra_tai_nan_dang_ky",
+    "vehicle_scopes": [
+      "tat_ca"
+    ],
+    "effective_date": "2025-01-01",
     "amends_doc_id": null,
-    "include_articles": null
+    "contains_tables": true,
+    "contains_appendices": false
   },
   {
     "doc_id": "TT_79_2024_BCA",
-    "filename": "TT 792024TT-BCA/Thông tư 79*.docx",
     "doc_number": "79/2024/TT-BCA",
-    "doc_title": "Thông tư quy định về cấp, thu hồi chứng nhận đăng ký xe, biển số xe cơ giới, xe máy chuyên dùng",
     "doc_type": "Thông tư",
-    "effective_date": "2025-01-01",
-    "status": "còn hiệu lực",
+    "title": "Thông tư quy định về cấp, thu hồi chứng nhận đăng ký xe, biển số xe cơ giới, xe máy chuyên dùng",
+    "file_path": "06_tuan_tra_tai_nan_dang_ky/Thông tư 79 ngày 15.11.2024 đăng ký xe. bản chuẩn.docx",
     "domain": "giao_thong",
+    "topic_group": "06_tuan_tra_tai_nan_dang_ky",
+    "vehicle_scopes": [
+      "oto",
+      "xe_may",
+      "xe_may_chuyen_dung"
+    ],
+    "effective_date": "2025-01-01",
     "amends_doc_id": null,
-    "include_articles": null
+    "contains_tables": true,
+    "contains_appendices": true
+  },
+  {
+    "doc_id": "TT_79_2024_BCA_PL_1_3",
+    "doc_number": "79/2024/TT-BCA (Phụ lục 1, 2, 3)",
+    "doc_type": "Phụ lục",
+    "parent_doc_id": "TT_79_2024_BCA",
+    "title": "Phụ lục 1, 2, 3 Thông tư 79/2024/TT-BCA về đăng ký xe",
+    "file_path": "06_tuan_tra_tai_nan_dang_ky/Phụ lục 1, 2, 3 Thông tư 79 đăng ký xe. bản chuẩn.docx",
+    "domain": "giao_thong",
+    "topic_group": "06_tuan_tra_tai_nan_dang_ky",
+    "vehicle_scopes": [
+      "oto",
+      "xe_may",
+      "xe_may_chuyen_dung"
+    ],
+    "effective_date": "2025-01-01",
+    "amends_doc_id": null,
+    "contains_tables": true,
+    "contains_appendices": true
+  },
+  {
+    "doc_id": "TT_79_2024_BCA_PL_4",
+    "doc_number": "79/2024/TT-BCA (Phụ lục 4)",
+    "doc_type": "Phụ lục",
+    "parent_doc_id": "TT_79_2024_BCA",
+    "title": "Phụ lục 4 Thông tư 79/2024/TT-BCA về biểu mẫu đăng ký xe",
+    "file_path": "06_tuan_tra_tai_nan_dang_ky/Phụ lục 4 Thông tư 79 đăng ký xe bản chuẩn.docx",
+    "domain": "giao_thong",
+    "topic_group": "06_tuan_tra_tai_nan_dang_ky",
+    "vehicle_scopes": [
+      "oto",
+      "xe_may",
+      "xe_may_chuyen_dung"
+    ],
+    "effective_date": "2025-01-01",
+    "amends_doc_id": null,
+    "contains_tables": true,
+    "contains_appendices": true
   },
   {
     "doc_id": "TT_13_2025_BCA",
-    "filename": "TT 132025TT-BCA.docx",
     "doc_number": "13/2025/TT-BCA",
-    "doc_title": "Thông tư sửa đổi, bổ sung một số điều của các Thông tư quy định về trật tự, an toàn giao thông đường bộ, đường sắt và đường thủy nội địa",
     "doc_type": "Thông tư",
-    "effective_date": "2025-03-01",
-    "status": "còn hiệu lực",
+    "title": "Thông tư sửa đổi, bổ sung một số điều của các Thông tư quy định về trật tự, an toàn giao thông đường bộ, đường sắt và đường thủy nội địa",
+    "file_path": "06_tuan_tra_tai_nan_dang_ky/TT 132025TT-BCA.docx",
     "domain": "giao_thong",
-    "amends_doc_id": null,
-    "include_articles": null
+    "topic_group": "06_tuan_tra_tai_nan_dang_ky",
+    "vehicle_scopes": [
+      "tat_ca"
+    ],
+    "effective_date": "2025-03-01",
+    "amends_doc_id": [
+      "TT_79_2024_BCA",
+      "TT_73_2024_BCA"
+    ],
+    "contains_tables": false,
+    "contains_appendices": false
   },
   {
     "doc_id": "TT_51_2025_BCA",
-    "filename": "TT 512025TT-BCA.docx",
     "doc_number": "51/2025/TT-BCA",
-    "doc_title": "Thông tư sửa đổi, bổ sung một số điều của Thông tư số 79/2024/TT-BCA quy định về cấp, thu hồi chứng nhận đăng ký xe, biển số xe cơ giới, xe máy chuyên dùng",
     "doc_type": "Thông tư",
-    "effective_date": "2025-07-01",
-    "status": "còn hiệu lực",
+    "title": "Thông tư sửa đổi, bổ sung một số điều của Thông tư số 79/2024/TT-BCA",
+    "file_path": "06_tuan_tra_tai_nan_dang_ky/TT 512025TT-BCA.docx",
     "domain": "giao_thong",
+    "topic_group": "06_tuan_tra_tai_nan_dang_ky",
+    "vehicle_scopes": [
+      "oto",
+      "xe_may",
+      "xe_may_chuyen_dung"
+    ],
+    "effective_date": "2025-07-01",
     "amends_doc_id": "TT_79_2024_BCA",
-    "include_articles": null
+    "contains_tables": false,
+    "contains_appendices": false
   },
   {
     "doc_id": "TT_108_2026_BCA",
-    "filename": "Thông tư 1082026TT-BCA/108.2026.TT.BCA.docx",
     "doc_number": "108/2026/TT-BCA",
-    "doc_title": "Thông tư số 108/2026/TT-BCA quy định về trật tự, an toàn giao thông đường bộ",
     "doc_type": "Thông tư",
-    "effective_date": "2026-07-01",
-    "status": "còn hiệu lực",
+    "title": "Thông tư số 108/2026/TT-BCA quy định về trật tự, an toàn giao thông đường bộ",
+    "file_path": "06_tuan_tra_tai_nan_dang_ky/108.2026.TT.BCA.docx",
     "domain": "giao_thong",
+    "topic_group": "06_tuan_tra_tai_nan_dang_ky",
+    "vehicle_scopes": [
+      "tat_ca"
+    ],
+    "effective_date": "2026-07-01",
     "amends_doc_id": null,
-    "include_articles": null
+    "contains_tables": true,
+    "contains_appendices": true
+  },
+  {
+    "doc_id": "TT_108_2026_BCA_PL_01",
+    "doc_number": "108/2026/TT-BCA (Phụ lục 1)",
+    "doc_type": "Phụ lục",
+    "parent_doc_id": "TT_108_2026_BCA",
+    "title": "Phụ lục 1 Thông tư 108/2026/TT-BCA",
+    "file_path": "06_tuan_tra_tai_nan_dang_ky/2.1. Phụ lục 1 ngay 29.6.2026.docx",
+    "domain": "giao_thong",
+    "topic_group": "06_tuan_tra_tai_nan_dang_ky",
+    "vehicle_scopes": [
+      "tat_ca"
+    ],
+    "effective_date": "2026-07-01",
+    "amends_doc_id": null,
+    "contains_tables": true,
+    "contains_appendices": true
+  },
+  {
+    "doc_id": "TT_108_2026_BCA_PL_02",
+    "doc_number": "108/2026/TT-BCA (Phụ lục 2)",
+    "doc_type": "Phụ lục",
+    "parent_doc_id": "TT_108_2026_BCA",
+    "title": "Phụ lục 2 Thông tư 108/2026/TT-BCA",
+    "file_path": "06_tuan_tra_tai_nan_dang_ky/2.2. Phụ lục 2 ngày 29.6.2026.docx",
+    "domain": "giao_thong",
+    "topic_group": "06_tuan_tra_tai_nan_dang_ky",
+    "vehicle_scopes": [
+      "tat_ca"
+    ],
+    "effective_date": "2026-07-01",
+    "amends_doc_id": null,
+    "contains_tables": true,
+    "contains_appendices": true
+  },
+  {
+    "doc_id": "TT_108_2026_BCA_PL_03",
+    "doc_number": "108/2026/TT-BCA (Phụ lục 3)",
+    "doc_type": "Phụ lục",
+    "parent_doc_id": "TT_108_2026_BCA",
+    "title": "Phụ lục 3 Thông tư 108/2026/TT-BCA",
+    "file_path": "06_tuan_tra_tai_nan_dang_ky/2.3. Phụ luc 3 ngày 29.6.2026.docx",
+    "domain": "giao_thong",
+    "topic_group": "06_tuan_tra_tai_nan_dang_ky",
+    "vehicle_scopes": [
+      "tat_ca"
+    ],
+    "effective_date": "2026-07-01",
+    "amends_doc_id": null,
+    "contains_tables": true,
+    "contains_appendices": true
+  },
+  {
+    "doc_id": "TT_108_2026_BCA_PL_04",
+    "doc_number": "108/2026/TT-BCA (Phụ lục 4)",
+    "doc_type": "Phụ lục",
+    "parent_doc_id": "TT_108_2026_BCA",
+    "title": "Phụ lục 4 Thông tư 108/2026/TT-BCA",
+    "file_path": "06_tuan_tra_tai_nan_dang_ky/2.4. Phụ lục 4 ngày 29.6.2026.docx",
+    "domain": "giao_thong",
+    "topic_group": "06_tuan_tra_tai_nan_dang_ky",
+    "vehicle_scopes": [
+      "tat_ca"
+    ],
+    "effective_date": "2026-07-01",
+    "amends_doc_id": null,
+    "contains_tables": true,
+    "contains_appendices": true
+  },
+  {
+    "doc_id": "TT_108_2026_BCA_PL_05",
+    "doc_number": "108/2026/TT-BCA (Phụ lục 5)",
+    "doc_type": "Phụ lục",
+    "parent_doc_id": "TT_108_2026_BCA",
+    "title": "Phụ lục 5 Thông tư 108/2026/TT-BCA",
+    "file_path": "06_tuan_tra_tai_nan_dang_ky/2.5. Phụ lục 5 ngày 29.6.2026.docx",
+    "domain": "giao_thong",
+    "topic_group": "06_tuan_tra_tai_nan_dang_ky",
+    "vehicle_scopes": [
+      "tat_ca"
+    ],
+    "effective_date": "2026-07-01",
+    "amends_doc_id": null,
+    "contains_tables": true,
+    "contains_appendices": true
+  },
+  {
+    "doc_id": "TT_108_2026_BCA_PL_06",
+    "doc_number": "108/2026/TT-BCA (Phụ lục 6)",
+    "doc_type": "Phụ lục",
+    "parent_doc_id": "TT_108_2026_BCA",
+    "title": "Phụ lục 6 Thông tư 108/2026/TT-BCA",
+    "file_path": "06_tuan_tra_tai_nan_dang_ky/2.6. Phụ lục 6 ngày 29.6.2026.docx",
+    "domain": "giao_thong",
+    "topic_group": "06_tuan_tra_tai_nan_dang_ky",
+    "vehicle_scopes": [
+      "tat_ca"
+    ],
+    "effective_date": "2026-07-01",
+    "amends_doc_id": null,
+    "contains_tables": true,
+    "contains_appendices": true
+  },
+  {
+    "doc_id": "TT_108_2026_BCA_PL_12",
+    "doc_number": "108/2026/TT-BCA (Phụ lục 12)",
+    "doc_type": "Phụ lục",
+    "parent_doc_id": "TT_108_2026_BCA",
+    "title": "Phụ lục 12 Thông tư 108/2026/TT-BCA",
+    "file_path": "06_tuan_tra_tai_nan_dang_ky/2.12. Phụ lục 12 ngày 29.6.2026.docx",
+    "domain": "giao_thong",
+    "topic_group": "06_tuan_tra_tai_nan_dang_ky",
+    "vehicle_scopes": [
+      "tat_ca"
+    ],
+    "effective_date": "2026-07-01",
+    "amends_doc_id": null,
+    "contains_tables": true,
+    "contains_appendices": true
   }
 ]

@@ -1,6 +1,8 @@
+import hashlib
 import json
 import re
 import unicodedata
+from datetime import datetime
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Set, Tuple
 
@@ -15,7 +17,9 @@ from src.config import (
     CHUNKS_FILE,
     COLLECTION_NAME,
     DEVICE,
+    EMBEDDING_BATCH_SIZE,
     EMBEDDING_MODEL,
+    INDEX_MANIFEST_FILE,
     PARENTS_FILE,
     QDRANT_DIR,
     RAW_DIR,
@@ -101,6 +105,8 @@ def _load_doc_metadata(path: Path) -> Dict[str, Dict[str, Any]]:
     if not path.exists():
         return {}
     items = json.loads(path.read_text(encoding="utf-8"))
+    if isinstance(items, dict) and "documents" in items:
+        items = items["documents"]
     return {item["doc_id"]: item for item in items if isinstance(item, dict) and item.get("doc_id")}
 
 
@@ -112,10 +118,34 @@ def _enrich_with_title(ch: Dict[str, Any]) -> str:
     return text
 
 
+def _compute_doc_fingerprints(chunks: List[Dict[str, Any]]) -> Dict[str, str]:
+    """Tính mã băm SHA-256 cho từng văn bản dựa trên toàn bộ chunk & metadata hiệu lực."""
+    grouped: Dict[str, List[Dict[str, Any]]] = {}
+    for ch in chunks:
+        doc_id = ch.get("doc_id", "unknown")
+        grouped.setdefault(doc_id, []).append({
+            "chunk_id": ch.get("chunk_id"),
+            "text": _enrich_with_title(ch),
+            "effective_date": ch.get("effective_date"),
+            "amends_doc_id": ch.get("amends_doc_id"),
+            "status": ch.get("status"),
+            "domain": ch.get("domain"),
+            "topic_group": ch.get("topic_group"),
+            "vehicle_scopes": ch.get("vehicle_scopes"),
+        })
+
+    fingerprints: Dict[str, str] = {}
+    for doc_id, items in grouped.items():
+        blob = json.dumps(items, ensure_ascii=False, sort_keys=True)
+        fingerprints[doc_id] = hashlib.sha256(blob.encode("utf-8")).hexdigest()
+    return fingerprints
+
+
 class LegalHybridRetriever:
     def __init__(self, load_reranker: bool = True):
         self.device = DEVICE if torch.cuda.is_available() else "cpu"
         self.dtype = torch.float16 if self.device == "cuda" else torch.float32
+        self.last_index_stats: Dict[str, Any] = {}
 
         self.doc_meta_map = _load_doc_metadata(METADATA_FILE)
         self.parents_list = _load_jsonl(PARENTS_FILE)
@@ -128,6 +158,10 @@ class LegalHybridRetriever:
                 ch["effective_date"] = meta["effective_date"]
             if not ch.get("amends_doc_id") and meta.get("amends_doc_id"):
                 ch["amends_doc_id"] = meta["amends_doc_id"]
+            if not ch.get("topic_group") and meta.get("topic_group"):
+                ch["topic_group"] = meta["topic_group"]
+            if not ch.get("vehicle_scopes") and meta.get("vehicle_scopes"):
+                ch["vehicle_scopes"] = meta["vehicle_scopes"]
 
         doc_num_to_id: Dict[str, str] = {
             meta["doc_number"].lower(): did
@@ -150,7 +184,8 @@ class LegalHybridRetriever:
             elif isinstance(amends, list):
                 target_docs.extend([a for a in amends if a])
 
-            doc_title_low = self.doc_meta_map.get(doc_id, {}).get("doc_title", "").lower()
+            meta_entry = self.doc_meta_map.get(doc_id, {})
+            doc_title_low = (meta_entry.get("doc_title") or meta_entry.get("title") or "").lower()
             if "sửa đổi" in doc_title_low:
                 parent_head = self.parents_map.get(ch.get("parent_id", ""), {}).get("text", "")[:500]
                 search_blob = f"{ch.get('dieu_title', '')} {parent_head} {ch.get('raw_text', '')}".lower()
@@ -231,7 +266,7 @@ class LegalHybridRetriever:
 
     def _matches_target_doc_scope(self, ch: Dict[str, Any], base_doc_id: str) -> int:
         base_meta = self.doc_meta_map.get(base_doc_id, {})
-        base_title_low = base_meta.get("doc_title", "").lower()
+        base_title_low = (base_meta.get("doc_title") or base_meta.get("title") or "").lower()
         base_keys = _extract_doc_keys(f"{base_doc_id} {base_meta.get('doc_number', '')}")
 
         dieu_title_low = ch.get("dieu_title", "").lower()
@@ -400,6 +435,8 @@ class LegalHybridRetriever:
                     "dieu": a["dieu"],
                     "khoan": a.get("khoan", "0"),
                     "dieu_title": a["dieu_title"],
+                    "topic_group": a.get("topic_group"),
+                    "vehicle_scopes": a.get("vehicle_scopes"),
                     "rerank_score": injected_score,
                     "context_scope": "amendment_link",
                     "has_amendment": False,
@@ -427,10 +464,45 @@ class LegalHybridRetriever:
             )
         return primary + injected[:max_extra]
 
-    def build_indexes(self, batch_size: int = 16) -> int:
-        if not self.chunks:
-            raise FileNotFoundError(f"Không có dữ liệu tại {CHUNKS_FILE}. Hãy chạy Phase 2 trước.")
+    def _load_existing_qdrant_vectors(self) -> Dict[str, List[float]]:
+        """Đọc các vector đã lưu trên Qdrant theo chunk_id để tái sử dụng khi chạy Incremental Indexing."""
+        if not self.qdrant.collection_exists(COLLECTION_NAME):
+            return {}
+        cached_vectors: Dict[str, List[float]] = {}
+        try:
+            offset = None
+            while True:
+                records, offset = self.qdrant.scroll(
+                    collection_name=COLLECTION_NAME,
+                    limit=256,
+                    offset=offset,
+                    with_payload=True,
+                    with_vectors=True,
+                )
+                for rec in records:
+                    payload = rec.payload or {}
+                    cid = payload.get("chunk_id")
+                    if cid and rec.vector is not None:
+                        cached_vectors[cid] = list(rec.vector)
+                if offset is None:
+                    break
+        except Exception:
+            return {}
+        return cached_vectors
 
+    def build_indexes(
+        self,
+        batch_size: int = EMBEDDING_BATCH_SIZE,
+        force_rebuild: bool = False,
+    ) -> int:
+        """
+        Xây dựng / cập nhật chỉ mục BM25S và Qdrant Vector (hỗ trợ Incremental Indexing).
+        Chỉ tính lại embedding GPU cho các văn bản mới thêm hoặc vừa thay đổi nội dung.
+        """
+        if not self.chunks:
+            raise FileNotFoundError(f"Không có dữ liệu tại {CHUNKS_FILE}. Hãy chạy scripts/01_ingest_docs.py trước.")
+
+        # 1. Cập nhật chỉ mục từ khóa BM25S
         corpus_tokens = [tokenize_legal_vi(_enrich_with_title(c)) for c in self.chunks]
         bm25 = bm25s.BM25()
         bm25.index(corpus_tokens, show_progress=False)
@@ -438,32 +510,104 @@ class LegalHybridRetriever:
         bm25.save(str(BM25_DIR))
         self.bm25 = bm25
 
-        texts = [_enrich_with_title(c) for c in self.chunks]
-        with torch.inference_mode():
-            embeddings = self.embed_model.encode(
-                texts,
-                batch_size=batch_size,
-                show_progress_bar=True,
-                normalize_embeddings=True,
-            )
+        # 2. Kiểm tra dấu vân tay từng văn bản để quyết định các chunk cần encode lại
+        new_fingerprints = _compute_doc_fingerprints(self.chunks)
+        old_manifest: Dict[str, Any] = {}
+        if not force_rebuild and INDEX_MANIFEST_FILE.exists():
+            try:
+                old_manifest = json.loads(INDEX_MANIFEST_FILE.read_text(encoding="utf-8"))
+            except Exception:
+                old_manifest = {}
 
+        same_model = old_manifest.get("embedding_model") == EMBEDDING_MODEL
+        old_doc_hashes: Dict[str, str] = old_manifest.get("doc_hashes", {}) if same_model else {}
+
+        unchanged_docs: Set[str] = {
+            doc_id
+            for doc_id, fp in new_fingerprints.items()
+            if old_doc_hashes.get(doc_id) == fp
+        }
+        removed_docs: Set[str] = set(old_doc_hashes.keys()) - set(new_fingerprints.keys())
+        changed_or_new_docs: Set[str] = set(new_fingerprints.keys()) - unchanged_docs
+
+        existing_vec_map: Dict[str, List[float]] = {}
+        if unchanged_docs and not force_rebuild:
+            existing_vec_map = self._load_existing_qdrant_vectors()
+
+        final_vectors: List[Optional[List[float]]] = [None] * len(self.chunks)
+        encode_indices: List[int] = []
+        encode_texts: List[str] = []
+
+        for idx, ch in enumerate(self.chunks):
+            doc_id = ch.get("doc_id", "")
+            cid = ch.get("chunk_id", "")
+            if doc_id in unchanged_docs and cid in existing_vec_map:
+                final_vectors[idx] = existing_vec_map[cid]
+            else:
+                encode_indices.append(idx)
+                encode_texts.append(_enrich_with_title(ch))
+
+        if encode_texts:
+            with torch.inference_mode():
+                new_embeddings = self.embed_model.encode(
+                    encode_texts,
+                    batch_size=batch_size,
+                    show_progress_bar=True,
+                    normalize_embeddings=True,
+                )
+            for local_i, global_idx in enumerate(encode_indices):
+                final_vectors[global_idx] = new_embeddings[local_i].tolist()
+
+        vec_dim = len(final_vectors[0]) if final_vectors and final_vectors[0] is not None else 1024
+
+        # 3. Đồng bộ toàn bộ điểm vector & payload mới lên Qdrant Local
         if self.qdrant.collection_exists(COLLECTION_NAME):
             self.qdrant.delete_collection(COLLECTION_NAME)
 
         self.qdrant.create_collection(
             collection_name=COLLECTION_NAME,
-            vectors_config=VectorParams(size=embeddings.shape[1], distance=Distance.COSINE),
+            vectors_config=VectorParams(size=vec_dim, distance=Distance.COSINE),
         )
 
         points = [
             PointStruct(
                 id=idx,
-                vector=embeddings[idx].tolist(),
+                vector=final_vectors[idx],
                 payload=self.chunks[idx],
             )
             for idx in range(len(self.chunks))
         ]
-        self.qdrant.upsert(collection_name=COLLECTION_NAME, points=points)
+        for start in range(0, len(points), 256):
+            self.qdrant.upsert(collection_name=COLLECTION_NAME, points=points[start : start + 256])
+
+        # 4. Lưu Manifest mới & thống kê vận hành
+        reused_chunks = len(self.chunks) - len(encode_indices)
+        self.last_index_stats = {
+            "mode": "full_rebuild" if force_rebuild or not old_doc_hashes else "incremental",
+            "embedding_model": EMBEDDING_MODEL,
+            "total_docs": len(new_fingerprints),
+            "unchanged_docs": len(unchanged_docs),
+            "changed_or_new_docs": sorted(changed_or_new_docs),
+            "removed_docs": sorted(removed_docs),
+            "total_chunks": len(self.chunks),
+            "reused_vector_chunks": reused_chunks,
+            "newly_encoded_chunks": len(encode_indices),
+            "vector_dim": vec_dim,
+            "updated_at": datetime.now().isoformat(timespec="seconds"),
+        }
+
+        INDEX_MANIFEST_FILE.parent.mkdir(parents=True, exist_ok=True)
+        manifest_payload = {
+            "embedding_model": EMBEDDING_MODEL,
+            "vector_dim": vec_dim,
+            "total_chunks": len(self.chunks),
+            "updated_at": self.last_index_stats["updated_at"],
+            "doc_hashes": new_fingerprints,
+        }
+        INDEX_MANIFEST_FILE.write_text(
+            json.dumps(manifest_payload, ensure_ascii=False, indent=2) + "\n",
+            encoding="utf-8",
+        )
         return len(points)
 
     def _direct_citation_lookup(
@@ -698,6 +842,8 @@ class LegalHybridRetriever:
                 "dieu": ch["dieu"],
                 "khoan": ch.get("khoan", "0"),
                 "dieu_title": ch["dieu_title"],
+                "topic_group": ch.get("topic_group"),
+                "vehicle_scopes": ch.get("vehicle_scopes"),
                 "rerank_score": round(score, 4),
                 "context_scope": context_scope,
                 "has_amendment": False,
