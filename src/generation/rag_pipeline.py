@@ -26,7 +26,12 @@ from src.config import (
 )
 from src.generation.verifier import LegalAnswerVerifier, format_verified_answer
 from src.retrieval.hybrid_retriever import LegalHybridRetriever
-from src.retrieval.query_router import QueryRoutingPlan, build_query_routing_plan
+from src.retrieval.query_router import (
+    VEHICLE_QUERY_LABELS,
+    QueryRoutingPlan,
+    build_broad_sub_queries,
+    build_query_routing_plan,
+)
 from src.retrieval.temporal import extract_query_as_of_date, normalize_as_of_date
 from src.security.pii_masker import sanitize_user_input, wrap_untrusted_query
 
@@ -55,6 +60,7 @@ Quy tắc ánh xạ thuật ngữ bắt buộc:
 - "xe máy" -> "xe mô tô, xe gắn máy" (KHÔNG dùng "xe máy chuyên dùng" trừ khi người dùng hỏi rõ máy xúc/máy ủi/xe lu).
 - "xe dưới 50 cm3", "xe 50cc" -> "xe gắn máy" (nếu hỏi độ tuổi điều khiển xe gắn máy: "người đủ 16 tuổi trở lên được điều khiển xe gắn máy Điều 59 Luật 36/2024/QH15").
 - "ô tô", "xe hơi" -> "xe ô tô và các loại xe tương tự xe ô tô".
+- KHÔNG TỰ Ý GÁN LOẠI PHƯƠNG TIỆN KHI CÂU HỎI MƠ HỒ: Nếu câu hỏi gốc KHÔNG nêu rõ loại phương tiện (ví dụ: "vượt đèn đỏ bị phạt bao nhiêu?", "bị phạt nồng độ cồn mức phạt thế nào?"), TUYỆT ĐỐI KHÔNG tự thêm riêng "xe ô tô" hay "xe máy"; chỉ chuẩn hóa hành vi pháp lý ("không chấp hành hiệu lệnh của đèn tín hiệu giao thông", "điều khiển phương tiện có nồng độ cồn trong máu hoặc hơi thở").
 - "vượt đèn đỏ / đèn vàng" -> "không chấp hành hiệu lệnh của đèn tín hiệu giao thông".
 - "bằng lái" -> "giấy phép lái xe".
 - "đăng kiểm" -> "kiểm định an toàn kỹ thuật và bảo vệ môi trường xe cơ giới".
@@ -69,7 +75,7 @@ Quy tắc ánh xạ thuật ngữ bắt buộc:
 
 Trả về DUY NHẤT một đối tượng JSON hợp lệ:
 {
-  "legal_query": "Câu truy vấn đã chuẩn hóa thuật ngữ pháp lý, đầy đủ loại phương tiện và hành vi",
+  "legal_query": "Câu truy vấn đã chuẩn hóa thuật ngữ pháp lý, trung thành với phạm vi phương tiện và hành vi của câu hỏi gốc",
   "keywords": ["từ khóa pháp lý 1", "từ khóa pháp lý 2", "số điều/văn bản nếu có"]
 }"""
 
@@ -81,30 +87,44 @@ NGUYÊN TẮC BẮT BUỘC:
 1. TRÍCH DẪN ĐẦY ĐỦ CẤP BẬC: Mọi kết luận về mức phạt tiền, số điểm GPLX bị trừ hoặc quy định áp dụng BẮT BUỘC phải ghi đầy đủ các cấp có trong văn bản (Điểm, Khoản, Điều, Mục, Phụ lục, Số hiệu văn bản). Trường "doc_id" trong citations PHẢI chép đúng giá trị doc_id ghi trên tiêu đề NGUỒN [source_index] (ví dụ: "LUAT_36_2024", "ND_168_2024"). Nếu điều luật không chia Điểm hoặc Khoản thì để giá trị null (tuyệt đối không ghi chuỗi "None").
 2. ĐỐI CHIẾU TÌNH TIẾT TĂNG NẶNG & KHOẢNG SỐ HỌC: Kiểm tra kỹ tình tiết "gây tai nạn giao thông", đúng khoảng tốc độ, đúng khoảng nồng độ cồn.
 3. KIỂM TRA KỸ KHỐI TRỪ ĐIỂM GPLX: Luôn đọc kỹ phần [QUY ĐỊNH XỬ PHẠT BỔ SUNG & TRỪ ĐIỂM GPLX CÙNG ĐIỀU] ở cuối nguồn truy xuất, dò từng mục cách nhau bằng dấu chấm phẩy (;) để nêu chính xác số điểm bị trừ. LƯU Ý: Cụm từ "Điều này" trong khoản trừ điểm/tước GPLX chỉ có hiệu lực trong NỘI BỘ CÙNG MỘT ĐIỀU (tuyệt đối không lấy khoản trừ điểm của Điều 7 để áp cho hành vi thuộc Điều 8 hoặc Điều 6; nếu Điều đang xét không có khoản trừ điểm thì kết luận không quy định trừ điểm GPLX).
-4. PHÂN BIỆT ĐÚNG LOẠI PHƯƠNG TIỆN: Kiểm tra kỹ tiêu đề Điều (xe ô tô khác xe mô tô/xe gắn máy và khác xe máy chuyên dùng).
+4. PHÂN BIỆT ĐÚNG LOẠI PHƯƠNG TIỆN: Kiểm tra kỹ tiêu đề Điều (xe ô tô khác xe mô tô/xe gắn máy, khác xe máy chuyên dùng, khác xe đạp/xe thô sơ và khác người đi bộ).
 5. CHỐNG BỊA ĐẶT: Nếu câu hỏi nằm ngoài phạm vi giao thông đường bộ hoặc các nguồn truy xuất KHÔNG đủ căn cứ để kết luận chính xác (ví dụ văn bản quy định vấn đề đó chưa có hiệu lực tại mốc thời gian tra cứu), hãy đặt "is_answerable": false.
 6. TRÍCH NGUYÊN VĂN (exact_quote): Mỗi mục trong "citations" BẮT BUỘC chép NGUYÊN VĂN một đoạn ngắn (10-35 từ) có thật từ đúng NGUỒN [source_index] chứng minh kết luận của bạn; không tự diễn giải lại trong exact_quote.
 7. ÁP DỤNG TRIỆT ĐỂ QUY ĐỊNH SỬA ĐỔI, THAY THẾ CỤM TỪ: Nếu trong ngữ cảnh có điều khoản sửa đổi, bổ sung hoặc "thay thế cụm từ X bằng Y" đã có hiệu lực, BẮT BUỘC sử dụng cụm từ mới Y (kèm đúng con số %, mức phạt, tên cơ quan mới, mã hiệu biểu mẫu mới nhất) trong "summary_answer"; TUYỆT ĐỐI KHÔNG chép lại cụm từ cũ X đã bị thay thế và KHÔNG tự quy đổi sang số phần trăm khác không có trong luật.
 8. TRÍCH DẪN KÉP VĂN BẢN GỐC & VĂN BẢN SỬA ĐỔI: Khi điều luật được trích dẫn có văn bản sửa đổi, bổ sung đã có hiệu lực tại mốc tra cứu (ví dụ Nghị định 238/2026/NĐ-CP sửa đổi Nghị định 168/2024/NĐ-CP; Luật 118/2025/QH15 sửa đổi Luật 36/2024/QH15; Thông tư 51/2025/TT-BCA hoặc 13/2025/TT-BCA sửa đổi Thông tư 79/2024/TT-BCA), BẮT BUỘC nêu rõ CẢ số hiệu văn bản gốc lẫn văn bản sửa đổi ngay trong "summary_answer".
 9. XỬ LÝ CÂU HỎI ĐA TÌNH TIẾT / ĐA HÀNH VI: Nếu người dùng hỏi đồng thời nhiều hành vi vi phạm hoặc nhiều vấn đề pháp lý, BẮT BUỘC tách thành từng gạch đầu dòng riêng biệt cho TỪNG hành vi/vấn đề (nêu rõ mức phạt tiền, số điểm GPLX bị trừ/tước và căn cứ Điểm/Khoản/Điều tương ứng cho từng hành vi), không gộp chung hoặc bỏ sót hành vi thứ hai.
+10. XỬ LÝ CÂU HỎI TỔNG QUÁT / MƠ HỒ (CHƯA NÊU RÕ PHƯƠNG TIỆN HOẶC PHÂN MỨC): Khi ngữ cảnh có ghi [CHẾ ĐỘ TRẢ LỜI TỔNG HỢP], BẮT BUỘC:
+    - Mở đầu ngắn gọn 1 câu nêu rõ do câu hỏi chưa chỉ định cụ thể loại phương tiện (và/hoặc mức độ vi phạm), dưới đây là quy định chi tiết chia theo từng nhóm đối tượng có trong văn bản pháp luật.
+    - Trình bày "summary_answer" chia thành TỪNG ĐỀ MỤC RÕ RÀNG theo từng loại phương tiện (ví dụ: **1. Xe ô tô và các loại xe tương tự**, **2. Xe mô tô, xe gắn máy**, **3. Xe máy chuyên dùng**, **4. Xe đạp, xe đạp máy, xe thô sơ**, **5. Người đi bộ**). Bên trong mỗi loại phương tiện, nếu có nhiều phân mức (ví dụ 3 mức nồng độ cồn, các mức vượt tốc độ, hoặc trường hợp bình thường vs. gây tai nạn giao thông), tách rõ từng gạch đầu dòng cho từng mức, ghi đầy đủ mức phạt tiền, trừ điểm/tước GPLX và căn cứ Điểm/Khoản/Điều.
+    - CHỈ liệt kê những nhóm phương tiện và phân mức CÓ THẬT trong [CĂN CỨ PHÁP LÝ TRUY XUẤT ĐƯỢC]; tuyệt đối không tự suy diễn nhóm không có trong nguồn.
+    - Đặt tất cả các trường trong "penalty_summary" về null (do có nhiều khung phạt khác nhau), đồng thời điền đầy đủ mảng "breakdown_items" để hiển thị bảng so sánh trực quan, và đưa ít nhất 1 mục trích dẫn trong "citations" cho MỖI nhóm phương tiện/phân mức đã nêu.
 
 Trả về DUY NHẤT một đối tượng JSON hợp lệ theo schema sau:
 {
   "is_answerable": true,
-  "summary_answer": "Trình bày rõ ràng thành các ý ngắn gọn:\n- Mức phạt tiền chính (hoặc nội dung quy định chính cho từng hành vi)\n- Hình thức xử phạt bổ sung & Trừ điểm GPLX (nếu có)",
+  "summary_answer": "Trình bày rõ ràng thành các ý/đề mục ngắn gọn:\n- Mức phạt tiền chính (hoặc nội dung quy định chính cho từng nhóm phương tiện / từng hành vi)\n- Hình thức xử phạt bổ sung & Trừ điểm GPLX (nếu có)",
   "penalty_summary": {
     "fine_min_vnd": null,
     "fine_max_vnd": null,
     "points_deducted": null,
     "license_suspension_months": null
   },
+  "breakdown_items": [
+    {
+      "subject": "Tên nhóm phương tiện / đối tượng (chỉ điền khi trả lời tổng hợp nhiều đối tượng hoặc nhiều phân mức, câu hỏi đơn thì để mảng rỗng [])",
+      "condition": "Tình huống hoặc khung mức độ áp dụng (VD: Thông thường / Gây tai nạn / Chưa vượt quá 0,25 mg/l khí thở)",
+      "fine_range": "VD: 4.000.000 - 6.000.000 đ",
+      "license_penalty": "VD: Trừ 4 điểm GPLX / Tước GPLX 22 - 24 tháng / Không",
+      "citation": "VD: Điểm c Khoản 7, Điểm b Khoản 13 Điều 7 NĐ 168/2024/NĐ-CP"
+    }
+  ],
   "citations": [
     {
       "source_index": 1,
       "doc_id": "ND_168_2024",
       "dieu": "7",
       "khoan": "7",
-      "diem": "b",
+      "diem": "c",
       "exact_quote": "Đoạn trích nguyên văn từ NGUỒN [1]"
     }
   ]
@@ -409,9 +429,16 @@ class VNLegalRAGPipeline:
         use_dual_query: bool,
         as_of_date: Optional[str] = None,
         routing_plan: Optional[QueryRoutingPlan] = None,
+        oos_threshold: Optional[float] = None,
+        legal_core_query: Optional[str] = None,
     ) -> List[Dict[str, Any]]:
         preferred_vehicles = routing_plan.vehicle_scopes if routing_plan else []
         preferred_topics = routing_plan.topic_groups if routing_plan else []
+        is_broad_vehicle = bool(routing_plan and routing_plan.is_broad_vehicle)
+        is_broad_tier = bool(routing_plan and routing_plan.is_broad_tier)
+        is_broad_mode = is_broad_vehicle or is_broad_tier
+        threshold = self.oos_threshold if oos_threshold is None else float(oos_threshold)
+
         sub_queries = (
             [sq for sq in routing_plan.sub_queries if sq.strip().lower() != raw_query.strip().lower()]
             if (routing_plan and routing_plan.is_multi_intent)
@@ -422,7 +449,7 @@ class VNLegalRAGPipeline:
             "domain": "giao_thong",
             "only_valid": as_of_date is None,
             "as_of_date": as_of_date,
-            "candidate_pool": 40,
+            "candidate_pool": 45 if is_broad_mode else 40,
             "expand_parent": True,
             "max_parent_chars": 8500,
             "preferred_vehicles": preferred_vehicles,
@@ -430,7 +457,8 @@ class VNLegalRAGPipeline:
         }
 
         if (
-            not sub_queries
+            not is_broad_mode
+            and not sub_queries
             and (not use_dual_query or raw_query.strip().lower() == rewritten_query.strip().lower())
         ):
             results = self.retriever.search(query=rewritten_query, top_k=top_k, **search_kwargs)
@@ -440,6 +468,7 @@ class VNLegalRAGPipeline:
 
         branch_k = max(top_k, 6)
         branches: List[Tuple[str, List[Dict[str, Any]], float]] = []
+        guaranteed_hits: List[Dict[str, Any]] = []
 
         rw_results = self.retriever.search(query=rewritten_query, top_k=branch_k, **search_kwargs)
         branches.append(("rewritten", rw_results, 1.05))
@@ -448,7 +477,7 @@ class VNLegalRAGPipeline:
             raw_results = self.retriever.search(query=raw_query, top_k=branch_k, **search_kwargs)
             branches.append(("raw", raw_results, 1.00))
 
-        sub_top_hits: List[Dict[str, Any]] = []
+        # Nhánh 1: Câu hỏi đa hành vi ("vừa ... vừa ...")
         for idx_sq, sq in enumerate(sub_queries[:3], 1):
             sq_plan = build_query_routing_plan(sq)
             sq_kwargs = dict(search_kwargs)
@@ -461,7 +490,32 @@ class VNLegalRAGPipeline:
             if sq_results:
                 top_hit = dict(sq_results[0])
                 top_hit["matched_via"] = [f"sub_query_{idx_sq}"]
-                sub_top_hits.append(top_hit)
+                guaranteed_hits.append(top_hit)
+
+        # Nhánh 2: Câu hỏi tổng quát / mơ hồ (thiếu loại phương tiện và/hoặc thiếu khung mức độ)
+        if is_broad_mode and routing_plan is not None:
+            core_for_expand = (legal_core_query or rewritten_query or raw_query).strip()
+            broad_branches = build_broad_sub_queries(core_for_expand, routing_plan)
+            per_branch_k = 4 if is_broad_tier else 3
+            keep_per_branch = 3 if (is_broad_vehicle and is_broad_tier) else 2
+
+            for b_name, b_vehicle, b_query in broad_branches:
+                b_kwargs = dict(search_kwargs)
+                if b_vehicle:
+                    b_kwargs["preferred_vehicles"] = [b_vehicle]
+                b_results = self.retriever.search(query=b_query, top_k=per_branch_k, **b_kwargs)
+                branches.append((b_name, b_results, 0.98))
+
+                kept_here = 0
+                for hit in b_results:
+                    if kept_here >= keep_per_branch:
+                        break
+                    if float(hit.get("rerank_score", 0.0)) < threshold:
+                        continue
+                    g_hit = dict(hit)
+                    g_hit["matched_via"] = [b_name]
+                    guaranteed_hits.append(g_hit)
+                    kept_here += 1
 
         merged: Dict[str, Dict[str, Any]] = {}
         rrf_k = 10
@@ -497,37 +551,78 @@ class VNLegalRAGPipeline:
             reverse=True,
         )
 
+        # Nới ngân sách nguồn ngữ cảnh khi câu hỏi cần tổng hợp đa phương tiện / đa phân mức
+        if is_broad_vehicle and is_broad_tier:
+            effective_top_k = max(top_k, 14)
+        elif is_broad_mode:
+            effective_top_k = max(top_k, 10)
+        else:
+            effective_top_k = top_k
+
         final_sources: List[Dict[str, Any]] = []
         seen_keys: Set[str] = set()
-        for item in ranked[:top_k]:
-            item["rerank_score"] = round(max(item["_scores"]), 6)
-            item.pop("_scores", None)
-            item.pop("_rrf", None)
-            final_sources.append(item)
-            seen_keys.add(self._source_key(item))
 
-        # Bảo toàn căn cứ Top-1 của từng nhánh truy vấn con khi câu hỏi có nhiều hành vi vi phạm
-        for sub_hit in sub_top_hits:
-            s_key = self._source_key(sub_hit)
-            if s_key not in seen_keys:
-                final_sources.append(sub_hit)
-                seen_keys.add(s_key)
+        def _finalize_entry(entry: Dict[str, Any]) -> Dict[str, Any]:
+            clean = dict(entry)
+            if "_scores" in clean:
+                clean["rerank_score"] = round(max(clean["_scores"]), 6)
+                clean.pop("_scores", None)
+            clean.pop("_rrf", None)
+            return clean
+
+        if is_broad_mode:
+            # Ưu tiên bảo toàn đầy đủ đại diện của từng loại phương tiện / từng phân mức trước
+            for g_hit in sorted(
+                guaranteed_hits, key=lambda x: float(x.get("rerank_score", 0.0)), reverse=True
+            ):
+                if len(final_sources) >= effective_top_k:
+                    break
+                g_key = self._source_key(g_hit)
+                if g_key in seen_keys:
+                    continue
+                entry = merged.get(g_key, g_hit)
+                final_sources.append(_finalize_entry(entry))
+                seen_keys.add(g_key)
+
+            # Bổ sung phần còn lại theo thứ hạng RRF tổng hợp
+            for item in ranked:
+                if len(final_sources) >= effective_top_k:
+                    break
+                k = self._source_key(item)
+                if k in seen_keys:
+                    continue
+                final_sources.append(_finalize_entry(item))
+                seen_keys.add(k)
+        else:
+            for item in ranked[:effective_top_k]:
+                k = self._source_key(item)
+                final_sources.append(_finalize_entry(item))
+                seen_keys.add(k)
+
+            # Bảo toàn căn cứ Top-1 của từng nhánh truy vấn con khi câu hỏi có nhiều hành vi vi phạm
+            for sub_hit in guaranteed_hits:
+                s_key = self._source_key(sub_hit)
+                if s_key not in seen_keys:
+                    final_sources.append(_finalize_entry(merged.get(s_key, sub_hit)))
+                    seen_keys.add(s_key)
 
         kept_doc_ids = {s.get("doc_id") for s in final_sources}
         kept_chunk_ids = {s.get("chunk_id") for s in final_sources}
+        max_extra = 3 if is_broad_mode else 2
         preserved_extra = 0
-        for extra in ranked[top_k:]:
-            if preserved_extra >= 2:
+        for extra in ranked:
+            if preserved_extra >= max_extra:
                 break
+            e_key = self._source_key(extra)
+            if e_key in seen_keys:
+                continue
             if (
                 (extra.get("is_injected_amendment") or extra.get("is_cross_ref"))
                 and extra.get("linked_base_doc_id") in kept_doc_ids
                 and extra.get("chunk_id") not in kept_chunk_ids
             ):
-                extra["rerank_score"] = round(max(extra["_scores"]), 6)
-                extra.pop("_scores", None)
-                extra.pop("_rrf", None)
-                final_sources.append(extra)
+                final_sources.append(_finalize_entry(extra))
+                seen_keys.add(e_key)
                 kept_doc_ids.add(extra.get("doc_id"))
                 kept_chunk_ids.add(extra.get("chunk_id"))
                 preserved_extra += 1
@@ -576,12 +671,24 @@ class VNLegalRAGPipeline:
             "topic_groups": routing_plan.topic_groups,
             "is_multi_intent": routing_plan.is_multi_intent,
             "sub_queries": routing_plan.sub_queries,
+            "is_broad_vehicle": routing_plan.is_broad_vehicle,
+            "is_broad_tier": routing_plan.is_broad_tier,
+            "broad_tier_type": routing_plan.broad_tier_type,
+            "broad_vehicle_scopes": routing_plan.broad_vehicle_scopes,
         }
 
         explicit_date = normalize_as_of_date(as_of_date)
-        inferred_date = extract_query_as_of_date(safe_query) if (not explicit_date and auto_extract_date) else None
+        inferred_date = (
+            extract_query_as_of_date(safe_query)
+            if (not explicit_date and auto_extract_date)
+            else None
+        )
         effective_as_of = explicit_date or inferred_date
-        as_of_source = "explicit" if explicit_date else ("inferred_from_query" if inferred_date else "latest")
+        as_of_source = (
+            "explicit"
+            if explicit_date
+            else ("inferred_from_query" if inferred_date else "latest")
+        )
 
         if sanitized.injection_detected:
             total_ms = round((time.time() - t_start) * 1000)
@@ -664,10 +771,12 @@ class VNLegalRAGPipeline:
             use_dual_query=dual_enabled and use_query_rewrite,
             as_of_date=effective_as_of,
             routing_plan=routing_plan,
+            oos_threshold=threshold,
+            legal_core_query=rw_info["legal_query"],
         )
         retrieval_ms = (time.time() - t_ret) * 1000
 
-        top_score = float(sources[0]["rerank_score"]) if sources else 0.0
+        top_score = max((float(s.get("rerank_score", 0.0)) for s in sources), default=0.0)
         if not sources or top_score < threshold:
             total_ms = round((time.time() - t_start) * 1000)
             result = {
@@ -721,11 +830,33 @@ class VNLegalRAGPipeline:
             if effective_as_of
             else "[MỐC THỜI GIAN TRA CỨU: Hiện hành (tất cả văn bản còn hiệu lực)]\n"
         )
-        routing_note = ""
+
+        routing_notes: List[str] = []
         if routing_plan.vehicle_scopes or routing_plan.is_multi_intent:
             v_str = ", ".join(routing_plan.vehicle_scopes) if routing_plan.vehicle_scopes else "chung"
             m_str = "Có (trả lời tách bạch từng hành vi)" if routing_plan.is_multi_intent else "Không"
-            routing_note = f"[ĐỊNH TUYẾN NGỮ CẢNH: Phương tiện = {v_str} | Đa tình tiết = {m_str}]\n"
+            routing_notes.append(f"[ĐỊNH TUYẾN NGỮ CẢNH: Phương tiện = {v_str} | Đa tình tiết = {m_str}]")
+
+        if routing_plan.is_broad_vehicle or routing_plan.is_broad_tier:
+            broad_parts: List[str] = []
+            if routing_plan.is_broad_vehicle:
+                labels = [
+                    VEHICLE_QUERY_LABELS.get(v, v) for v in routing_plan.broad_vehicle_scopes
+                ]
+                broad_parts.append(
+                    f"Câu hỏi CHƯA nêu rõ loại phương tiện -> BẮT BUỘC chia câu trả lời thành từng đề mục riêng cho từng nhóm phương tiện có căn cứ trong nguồn ({', '.join(labels)})"
+                )
+            if routing_plan.is_broad_tier:
+                broad_parts.append(
+                    f"Câu hỏi CHƯA nêu rõ mức độ định lượng ({routing_plan.broad_tier_type}) -> BẮT BUỘC liệt kê đầy đủ từng khung mức độ có căn cứ trong nguồn"
+                )
+            routing_notes.append(
+                "[CHẾ ĐỘ TRẢ LỜI TỔNG HỢP (QUY TẮC 10): "
+                + " ; ".join(broad_parts)
+                + ". Đặt penalty_summary = null, điền đầy đủ breakdown_items và citations cho mọi nhóm đã nêu.]"
+            )
+
+        routing_note = ("\n".join(routing_notes) + "\n") if routing_notes else ""
 
         base_prompt = (
             f"{temporal_note}"
@@ -791,7 +922,7 @@ class VNLegalRAGPipeline:
             refused = True
             refusal_reason = "verification_failed"
             ref_list = "\n".join(
-                f"- {s['citation']} (hiệu lực từ {s.get('effective_date', 'N/A')})" for s in sources[:3]
+                f"- {s['citation']} (hiệu lực từ {s.get('effective_date', 'N/A')})" for s in sources[:5]
             )
             final_answer = f"{UNVERIFIED_FALLBACK_MESSAGE}\n\n**Văn bản liên quan tìm được:**\n{ref_list}"
         elif not parsed_json:

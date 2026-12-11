@@ -1,5 +1,6 @@
 import json
 import sys
+import uuid
 from datetime import date
 from pathlib import Path
 from typing import Any, Dict, List, Optional
@@ -19,7 +20,7 @@ from src.config import (
     OOS_RERANK_THRESHOLD,
     RAG_TRACE_LOG_FILE,
 )
-from src.generation.rag_pipeline import VNLegalRAGPipeline
+from src.generation.conversation import ConversationalLegalAssistant
 
 st.set_page_config(
     page_title="VN-Legal-RAG | Trợ lý Pháp luật Giao thông Đường bộ",
@@ -30,8 +31,8 @@ st.set_page_config(
 
 
 @st.cache_resource(show_spinner="Đang khởi tạo mô hình Embedding, Qdrant, BM25 và CrossEncoder Reranker...")
-def load_pipeline() -> VNLegalRAGPipeline:
-    return VNLegalRAGPipeline()
+def load_assistant() -> ConversationalLegalAssistant:
+    return ConversationalLegalAssistant()
 
 
 def format_vnd(val: Any) -> str:
@@ -104,6 +105,34 @@ def render_penalty_metrics(structured: Optional[Dict[str, Any]]) -> None:
     c4.metric("Tước GPLX", f"{susp} tháng" if susp is not None else "Không")
 
 
+def render_breakdown_table(structured: Optional[Dict[str, Any]]) -> None:
+    if not structured or not isinstance(structured, dict):
+        return
+    items = structured.get("breakdown_items")
+    if not isinstance(items, list) or not items:
+        return
+
+    rows = []
+    for item in items:
+        if not isinstance(item, dict):
+            continue
+        subject = str(item.get("subject") or "").strip()
+        fine = str(item.get("fine_range") or "").strip()
+        if not subject and not fine:
+            continue
+        rows.append({
+            "Phương tiện / Đối tượng": subject or "—",
+            "Tình huống / Phân mức": str(item.get("condition") or "—").strip(),
+            "Mức phạt tiền": fine or "—",
+            "Trừ điểm / Tước GPLX": str(item.get("license_penalty") or "Không").strip(),
+            "Căn cứ pháp lý": str(item.get("citation") or "—").strip(),
+        })
+
+    if rows:
+        st.markdown("#### 📊 Bảng tổng hợp theo từng nhóm phương tiện / phân mức")
+        st.dataframe(rows, use_container_width=True, hide_index=True)
+
+
 def render_citations_and_sources(result: Dict[str, Any], key_prefix: str = "main") -> None:
     structured = result.get("structured_answer") or {}
     citations = structured.get("citations") or []
@@ -132,8 +161,12 @@ def render_citations_and_sources(result: Dict[str, Any], key_prefix: str = "main
     if sources:
         with st.expander(f"📚 Xem chi tiết {len(sources)} nguồn văn bản truy xuất được", expanded=False):
             for i, src in enumerate(sources, 1):
-                is_amend = bool(src.get("is_injected_amendment") or src.get("amends_doc_id"))
-                badge = "🔄 Văn bản sửa đổi/bổ sung" if is_amend else "📄 Văn bản gốc"
+                if src.get("is_cross_ref"):
+                    badge = "🔗 Dẫn chiếu liên quan"
+                elif src.get("is_injected_amendment") or src.get("amends_doc_id"):
+                    badge = "🔄 Văn bản sửa đổi/bổ sung"
+                else:
+                    badge = "📄 Văn bản gốc"
                 eff = src.get("effective_date") or "N/A"
                 score = src.get("rerank_score", 0.0)
                 via = ", ".join(src.get("matched_via", [])) or "hybrid"
@@ -154,6 +187,29 @@ def render_telemetry(result: Dict[str, Any]) -> None:
     lat = result.get("latency_ms") or {}
     tok = result.get("token_usage") or {}
     rw_q = result.get("rewritten_query", "")
+    routing = result.get("routing") or {}
+
+    v_scopes = routing.get("vehicle_scopes") or []
+    t_groups = routing.get("topic_groups") or []
+    is_multi = bool(routing.get("is_multi_intent", False))
+    is_broad_v = bool(routing.get("is_broad_vehicle", False))
+    is_broad_t = bool(routing.get("is_broad_tier", False))
+
+    if v_scopes or t_groups or is_multi or is_broad_v or is_broad_t:
+        v_text = (
+            f"tổng hợp ({len(routing.get('broad_vehicle_scopes', []))} nhóm)"
+            if is_broad_v
+            else (", ".join(v_scopes) if v_scopes else "chung")
+        )
+        t_text = ", ".join(t_groups) if t_groups else "tự động"
+        extras = []
+        if is_multi:
+            extras.append(f"Đa tình tiết: **Có** ({len(routing.get('sub_queries', [])) - 1} nhánh con)")
+        if is_broad_t:
+            extras.append(f"Mở rộng đủ phân mức: **{routing.get('broad_tier_type')}**")
+        extra_str = (" · " + " · ".join(extras)) if extras else ""
+        st.caption(f"🧭 Định tuyến ngữ cảnh: Phương tiện `{v_text}` · Chuyên đề `{t_text}`{extra_str}")
+
     st.caption(
         f"⏱️ Độ trễ tổng: **{lat.get('total', 0)} ms** "
         f"(Rewrite: {lat.get('rewrite', 0)} ms · Retrieval: {lat.get('retrieval', 0)} ms · "
@@ -161,7 +217,7 @@ def render_telemetry(result: Dict[str, Any]) -> None:
         f"🪙 Token: **{tok.get('total_tokens', 0)}** "
         f"(Prompt: {tok.get('prompt_tokens', 0)}, Output: {tok.get('candidates_tokens', 0)})"
     )
-    if rw_q and rw_q != result.get("question"):
+    if rw_q and rw_q != result.get("resolved_question", result.get("question")):
         st.caption(f"🔎 Truy vấn pháp lý chuẩn hóa: *{rw_q}*")
 
 
@@ -182,10 +238,20 @@ def load_recent_traces(limit: int = 50) -> List[Dict[str, Any]]:
 
 
 def main() -> None:
+    if "session_id" not in st.session_state:
+        st.session_state["session_id"] = str(uuid.uuid4())
+
     st.title("⚖️ Hệ thống Hỏi - Đáp Pháp luật Giao thông Đường bộ Việt Nam")
     st.caption(
-        f"Kiến trúc Hybrid RAG (Qdrant + BM25s + CrossEncoder) · Kiểm soát hiệu lực theo thời gian & Hậu kiểm Verifier · Model: `{GEMINI_MODEL}`"
+        f"Kiến trúc Hybrid RAG (Qdrant + BM25s + CrossEncoder) · Hội thoại Đa lượt & Tổng hợp Đa phương tiện · Model: `{GEMINI_MODEL}`"
     )
+
+    try:
+        assistant = load_assistant()
+        pipeline = assistant.pipeline
+    except Exception as exc:
+        st.error(f"Không thể khởi tạo pipeline: {exc}")
+        st.stop()
 
     with st.sidebar:
         st.header("⚙️ Cấu hình Pipeline")
@@ -198,28 +264,28 @@ def main() -> None:
             step=0.0005,
             format="%.4f",
         )
+        use_multiturn = st.toggle("Hội thoại đa lượt (Nhớ ngữ cảnh trước)", value=True)
         use_rewrite = st.toggle("Chuẩn hóa thuật ngữ pháp lý (Query Rewrite)", value=True)
-        use_dual = st.toggle("Truy xuất kép (Dual-Query RRF)", value=bool(ENABLE_DUAL_QUERY))
+        use_dual = st.toggle("Truy xuất kép & Đa tình tiết", value=bool(ENABLE_DUAL_QUERY))
         use_verifier = st.toggle("Hậu kiểm trích dẫn & số liệu (Verifier)", value=bool(ENABLE_VERIFIER))
         use_cache = st.toggle("Bộ nhớ đệm phản hồi (SQLite Cache)", value=bool(ENABLE_RESPONSE_CACHE))
 
         st.divider()
-        st.markdown("**Kho văn bản hiện có:**")
+        st.markdown("**Kho văn bản hiện có (26 tài liệu · 6 chuyên đề):**")
         st.markdown(
-            "- Luật 36/2024/QH15 & Luật 118/2025/QH15\n"
-            "- Nghị định 168/2024/NĐ-CP & Nghị định 238/2026/NĐ-CP\n"
-            "- Thông tư 38/2024/TT-BGTVT\n"
-            "- Thông tư 73/2024, 79/2024, 13/2025, 51/2025, 108/2026/TT-BCA"
+            "- **Quy tắc & Xử phạt:** Luật 36/2024, Luật 118/2025, NĐ 168/2024, NĐ 238/2026\n"
+            "- **Hạ tầng & Vận tải:** Luật Đường bộ 35/2024, TT 38/2024/TT-BGTVT\n"
+            "- **Báo hiệu đường bộ:** QCVN 41:2024/BGTVT (TT 51/2024)\n"
+            "- **Đào tạo & GPLX:** NĐ 94/2026, TT 105/2026/TT-BCA, TT 65/2024\n"
+            "- **Đăng kiểm & Bảo hiểm:** NĐ 89/2026, NĐ 220/2026\n"
+            "- **Tuần tra & Đăng ký xe:** TT 73/2024, TT 79/2024, TT 13/2025, TT 51/2025, TT 108/2026/TT-BCA & Phụ lục"
         )
         if st.button("🗑️ Xóa lịch sử hội thoại phiên này", use_container_width=True):
+            assistant.clear_session(st.session_state["session_id"])
+            st.session_state["session_id"] = str(uuid.uuid4())
             st.session_state["chat_history"] = []
             st.rerun()
-
-    try:
-        pipeline = load_pipeline()
-    except Exception as exc:
-        st.error(f"Không thể khởi tạo pipeline: {exc}")
-        st.stop()
+        st.caption(f"Mã phiên hội thoại: `{st.session_state['session_id'][:8]}`")
 
     tab_qa, tab_compare, tab_monitor = st.tabs([
         "💬 Tra cứu Pháp lý",
@@ -228,7 +294,7 @@ def main() -> None:
     ])
 
     # =========================================================================
-    # TAB 1: TRA CỨU PHÁP LÝ & HIỆU LỰC THEO NGÀY
+    # TAB 1: TRA CỨU PHÁP LÝ & HỘI THOẠI ĐA LƯỢT
     # =========================================================================
     with tab_qa:
         if "chat_history" not in st.session_state:
@@ -237,10 +303,10 @@ def main() -> None:
             st.session_state["draft_query"] = ""
 
         sample_questions = [
-            "Đi xe máy vượt đèn đỏ bị phạt bao nhiêu tiền và trừ mấy điểm bằng lái?",
-            "Lái xe ô tô có nồng độ cồn 0,3 mg/l khí thở bị phạt sao?",
-            "Người điều khiển xe ô tô tải chở hàng vượt phía trước thùng xe vượt quá bao nhiêu phần trăm chiều dài xe thì bị xử phạt?",
-            "Cơ quan nào cấp chứng nhận đăng ký xe từ ngày 01/08/2025?",
+            "Vượt đèn đỏ bị phạt bao nhiêu?",
+            "Tôi bị phạt nồng độ cồn thì mức phạt thế nào?",
+            "Đi xe máy vừa vượt đèn đỏ vừa không đội mũ bảo hiểm bị phạt bao nhiêu tiền và trừ mấy điểm?",
+            "Chu kỳ kiểm định lần đầu đối với xe ô tô chở người đến 8 chỗ không kinh doanh vận tải theo NĐ 89/2026 là bao lâu?",
             "Thủ tục sang tên sổ đỏ đất thổ cư mất bao nhiêu tiền thuế?",
         ]
 
@@ -266,18 +332,20 @@ def main() -> None:
 
         with st.form("legal_qa_form", clear_on_submit=False):
             user_input = st.text_area(
-                "Nhập tình huống hoặc câu hỏi pháp luật giao thông:",
+                "Nhập tình huống hoặc câu hỏi pháp luật giao thông (có thể hỏi nối tiếp lượt trước):",
                 value=st.session_state["draft_query"],
                 height=90,
-                placeholder="Ví dụ: Xe ô tô chạy quá tốc độ quy định trên 35 km/h bị phạt bao nhiêu tiền và trừ mấy điểm?",
+                placeholder="Ví dụ: Vượt đèn đỏ bị phạt bao nhiêu? hoặc Tôi bị phạt nồng độ cồn thì mức phạt thế nào?",
             )
             submitted = st.form_submit_button("🔍 Tra cứu & Kiểm chứng", type="primary")
 
         if submitted and user_input.strip():
             st.session_state["draft_query"] = user_input.strip()
             with st.spinner("Đang truy xuất căn cứ pháp lý và hậu kiểm số liệu..."):
-                res = pipeline.ask(
+                res = assistant.chat(
                     user_query=user_input.strip(),
+                    session_id=st.session_state["session_id"],
+                    use_history=use_multiturn,
                     top_k=top_k,
                     use_query_rewrite=use_rewrite,
                     use_dual_query=use_dual,
@@ -293,8 +361,12 @@ def main() -> None:
         for hist_idx, item in enumerate(st.session_state["chat_history"]):
             with st.container(border=True):
                 st.markdown(f"### 🗣️ {item.get('question', '')}")
+                resolved_q = item.get("resolved_question")
+                if item.get("is_followup") and resolved_q and resolved_q != item.get("question"):
+                    st.caption(f"🔄 Đã bổ sung ngữ cảnh từ lượt trước: **{resolved_q}**")
                 render_verification_badge(item)
                 render_penalty_metrics(item.get("structured_answer"))
+                render_breakdown_table(item.get("structured_answer"))
                 st.markdown(item.get("answer", ""))
                 render_citations_and_sources(item, key_prefix=f"hist_{hist_idx}")
                 render_telemetry(item)
@@ -370,6 +442,7 @@ def main() -> None:
                     st.subheader(f"📌 Mốc A: `{d_a}`")
                     render_verification_badge(res_a)
                     render_penalty_metrics(res_a.get("structured_answer"))
+                    render_breakdown_table(res_a.get("structured_answer"))
                     st.markdown(res_a.get("answer", ""))
                     render_citations_and_sources(res_a, key_prefix="cmp_a")
                     render_telemetry(res_a)
@@ -379,6 +452,7 @@ def main() -> None:
                     st.subheader(f"🆕 Mốc B: `{d_b}`")
                     render_verification_badge(res_b)
                     render_penalty_metrics(res_b.get("structured_answer"))
+                    render_breakdown_table(res_b.get("structured_answer"))
                     st.markdown(res_b.get("answer", ""))
                     render_citations_and_sources(res_b, key_prefix="cmp_b")
                     render_telemetry(res_b)
@@ -434,9 +508,16 @@ def main() -> None:
             table_rows = []
             for t in traces[:25]:
                 top_src = (t.get("top_sources") or [{}])[0]
+                routing_t = t.get("routing") or {}
+                v_tag = (
+                    "tổng hợp"
+                    if routing_t.get("is_broad_vehicle")
+                    else (", ".join(routing_t.get("vehicle_scopes") or []) or "chung")
+                )
                 table_rows.append({
                     "Thời điểm (UTC)": str(t.get("timestamp", ""))[:19],
-                    "Câu hỏi": t.get("masked_question", "")[:70],
+                    "Câu hỏi": t.get("masked_question", "")[:65],
+                    "Phương tiện": v_tag,
                     "Mốc ngày": t.get("as_of_date") or "Hiện hành",
                     "Cache": "⚡ Hit" if t.get("cache_hit") else "Miss",
                     "Nguồn Top-1": top_src.get("citation", "—"),
