@@ -10,6 +10,7 @@ __pycache__/
 data/processed/
 data/qdrant_db/
 data/qdrant_storage/
+data/qdrant_docker_storage/
 data/bm25_index/
 storage/
 *.index

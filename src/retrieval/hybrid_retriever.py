@@ -9,7 +9,15 @@ from typing import Any, Dict, List, Optional, Set, Tuple
 import bm25s
 import torch
 from qdrant_client import QdrantClient
-from qdrant_client.models import Distance, FieldCondition, Filter, MatchValue, PointStruct, VectorParams
+from qdrant_client.models import (
+    Distance,
+    FieldCondition,
+    Filter,
+    MatchValue,
+    PayloadSchemaType,
+    PointStruct,
+    VectorParams,
+)
 from sentence_transformers import CrossEncoder, SentenceTransformer
 
 from src.config import (
@@ -21,7 +29,10 @@ from src.config import (
     EMBEDDING_MODEL,
     INDEX_MANIFEST_FILE,
     PARENTS_FILE,
+    QDRANT_API_KEY,
     QDRANT_DIR,
+    QDRANT_TIMEOUT,
+    QDRANT_URL,
     RAW_DIR,
     RERANKER_MODEL,
 )
@@ -260,8 +271,17 @@ class LegalHybridRetriever:
                     automodel_args={"torch_dtype": self.dtype},
                 )
 
-        QDRANT_DIR.mkdir(parents=True, exist_ok=True)
-        self.qdrant = QdrantClient(path=str(QDRANT_DIR))
+        if QDRANT_URL:
+            self.qdrant_mode = f"server ({QDRANT_URL})"
+            self.qdrant = QdrantClient(
+                url=QDRANT_URL,
+                api_key=QDRANT_API_KEY or None,
+                timeout=QDRANT_TIMEOUT,
+            )
+        else:
+            self.qdrant_mode = f"local ({QDRANT_DIR})"
+            QDRANT_DIR.mkdir(parents=True, exist_ok=True)
+            self.qdrant = QdrantClient(path=str(QDRANT_DIR))
         self.bm25 = bm25s.BM25.load(str(BM25_DIR), load_corpus=False) if BM25_DIR.exists() else None
 
     def _is_chunk_allowed(
@@ -738,6 +758,15 @@ class LegalHybridRetriever:
             collection_name=COLLECTION_NAME,
             vectors_config=VectorParams(size=vec_dim, distance=Distance.COSINE),
         )
+        for field_name in ("status", "domain"):
+            try:
+                self.qdrant.create_payload_index(
+                    collection_name=COLLECTION_NAME,
+                    field_name=field_name,
+                    field_schema=PayloadSchemaType.KEYWORD,
+                )
+            except Exception:
+                pass
 
         points = [
             PointStruct(

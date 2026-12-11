@@ -207,6 +207,21 @@
     "contains_appendices": true
   },
   {
+  "doc_id": "TT_22_2026_BXD",
+  "doc_number": "22/2026/TT-BXD",
+  "doc_type": "Thông tư",
+  "doc_title": "Thông tư quy định về tiêu chuẩn, tập huấn đăng kiểm viên; cấp mới, cấp lại, tạm đình chỉ và thu hồi chứng chỉ đăng kiểm viên phương tiện giao thông đường bộ",
+  "issuing_body": "Bộ Xây dựng",
+  "issue_date": "2026-05-15",
+  "effective_date": "2026-07-01",
+  "status": "còn hiệu lực",
+  "domain": "giao_thong",
+  "topic_group": "05_dang_kiem_va_bao_hiem",
+  "vehicle_scopes": ["tat_ca"],
+  "amends_doc_id": null,
+  "file_path": "05_dang_kiem_va_bao_hiem/Thông tư 22.2026.TT-BXD.docx"
+  },
+  {
     "doc_id": "TT_73_2024_BCA",
     "doc_number": "73/2024/TT-BCA",
     "doc_type": "Thông tư",

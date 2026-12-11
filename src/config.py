@@ -18,15 +18,20 @@ CHUNKS_FILE = PROCESSED_DIR / "chunks.jsonl"
 INDEX_MANIFEST_FILE = PROCESSED_DIR / "index_manifest.json"
 RAG_TRACE_LOG_FILE = LOGS_DIR / "rag_traces.jsonl"
 
-# Cấu hình Qdrant & Mô hình Local (tối ưu cho RTX 3050 4GB VRAM)
+# Cấu hình Qdrant (ưu tiên Docker/Server qua QDRANT_URL; để trống sẽ dùng QDRANT_DIR cục bộ)
+QDRANT_URL = os.getenv("QDRANT_URL", "").strip()
+QDRANT_API_KEY = os.getenv("QDRANT_API_KEY", "").strip()
+QDRANT_TIMEOUT = int(os.getenv("QDRANT_TIMEOUT", "60"))
 COLLECTION_NAME = "vn_legal_rag"
+
+# Mô hình Local (tối ưu cho RTX 3050 4GB VRAM)
 EMBEDDING_MODEL = os.getenv("EMBEDDING_MODEL", "AITeamVN/Vietnamese_Embedding")
 RERANKER_MODEL = os.getenv("RERANKER_MODEL", "AITeamVN/Vietnamese_Reranker")
 DEVICE = os.getenv("DEVICE", "cuda")
 EMBEDDING_BATCH_SIZE = int(os.getenv("EMBEDDING_BATCH_SIZE", "16"))
 
 # Cấu hình Guardrail, Verifier & Dual-Query
-OOS_RERANK_THRESHOLD = float(os.getenv("OOS_RERANK_THRESHOLD", "0.0020"))
+OOS_RERANK_THRESHOLD = float(os.getenv("OOS_RERANK_THRESHOLD", "0.0004"))
 ENABLE_DUAL_QUERY = os.getenv("ENABLE_DUAL_QUERY", "true").lower() == "true"
 ENABLE_PII_MASKING = os.getenv("ENABLE_PII_MASKING", "true").lower() == "true"
 ENABLE_VERIFIER = os.getenv("ENABLE_VERIFIER", "true").lower() == "true"

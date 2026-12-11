@@ -29,11 +29,12 @@ def main() -> None:
     args = parser.parse_args()
 
     print("=" * 72)
-    print("XÂY DỰNG HYBRID INDEX: QDRANT (DENSE FP16) + BM25S (PHASE 9.3)")
+    print("XÂY DỰNG HYBRID INDEX: QDRANT (DENSE FP16) + BM25S")
     print("=" * 72)
 
     t0 = time.time()
     retriever = LegalHybridRetriever(load_reranker=False)
+    print(f"[KẾT NỐI QDRANT]       : {retriever.qdrant_mode}")
     total = retriever.build_indexes(
         batch_size=args.batch_size,
         force_rebuild=args.rebuild,

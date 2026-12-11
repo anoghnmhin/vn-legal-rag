@@ -271,13 +271,13 @@ def main() -> None:
         use_cache = st.toggle("Bộ nhớ đệm phản hồi (SQLite Cache)", value=bool(ENABLE_RESPONSE_CACHE))
 
         st.divider()
-        st.markdown("**Kho văn bản hiện có (26 tài liệu · 6 chuyên đề):**")
+        st.markdown("**Kho văn bản hiện có (27 tài liệu · 6 chuyên đề):**")
         st.markdown(
             "- **Quy tắc & Xử phạt:** Luật 36/2024, Luật 118/2025, NĐ 168/2024, NĐ 238/2026\n"
             "- **Hạ tầng & Vận tải:** Luật Đường bộ 35/2024, TT 38/2024/TT-BGTVT\n"
             "- **Báo hiệu đường bộ:** QCVN 41:2024/BGTVT (TT 51/2024)\n"
             "- **Đào tạo & GPLX:** NĐ 94/2026, TT 105/2026/TT-BCA, TT 65/2024\n"
-            "- **Đăng kiểm & Bảo hiểm:** NĐ 89/2026, NĐ 220/2026\n"
+            "- **Đăng kiểm & Bảo hiểm:** NĐ 89/2026, NĐ 220/2026, TT 22/2026/TT-BXD\n"
             "- **Tuần tra & Đăng ký xe:** TT 73/2024, TT 79/2024, TT 13/2025, TT 51/2025, TT 108/2026/TT-BCA & Phụ lục"
         )
         if st.button("🗑️ Xóa lịch sử hội thoại phiên này", use_container_width=True):
